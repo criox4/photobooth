@@ -80,7 +80,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EXPO-01 | Phase 6 | Pending |
 | EXPO-02 | Phase 6 | Pending |
 | UIUX-01 | Phase 7 | Pending |
-| UIUX-02 | Phase 1 | Pending |
+| UIUX-02 | Phase 1 | Complete |
 | UIUX-03 | Phase 4 | Pending |
 
 **Coverage:**
