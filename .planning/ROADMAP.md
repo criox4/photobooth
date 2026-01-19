@@ -47,12 +47,12 @@ Plans:
   3. User triggers first photo manually, remaining 3 fire automatically
   4. Camera LED turns off when leaving capture screen (no memory leaks)
   5. Works on Chrome, Firefox, Safari, Edge (modern browsers)
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01-PLAN.md — Camera hook with permission handling, viewfinder, and capture utility
+- [ ] 02-02-PLAN.md — Capture sequence hook, countdown overlay, and keyboard trigger
+- [ ] 02-03-PLAN.md — Capture page assembly with full 4-photo flow integration
 
 ### Phase 3: Virtual Ring Light
 **Goal**: Users can enhance their photos with real-time lighting adjustments before capture
@@ -140,7 +140,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2025-01-19 |
-| 2. Camera Capture Core | 0/3 | Not started | - |
+| 2. Camera Capture Core | 0/3 | Planned | - |
 | 3. Virtual Ring Light | 0/2 | Not started | - |
 | 4. Capture Review | 0/2 | Not started | - |
 | 5. Photostrip Editor | 0/2 | Not started | - |
@@ -150,4 +150,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 ---
 *Roadmap created: 2025-01-19*
 *Phase 1 planned: 2025-01-19*
+*Phase 2 planned: 2025-01-19*
 *Coverage: 12/12 v1 requirements mapped*
