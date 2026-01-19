@@ -16,7 +16,7 @@ interface LightPanelProps {
   onCompareToggle: (comparing: boolean) => void;
 }
 
-// Extended tint color options for edge glow
+// Extended tint color options for ring light
 const TINT_COLORS = [
   { name: 'None', value: null, color: '#6B7280' },
   { name: 'Blush Pink', value: 'oklch(0.75 0.12 350)', color: '#F9A8D4' },
@@ -36,11 +36,7 @@ const TINT_COLORS = [
 type Tab = 'image' | 'glow' | 'tips';
 
 /**
- * Tabbed control panel for studio capture
- * Clean, spacious design with three tabs:
- * 1. Image - presets, brightness, warmth
- * 2. Glow - edge glow color and intensity
- * 3. Tips - photography best practices
+ * Tabbed control panel for studio capture - LARGER UI elements
  */
 export function LightPanel({
   settings,
@@ -56,7 +52,6 @@ export function LightPanel({
 }: LightPanelProps) {
   const [activeTab, setActiveTab] = useState<Tab>('image');
 
-  // Get warmth-based gradient for preset thumbnail
   const getPresetGradient = (preset: LightPreset) => {
     if (preset.warmth > 0) {
       const intensity = Math.round(preset.warmth * 100);
@@ -76,7 +71,7 @@ export function LightPanel({
       id: 'image',
       label: 'Image',
       icon: (
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <circle cx="12" cy="12" r="5" />
           <line x1="12" y1="1" x2="12" y2="3" />
           <line x1="12" y1="21" x2="12" y2="23" />
@@ -89,11 +84,11 @@ export function LightPanel({
     },
     {
       id: 'glow',
-      label: 'Glow',
+      label: 'Ring Light',
       icon: (
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z" />
-          <path d="M5 19l1 3 1-3 3-1-3-1-1-3-1 3-3 1 3 1z" />
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="4" />
         </svg>
       ),
     },
@@ -101,7 +96,7 @@ export function LightPanel({
       id: 'tips',
       label: 'Tips',
       icon: (
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M9 18h6" />
           <path d="M10 22h4" />
           <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
@@ -111,19 +106,19 @@ export function LightPanel({
   ];
 
   return (
-    <div className="w-80 flex flex-col gap-4">
+    <div className="w-96 flex flex-col gap-4">
       {/* Panel container with glass effect */}
       <div
         className="rounded-3xl overflow-hidden shadow-2xl"
         style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', backdropFilter: 'blur(20px)' }}
       >
-        {/* Tab bar */}
+        {/* Tab bar - LARGER */}
         <div className="flex border-b border-white/10">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-2 py-4 text-sm font-medium transition-all duration-200 ${
+              className={`flex-1 flex items-center justify-center gap-2.5 py-5 text-base font-medium transition-all duration-200 ${
                 activeTab === tab.id
                   ? 'text-white bg-white/10 border-b-2 border-pink-400'
                   : 'text-white/60 hover:text-white/80 hover:bg-white/5'
@@ -135,14 +130,14 @@ export function LightPanel({
           ))}
         </div>
 
-        {/* Tab content */}
-        <div className="p-5">
+        {/* Tab content - LARGER padding */}
+        <div className="p-6">
           {/* IMAGE TAB */}
           {activeTab === 'image' && (
-            <div className="space-y-6">
-              {/* Quick Presets */}
-              <div className="space-y-3">
-                <h3 className="text-xs font-semibold text-white/50 uppercase tracking-wider">
+            <div className="space-y-7">
+              {/* Quick Presets - LARGER buttons */}
+              <div className="space-y-4">
+                <h3 className="text-sm font-semibold text-white/50 uppercase tracking-wider">
                   Quick Presets
                 </h3>
                 <div className="grid grid-cols-5 gap-3">
@@ -150,9 +145,9 @@ export function LightPanel({
                     <button
                       key={preset.name}
                       onClick={() => onPresetSelect(preset)}
-                      className={`group relative aspect-square rounded-xl transition-all duration-200 ${
+                      className={`group relative w-14 h-14 rounded-2xl transition-all duration-200 ${
                         isPresetActive(preset)
-                          ? 'ring-2 ring-pink-400 ring-offset-2 scale-105'
+                          ? 'ring-3 ring-pink-400 ring-offset-2 scale-105'
                           : 'hover:scale-110 hover:shadow-lg'
                       }`}
                       style={{
@@ -161,8 +156,7 @@ export function LightPanel({
                       }}
                       title={preset.name}
                     >
-                      {/* Tooltip on hover */}
-                      <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-white/70 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                      <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 text-xs text-white/70 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                         {preset.name}
                       </span>
                     </button>
@@ -170,11 +164,11 @@ export function LightPanel({
                 </div>
               </div>
 
-              {/* Brightness */}
-              <div className="space-y-3">
+              {/* Brightness - LARGER slider */}
+              <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium text-white/90">Brightness</label>
-                  <span className="text-sm text-pink-400 font-medium tabular-nums">
+                  <label className="text-base font-medium text-white/90">Brightness</label>
+                  <span className="text-base text-pink-400 font-semibold tabular-nums">
                     {Math.round(settings.brightness * 100)}%
                   </span>
                 </div>
@@ -185,12 +179,12 @@ export function LightPanel({
                   max={1.5}
                   step={0.01}
                   onChange={(e) => onBrightnessChange(parseFloat(e.target.value))}
-                  className="w-full h-2 rounded-full appearance-none cursor-pointer
+                  className="w-full h-3 rounded-full appearance-none cursor-pointer
                     [&::-webkit-slider-runnable-track]:rounded-full
                     [&::-webkit-slider-runnable-track]:bg-white/20
                     [&::-webkit-slider-thumb]:appearance-none
-                    [&::-webkit-slider-thumb]:w-5
-                    [&::-webkit-slider-thumb]:h-5
+                    [&::-webkit-slider-thumb]:w-6
+                    [&::-webkit-slider-thumb]:h-6
                     [&::-webkit-slider-thumb]:rounded-full
                     [&::-webkit-slider-thumb]:bg-white
                     [&::-webkit-slider-thumb]:shadow-lg
@@ -201,8 +195,8 @@ export function LightPanel({
                     [&::-moz-range-track]:rounded-full
                     [&::-moz-range-track]:bg-white/20
                     [&::-moz-range-thumb]:appearance-none
-                    [&::-moz-range-thumb]:w-5
-                    [&::-moz-range-thumb]:h-5
+                    [&::-moz-range-thumb]:w-6
+                    [&::-moz-range-thumb]:h-6
                     [&::-moz-range-thumb]:rounded-full
                     [&::-moz-range-thumb]:bg-white
                     [&::-moz-range-thumb]:border-0
@@ -211,11 +205,11 @@ export function LightPanel({
                 />
               </div>
 
-              {/* Temperature */}
-              <div className="space-y-3">
+              {/* Temperature - LARGER slider */}
+              <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium text-white/90">Temperature</label>
-                  <span className="text-sm text-pink-400 font-medium">
+                  <label className="text-base font-medium text-white/90">Temperature</label>
+                  <span className="text-base text-pink-400 font-semibold">
                     {settings.warmth > 0 ? 'Warm' : settings.warmth < 0 ? 'Cool' : 'Neutral'}
                   </span>
                 </div>
@@ -227,11 +221,11 @@ export function LightPanel({
                     max={1}
                     step={0.01}
                     onChange={(e) => onWarmthChange(parseFloat(e.target.value))}
-                    className="w-full h-2 rounded-full appearance-none cursor-pointer
+                    className="w-full h-3 rounded-full appearance-none cursor-pointer
                       [&::-webkit-slider-runnable-track]:rounded-full
                       [&::-webkit-slider-thumb]:appearance-none
-                      [&::-webkit-slider-thumb]:w-5
-                      [&::-webkit-slider-thumb]:h-5
+                      [&::-webkit-slider-thumb]:w-6
+                      [&::-webkit-slider-thumb]:h-6
                       [&::-webkit-slider-thumb]:rounded-full
                       [&::-webkit-slider-thumb]:bg-white
                       [&::-webkit-slider-thumb]:shadow-lg
@@ -240,8 +234,8 @@ export function LightPanel({
                       [&::-webkit-slider-thumb]:duration-150
                       [&::-webkit-slider-thumb]:hover:scale-110
                       [&::-moz-range-thumb]:appearance-none
-                      [&::-moz-range-thumb]:w-5
-                      [&::-moz-range-thumb]:h-5
+                      [&::-moz-range-thumb]:w-6
+                      [&::-moz-range-thumb]:h-6
                       [&::-moz-range-thumb]:rounded-full
                       [&::-moz-range-thumb]:bg-white
                       [&::-moz-range-thumb]:border-0
@@ -253,53 +247,50 @@ export function LightPanel({
                     }}
                   />
                 </div>
-                <div className="flex justify-between text-[10px] text-white/40">
+                <div className="flex justify-between text-xs text-white/40">
                   <span>Cool</span>
                   <span>Neutral</span>
                   <span>Warm</span>
                 </div>
               </div>
 
-              {/* Compare toggle */}
-              <label className="flex items-center gap-3 cursor-pointer py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+              {/* Compare toggle - LARGER */}
+              <button
+                onClick={() => onCompareToggle(!isComparing)}
+                className="flex items-center gap-4 w-full cursor-pointer py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors"
+              >
                 <div
-                  className={`relative w-10 h-6 rounded-full transition-colors ${
+                  className={`relative w-12 h-7 rounded-full transition-colors ${
                     isComparing ? 'bg-pink-500' : 'bg-white/20'
                   }`}
                 >
                   <div
-                    className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow-md transition-transform ${
-                      isComparing ? 'translate-x-5' : 'translate-x-1'
+                    className={`absolute top-1 w-5 h-5 rounded-full bg-white shadow-md transition-transform ${
+                      isComparing ? 'translate-x-6' : 'translate-x-1'
                     }`}
                   />
                 </div>
-                <span className="text-sm text-white/80">Compare with original</span>
-              </label>
-              <input
-                type="checkbox"
-                checked={isComparing}
-                onChange={(e) => onCompareToggle(e.target.checked)}
-                className="sr-only"
-              />
+                <span className="text-base text-white/80">Compare with original</span>
+              </button>
             </div>
           )}
 
           {/* GLOW TAB */}
           {activeTab === 'glow' && (
-            <div className="space-y-6">
-              <p className="text-sm text-white/60">
-                Choose a color for the ring light effect around your screen
+            <div className="space-y-7">
+              <p className="text-base text-white/60">
+                Select a color to enable the ring light effect around your screen
               </p>
 
-              {/* Color Grid */}
+              {/* Color Grid - LARGER buttons */}
               <div className="grid grid-cols-5 gap-3">
                 {TINT_COLORS.map((tint) => (
                   <button
                     key={tint.name}
                     onClick={() => onTintColorChange(tint.value)}
-                    className={`group relative aspect-square rounded-xl transition-all duration-200 ${
+                    className={`group relative w-14 h-14 rounded-2xl transition-all duration-200 ${
                       settings.tintColor === tint.value
-                        ? 'ring-2 ring-pink-400 ring-offset-2 scale-105'
+                        ? 'ring-3 ring-pink-400 ring-offset-2 scale-105'
                         : 'hover:scale-110 hover:shadow-lg'
                     }`}
                     style={{
@@ -308,10 +299,9 @@ export function LightPanel({
                     }}
                     title={tint.name}
                   >
-                    {/* X icon for "None" */}
                     {tint.value === null && (
                       <svg
-                        className="w-4 h-4 absolute inset-0 m-auto text-white/60"
+                        className="w-5 h-5 absolute inset-0 m-auto text-white/60"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -321,24 +311,29 @@ export function LightPanel({
                         <line x1="6" y1="6" x2="18" y2="18" />
                       </svg>
                     )}
-                    {/* Tooltip */}
-                    <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-white/70 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                    <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 text-xs text-white/70 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                       {tint.name}
                     </span>
                   </button>
                 ))}
               </div>
 
-              {/* Glow Intensity */}
-              <div className="space-y-3">
+              {/* Glow Intensity - LARGER slider */}
+              <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium text-white/90">Intensity</label>
+                  <label className="text-base font-medium text-white/90">Intensity</label>
                   <span
-                    className={`text-sm font-medium tabular-nums ${
-                      settings.tintIntensity === 0 ? 'text-white/40' : 'text-pink-400'
+                    className={`text-base font-semibold tabular-nums ${
+                      settings.tintColor === null || settings.tintIntensity === 0
+                        ? 'text-white/40'
+                        : 'text-pink-400'
                     }`}
                   >
-                    {settings.tintIntensity === 0 ? 'Off' : `${Math.round(settings.tintIntensity * 100)}%`}
+                    {settings.tintColor === null
+                      ? 'Off'
+                      : settings.tintIntensity === 0
+                        ? 'Off'
+                        : `${Math.round(settings.tintIntensity * 100)}%`}
                   </span>
                 </div>
                 <input
@@ -348,12 +343,13 @@ export function LightPanel({
                   max={1}
                   step={0.01}
                   onChange={(e) => onTintIntensityChange(parseFloat(e.target.value))}
-                  className="w-full h-2 rounded-full appearance-none cursor-pointer
+                  disabled={settings.tintColor === null}
+                  className="w-full h-3 rounded-full appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed
                     [&::-webkit-slider-runnable-track]:rounded-full
                     [&::-webkit-slider-runnable-track]:bg-white/20
                     [&::-webkit-slider-thumb]:appearance-none
-                    [&::-webkit-slider-thumb]:w-5
-                    [&::-webkit-slider-thumb]:h-5
+                    [&::-webkit-slider-thumb]:w-6
+                    [&::-webkit-slider-thumb]:h-6
                     [&::-webkit-slider-thumb]:rounded-full
                     [&::-webkit-slider-thumb]:bg-pink-400
                     [&::-webkit-slider-thumb]:shadow-lg
@@ -364,18 +360,18 @@ export function LightPanel({
                     [&::-moz-range-track]:rounded-full
                     [&::-moz-range-track]:bg-white/20
                     [&::-moz-range-thumb]:appearance-none
-                    [&::-moz-range-thumb]:w-5
-                    [&::-moz-range-thumb]:h-5
+                    [&::-moz-range-thumb]:w-6
+                    [&::-moz-range-thumb]:h-6
                     [&::-moz-range-thumb]:rounded-full
                     [&::-moz-range-thumb]:bg-pink-400
                     [&::-moz-range-thumb]:border-0
                     [&::-moz-range-thumb]:shadow-lg
                     [&::-moz-range-thumb]:cursor-pointer"
                 />
-                <p className="text-xs text-white/40">
+                <p className="text-sm text-white/40">
                   {settings.tintColor === null
-                    ? 'Select a color above to enable the glow'
-                    : 'Increase intensity for a more dramatic ring light effect'}
+                    ? 'Select a color above to enable the ring light'
+                    : 'Drag to adjust the ring light brightness'}
                 </p>
               </div>
             </div>
@@ -383,10 +379,10 @@ export function LightPanel({
 
           {/* TIPS TAB */}
           {activeTab === 'tips' && (
-            <div className="space-y-4">
-              <p className="text-sm text-white/60">Get the best photos with these tips</p>
+            <div className="space-y-5">
+              <p className="text-base text-white/60">Get the best photos with these tips</p>
 
-              <ul className="space-y-4">
+              <ul className="space-y-5">
                 {[
                   {
                     emoji: '🌙',
@@ -419,11 +415,11 @@ export function LightPanel({
                     desc: 'Crank up the glow for more dramatic studio lighting',
                   },
                 ].map((tip, i) => (
-                  <li key={i} className="flex gap-3 items-start">
-                    <span className="text-lg">{tip.emoji}</span>
+                  <li key={i} className="flex gap-4 items-start">
+                    <span className="text-xl">{tip.emoji}</span>
                     <div>
-                      <h4 className="text-sm font-medium text-white/90">{tip.title}</h4>
-                      <p className="text-xs text-white/50">{tip.desc}</p>
+                      <h4 className="text-base font-medium text-white/90">{tip.title}</h4>
+                      <p className="text-sm text-white/50">{tip.desc}</p>
                     </div>
                   </li>
                 ))}
@@ -433,10 +429,10 @@ export function LightPanel({
         </div>
       </div>
 
-      {/* Reset button - outside the card */}
+      {/* Reset button */}
       <button
         onClick={onReset}
-        className="text-sm text-white/40 hover:text-white/70 transition-colors py-2 text-center"
+        className="text-base text-white/40 hover:text-white/70 transition-colors py-3 text-center"
       >
         Reset to defaults
       </button>

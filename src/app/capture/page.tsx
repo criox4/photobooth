@@ -231,8 +231,8 @@ export default function CapturePage() {
     <StudioLayout
       warmth={lightSettings.warmth}
       tintColor={lightSettings.tintColor}
-      intensity={lightSettings.tintIntensity || 0.8}
-      glowEnabled={cameraState === 'active'}
+      intensity={lightSettings.tintIntensity}
+      glowEnabled={cameraState === 'active' && lightSettings.tintColor !== null && lightSettings.tintIntensity > 0}
     >
       <div className="w-full max-w-6xl mx-auto">
         {/* Show camera permission flow if camera not active */}
