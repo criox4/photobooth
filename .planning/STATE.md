@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-19)
 
 **Core value:** Bring the playful, memorable photobooth experience to anyone with a webcam — no physical booth required.
-**Current focus:** Phase 4 - Capture Review (Next)
+**Current focus:** Phase 4 - Capture Review (In Progress)
 
 ## Current Position
 
-Phase: 3 of 7 (Virtual Ring Light) - COMPLETE
-Plan: 2 of 2 in current phase - COMPLETE
-Status: Phase complete
-Last activity: 2026-01-19 — Completed 03-02-PLAN.md
+Phase: 4 of 7 (Capture Review)
+Plan: 1 of 3 in current phase - COMPLETE
+Status: In progress
+Last activity: 2026-01-20 — Completed 04-01-PLAN.md
 
-Progress: [█████░░░░░] 47% (7/15 total plans)
+Progress: [█████░░░░░] 53% (8/15 total plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 3.7 min
-- Total execution time: 0.43 hours
+- Total plans completed: 8
+- Average duration: 3.5 min
+- Total execution time: 0.47 hours
 
 **By Phase:**
 
@@ -30,9 +30,10 @@ Progress: [█████░░░░░] 47% (7/15 total plans)
 | 1-Foundation | 2/2 | 11 min | 5.5 min |
 | 2-Camera Capture Core | 3/3 | 9 min | 3 min |
 | 3-Virtual Ring Light | 2/2 | 5 min | 2.5 min |
+| 4-Capture Review | 1/3 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (2 min), 02-03 (5 min), 03-01 (2 min), 03-02 (3 min)
+- Last 5 plans: 02-03 (5 min), 03-01 (2 min), 03-02 (3 min), 04-01 (2 min)
 - Trend: Steady velocity
 
 *Updated after each plan completion*
@@ -67,6 +68,9 @@ Recent decisions affecting current work:
 | Inline SVG icons in LightPanel | Consistent with project pattern | 03-02 |
 | Responsive flex layout | Panel left on desktop, stacked on mobile | 03-02 |
 | Conditional tint intensity slider | Only show when tint color selected | 03-02 |
+| Edge glow via inset box-shadow | Premium flash effect using box-shadow animation | 04-01 |
+| use-sound for audio | Browser-friendly audio playback with autoplay handling | 04-01 |
+| Optional flashKey prop | Animation restart on subsequent captures | 04-01 |
 
 ### Patterns Established
 
@@ -93,6 +97,8 @@ Recent decisions affecting current work:
 | Collapsible panel | useState for expanded state with header toggle | 03-02 |
 | Warmth glow calculation | Hue shift from amber to blue based on warmth value | 03-02 |
 | CSS arbitrary variants | webkit/moz pseudo-element styling for sliders | 03-02 |
+| Edge glow animation | @keyframes with inset box-shadow pulse from edges | 04-01 |
+| Sound hook with mute | useCaptureSound with playShutter/isMuted/toggleMute | 04-01 |
 
 ### Pending Todos
 
@@ -104,9 +110,9 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-01-19
-Stopped at: Phase 3 complete - verified and approved
+Last session: 2026-01-20
+Stopped at: Completed 04-01-PLAN.md (Edge Glow Flash & Shutter Sound)
 Resume file: None
 
 ---
-*Next step: Plan Phase 4 - Capture Review (run `/gsd:discuss-phase 4` or `/gsd:plan-phase 4`)*
+*Next step: Execute 04-02-PLAN.md (run `/gsd:execute-phase 04-02`)*
