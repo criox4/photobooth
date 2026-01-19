@@ -10,34 +10,49 @@ interface CameraPermissionProps {
 }
 
 export function CameraPermission({ state, onRequestPermission, dark = false }: CameraPermissionProps) {
+  // Glass card styling for dark mode
+  const containerStyle = dark
+    ? {
+        backgroundColor: 'rgba(255, 255, 255, 0.08)',
+        backdropFilter: 'blur(20px)',
+      }
+    : undefined;
+
   const containerClass = dark
-    ? 'flex min-h-64 flex-col items-center justify-center rounded-card bg-studio-900/80 p-8 shadow-card border border-studio-800'
+    ? 'flex min-h-80 flex-col items-center justify-center rounded-3xl p-10 shadow-2xl'
     : 'flex min-h-64 flex-col items-center justify-center rounded-card bg-cream-50 p-8 shadow-card';
 
-  const iconBgClass = dark ? 'bg-studio-800' : 'bg-blush-100';
-  const titleClass = dark ? 'text-lg font-semibold text-cream-100' : 'text-lg font-semibold text-gray-800';
-  const textClass = dark ? 'mt-1 text-sm text-studio-600' : 'mt-1 text-sm text-gray-600';
-  const spinnerColor = dark ? 'text-hot-pink' : 'text-blush-400';
-  const loadingTextClass = dark ? 'text-studio-600' : 'text-gray-600';
+  const titleClass = dark ? 'text-xl font-semibold text-white' : 'text-lg font-semibold text-gray-800';
+  const textClass = dark ? 'mt-2 text-sm text-white/60' : 'mt-1 text-sm text-gray-600';
+  const spinnerColor = dark ? 'text-pink-400' : 'text-blush-400';
+  const loadingTextClass = dark ? 'text-white/60' : 'text-gray-600';
 
   return (
-    <div className={containerClass}>
+    <div className={containerClass} style={containerStyle}>
       {state === 'idle' && (
-        <div className="flex flex-col items-center gap-4 text-center">
-          <div className={`flex h-16 w-16 items-center justify-center rounded-full ${iconBgClass}`}>
-            <CameraIcon className={dark ? 'h-8 w-8 text-hot-pink' : 'h-8 w-8 text-blush-500'} />
+        <div className="flex flex-col items-center gap-6 text-center">
+          {/* Camera icon with gradient background */}
+          <div
+            className="flex h-20 w-20 items-center justify-center rounded-2xl shadow-lg"
+            style={{
+              background: dark
+                ? 'linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(168, 85, 247, 0.3))'
+                : undefined,
+              backgroundColor: dark ? undefined : '#FDE7F3',
+            }}
+          >
+            <CameraIcon className={dark ? 'h-10 w-10 text-pink-400' : 'h-8 w-8 text-blush-500'} />
           </div>
           <div>
             <h3 className={titleClass}>Enable Camera</h3>
-            <p className={textClass}>
-              Allow camera access to start capturing photos
-            </p>
+            <p className={textClass}>Allow camera access to start capturing photos</p>
           </div>
           <button
             onClick={onRequestPermission}
-            className={dark
-              ? 'rounded-pill bg-hot-pink px-6 py-3 font-medium text-white shadow-soft transition-all hover:bg-blush-500 hover:shadow-card'
-              : 'rounded-pill bg-blush-400 px-6 py-3 font-medium text-white shadow-soft transition-all hover:bg-blush-500 hover:shadow-card'
+            className={
+              dark
+                ? 'rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 px-8 py-4 font-semibold text-white shadow-lg transition-all hover:shadow-pink-500/25 hover:scale-105'
+                : 'rounded-pill bg-blush-400 px-6 py-3 font-medium text-white shadow-soft transition-all hover:bg-blush-500 hover:shadow-card'
             }
           >
             Enable Camera
@@ -48,56 +63,60 @@ export function CameraPermission({ state, onRequestPermission, dark = false }: C
       {state === 'requesting' && (
         <div className="flex flex-col items-center gap-4 text-center">
           <div className="flex h-16 w-16 items-center justify-center">
-            <LoadingSpinner className={`h-10 w-10 ${spinnerColor}`} />
+            <LoadingSpinner className={`h-12 w-12 ${spinnerColor}`} />
           </div>
           <p className={loadingTextClass}>Requesting camera access...</p>
         </div>
       )}
 
       {state === 'denied' && (
-        <div className="flex flex-col items-center gap-4 text-center">
-          <div className={`flex h-16 w-16 items-center justify-center rounded-full ${dark ? 'bg-red-900/50' : 'bg-red-100'}`}>
-            <XCircleIcon className="h-8 w-8 text-red-500" />
+        <div className="flex flex-col items-center gap-6 text-center">
+          <div
+            className="flex h-20 w-20 items-center justify-center rounded-2xl"
+            style={{ backgroundColor: dark ? 'rgba(239, 68, 68, 0.2)' : '#FEE2E2' }}
+          >
+            <XCircleIcon className="h-10 w-10 text-red-500" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-red-500">Camera Access Denied</h3>
-            <p className={textClass}>
-              Please enable camera in your browser settings and refresh the page.
-            </p>
+            <h3 className="text-xl font-semibold text-red-500">Camera Access Denied</h3>
+            <p className={textClass}>Please enable camera in your browser settings and refresh the page.</p>
           </div>
         </div>
       )}
 
       {state === 'not-found' && (
-        <div className="flex flex-col items-center gap-4 text-center">
-          <div className={`flex h-16 w-16 items-center justify-center rounded-full ${dark ? 'bg-amber-900/50' : 'bg-amber-100'}`}>
-            <AlertTriangleIcon className="h-8 w-8 text-amber-500" />
+        <div className="flex flex-col items-center gap-6 text-center">
+          <div
+            className="flex h-20 w-20 items-center justify-center rounded-2xl"
+            style={{ backgroundColor: dark ? 'rgba(245, 158, 11, 0.2)' : '#FEF3C7' }}
+          >
+            <AlertTriangleIcon className="h-10 w-10 text-amber-500" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-amber-500">No Camera Found</h3>
-            <p className={textClass}>
-              Please connect a camera and refresh the page.
-            </p>
+            <h3 className="text-xl font-semibold text-amber-500">No Camera Found</h3>
+            <p className={textClass}>Please connect a camera and refresh the page.</p>
           </div>
         </div>
       )}
 
       {state === 'error' && (
-        <div className="flex flex-col items-center gap-4 text-center">
-          <div className={`flex h-16 w-16 items-center justify-center rounded-full ${dark ? 'bg-red-900/50' : 'bg-red-100'}`}>
-            <XCircleIcon className="h-8 w-8 text-red-500" />
+        <div className="flex flex-col items-center gap-6 text-center">
+          <div
+            className="flex h-20 w-20 items-center justify-center rounded-2xl"
+            style={{ backgroundColor: dark ? 'rgba(239, 68, 68, 0.2)' : '#FEE2E2' }}
+          >
+            <XCircleIcon className="h-10 w-10 text-red-500" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-red-500">Something Went Wrong</h3>
-            <p className={textClass}>
-              An error occurred accessing the camera. Please try again.
-            </p>
+            <h3 className="text-xl font-semibold text-red-500">Something Went Wrong</h3>
+            <p className={textClass}>An error occurred accessing the camera. Please try again.</p>
           </div>
           <button
             onClick={onRequestPermission}
-            className={dark
-              ? 'rounded-pill bg-studio-800 px-6 py-3 font-medium text-cream-200 shadow-soft transition-all hover:bg-studio-700 hover:shadow-card border border-studio-700'
-              : 'rounded-pill bg-gray-200 px-6 py-3 font-medium text-gray-700 shadow-soft transition-all hover:bg-gray-300 hover:shadow-card'
+            className={
+              dark
+                ? 'rounded-2xl bg-white/10 border border-white/20 px-6 py-3 font-medium text-white/80 shadow-lg transition-all hover:bg-white/20'
+                : 'rounded-pill bg-gray-200 px-6 py-3 font-medium text-gray-700 shadow-soft transition-all hover:bg-gray-300 hover:shadow-card'
             }
           >
             Try Again

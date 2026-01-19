@@ -119,11 +119,10 @@ export default function CapturePage() {
   const MuteButton = () => (
     <button
       onClick={toggleMute}
-      className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/30 hover:bg-black/50 transition-colors"
+      className="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-black/30 backdrop-blur-sm hover:bg-black/50 transition-colors"
       aria-label={isMuted ? 'Unmute shutter sound' : 'Mute shutter sound'}
     >
       {isMuted ? (
-        // Muted icon (speaker with X)
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -139,7 +138,6 @@ export default function CapturePage() {
           <line x1="17" y1="9" x2="23" y2="15" />
         </svg>
       ) : (
-        // Speaker icon
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -160,9 +158,9 @@ export default function CapturePage() {
 
   // Render capture viewfinder UI (used during capture and retake)
   const renderViewfinder = (showControls: boolean, isRetakeMode: boolean = false) => (
-    <div className="flex-1">
-      {/* Viewfinder with rounded corners and subtle border */}
-      <div className="relative aspect-video rounded-2xl overflow-hidden border border-studio-800/50 shadow-elevated">
+    <div className="flex flex-col items-center gap-6">
+      {/* Viewfinder with rounded corners - LARGER */}
+      <div className="relative w-full max-w-2xl aspect-video rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10">
         <CameraViewfinder
           videoRef={videoRef}
           stream={stream}
@@ -182,10 +180,10 @@ export default function CapturePage() {
 
       {/* Controls below viewfinder */}
       {showControls && (
-        <div className="flex flex-col items-center gap-4 mt-6">
+        <div className="flex flex-col items-center gap-5">
           {isRetakeMode ? (
             // Retake mode - show retake indicator
-            <p className="text-lg font-semibold text-hot-pink">
+            <p className="text-lg font-semibold text-pink-400">
               Retaking photo {(getCurrentPhotoIndex() ?? 0) + 1}
             </p>
           ) : (
@@ -193,24 +191,27 @@ export default function CapturePage() {
             <>
               {/* Capture button - only show when idle */}
               {sequenceState.status === 'idle' && (
-                <CaptureButton onClick={startSequence} disabled={!canStartCapture} />
+                <div className="flex flex-col items-center gap-3">
+                  <CaptureButton onClick={startSequence} disabled={!canStartCapture} />
+                  {/* Keyboard hint */}
+                  <div className="flex items-center gap-2 text-white/40 text-sm">
+                    <span>or press</span>
+                    <kbd className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 font-mono text-white/70 text-xs">
+                      Space
+                    </kbd>
+                    <span>to start</span>
+                  </div>
+                </div>
               )}
 
               {/* Status text during capture sequence */}
               {sequenceState.status === 'interval' && (
-                <p className="text-lg font-semibold text-hot-pink animate-pulse">Get Ready!</p>
+                <p className="text-xl font-bold text-pink-400 animate-pulse">Get Ready!</p>
               )}
 
               {/* Photo indicator */}
               {isCapturing && (
-                <p className="text-sm text-cream-200">
-                  Photo {(getCurrentPhotoIndex() ?? 0) + 1} of 4
-                </p>
-              )}
-
-              {/* Hint text when idle */}
-              {sequenceState.status === 'idle' && (
-                <p className="text-sm text-studio-600">Press the button or spacebar to start</p>
+                <p className="text-sm text-white/60">Photo {(getCurrentPhotoIndex() ?? 0) + 1} of 4</p>
               )}
             </>
           )}
@@ -219,7 +220,7 @@ export default function CapturePage() {
 
       {/* Photo thumbnails - only during initial capture */}
       {!isRetakeMode && (
-        <div className="py-4">
+        <div className="pt-2">
           <PhotoThumbnails photos={photos} currentIndex={getCurrentPhotoIndex()} dark />
         </div>
       )}
@@ -233,10 +234,10 @@ export default function CapturePage() {
       intensity={lightSettings.tintIntensity || 0.8}
       glowEnabled={cameraState === 'active'}
     >
-      <div className="max-w-5xl mx-auto">
+      <div className="w-full max-w-6xl mx-auto">
         {/* Show camera permission flow if camera not active */}
         {cameraState !== 'active' && (
-          <div className="max-w-2xl mx-auto">
+          <div className="max-w-md mx-auto">
             <CameraPermission state={cameraState} onRequestPermission={startCamera} dark />
           </div>
         )}
@@ -246,9 +247,9 @@ export default function CapturePage() {
           <>
             {/* IDLE or CAPTURING states - show full capture UI */}
             {(sequenceState.status === 'idle' || isCapturing) && (
-              <div className="flex flex-col lg:flex-row gap-6">
-                {/* Light panel on left (top on mobile) */}
-                <div className="lg:order-1 order-2 shrink-0">
+              <div className="flex flex-col lg:flex-row gap-8 items-start">
+                {/* Light panel on left */}
+                <div className="hidden lg:block shrink-0 order-1">
                   <LightPanel
                     settings={lightSettings}
                     presets={presets}
@@ -263,8 +264,8 @@ export default function CapturePage() {
                   />
                 </div>
 
-                {/* Viewfinder area */}
-                <div className="lg:order-2 order-1 flex-1">{renderViewfinder(true)}</div>
+                {/* Viewfinder area - takes remaining space */}
+                <div className="flex-1 order-2">{renderViewfinder(true)}</div>
               </div>
             )}
 
@@ -272,8 +273,8 @@ export default function CapturePage() {
             {sequenceState.status === 'reviewing' && (
               <div className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-2xl font-semibold text-cream-100 mb-2">Review Your Photos</h2>
-                  <p className="text-studio-600">Hover over a photo to retake it</p>
+                  <h2 className="text-3xl font-bold text-white mb-2">Review Your Photos</h2>
+                  <p className="text-white/50">Hover over a photo to retake it</p>
                 </div>
 
                 <PhotoGrid photos={sequenceState.photos} onRetake={startRetake} dark />
@@ -282,13 +283,13 @@ export default function CapturePage() {
                 <div className="flex justify-center gap-4">
                   <button
                     onClick={reset}
-                    className="px-6 py-3 rounded-pill bg-studio-800 text-cream-200 font-medium shadow-soft hover:bg-studio-700 transition-colors border border-studio-700"
+                    className="px-6 py-3 rounded-2xl bg-white/10 text-white/80 font-medium shadow-lg hover:bg-white/20 transition-all duration-200 border border-white/10"
                   >
                     Start Over
                   </button>
                   <button
                     onClick={handleContinueToEditor}
-                    className="px-8 py-4 rounded-pill bg-hot-pink text-white text-lg font-semibold shadow-card hover:bg-blush-500 transition-colors"
+                    className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-lg font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
                   >
                     Continue to Editor
                   </button>
@@ -297,9 +298,7 @@ export default function CapturePage() {
             )}
 
             {/* RETAKING state - show viewfinder for single photo capture */}
-            {isRetaking && (
-              <div className="max-w-2xl mx-auto">{renderViewfinder(true, true)}</div>
-            )}
+            {isRetaking && <div className="max-w-2xl mx-auto">{renderViewfinder(true, true)}</div>}
 
             {/* COMPARING state - show side-by-side comparison */}
             {sequenceState.status === 'comparing' && (
@@ -316,16 +315,14 @@ export default function CapturePage() {
             {sequenceState.status === 'complete' && (
               <div className="text-center space-y-6">
                 <div>
-                  <h2 className="text-2xl font-semibold text-cream-100 mb-2">
-                    Photos Ready!
-                  </h2>
-                  <p className="text-studio-600">Your photos are ready for the editor</p>
+                  <h2 className="text-3xl font-bold text-white mb-2">Photos Ready!</h2>
+                  <p className="text-white/50">Your photos are ready for the editor</p>
                 </div>
 
                 <div className="flex justify-center gap-4">
                   <button
                     onClick={reset}
-                    className="px-6 py-3 rounded-pill bg-studio-800 text-cream-200 font-medium shadow-soft hover:bg-studio-700 transition-colors border border-studio-700"
+                    className="px-6 py-3 rounded-2xl bg-white/10 text-white/80 font-medium shadow-lg hover:bg-white/20 transition-all duration-200 border border-white/10"
                   >
                     Start Over
                   </button>
