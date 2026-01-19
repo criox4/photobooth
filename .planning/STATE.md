@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2025-01-19)
 ## Current Position
 
 Phase: 2 of 7 (Camera Capture Core)
-Plan: 1 of 3 in current phase - COMPLETE
+Plan: 2 of 3 in current phase - COMPLETE
 Status: In progress
-Last activity: 2026-01-19 — Completed 02-01-PLAN.md (Camera Hook & Permission UI)
+Last activity: 2026-01-19 — Completed 02-02-PLAN.md (Capture Sequence & Countdown)
 
-Progress: [███░░░░░░░] 20% (3/15 total plans)
+Progress: [███░░░░░░░] 27% (4/15 total plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 4.3 min
-- Total execution time: 0.22 hours
+- Total plans completed: 4
+- Average duration: 4 min
+- Total execution time: 0.27 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1-Foundation | 2/2 | 11 min | 5.5 min |
-| 2-Camera Capture Core | 1/3 | 2 min | 2 min |
+| 2-Camera Capture Core | 2/3 | 4 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3 min), 01-02 (8 min), 02-01 (2 min)
+- Last 5 plans: 01-01 (3 min), 01-02 (8 min), 02-01 (2 min), 02-02 (2 min)
 - Trend: Accelerating velocity
 
 *Updated after each plan completion*
@@ -54,6 +54,9 @@ Recent decisions affecting current work:
 | Inline SVG icons | Avoid external icon library dependency | 02-01 |
 | streamRef pattern | Prevent re-renders during camera lifecycle | 02-01 |
 | Mirrored video for selfie | User expectation for front-facing camera | 02-01 |
+| 5-state capture machine | Explicit state machine for 4-photo capture flow | 02-02 |
+| Timer refs with cleanup | Prevent memory leaks with clearAllTimers callback | 02-02 |
+| Key prop animation restart | Force CSS animation restart on value change | 02-02 |
 
 ### Patterns Established
 
@@ -68,6 +71,9 @@ Recent decisions affecting current work:
 | useCamera hook | State machine pattern for camera permissions | 02-01 |
 | 'use client' directive | Required for browser API access | 02-01 |
 | MediaStream cleanup | Always stop tracks in useEffect cleanup | 02-01 |
+| State machine hooks | Discriminated union types for explicit state | 02-02 |
+| Timer cleanup pattern | useRef for timers, clearAllTimers callback | 02-02 |
+| Animation restart | Key prop forces React to remount element | 02-02 |
 
 ### Pending Todos
 
@@ -80,8 +86,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-19
-Stopped at: Completed 02-01-PLAN.md (Camera Hook & Permission UI)
+Stopped at: Completed 02-02-PLAN.md (Capture Sequence & Countdown)
 Resume file: None
 
 ---
-*Next step: Execute 02-02-PLAN.md (Capture Sequence & Countdown) with `/gsd:execute-plan`*
+*Next step: Execute 02-03-PLAN.md (Camera UI Integration) with `/gsd:execute-plan`*
