@@ -13,7 +13,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **CAPT-02**: User sees 3-second countdown before each photo with visual feedback
 - [x] **CAPT-03**: User triggers first photo, remaining 3 fire automatically (hybrid capture)
 - [ ] **CAPT-04**: User can preview captured photos and retake any shot before proceeding
-- [ ] **CAPT-05**: User can adjust virtual ring light with brightness, warmth, and color tint controls
+- [x] **CAPT-05**: User can adjust virtual ring light with brightness, warmth, and color tint controls
 
 ### Editor
 
@@ -74,7 +74,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CAPT-02 | Phase 2 | Complete |
 | CAPT-03 | Phase 2 | Complete |
 | CAPT-04 | Phase 4 | Pending |
-| CAPT-05 | Phase 3 | Pending |
+| CAPT-05 | Phase 3 | Complete |
 | EDIT-01 | Phase 5 | Pending |
 | EDIT-02 | Phase 5 | Pending |
 | EXPO-01 | Phase 6 | Pending |
