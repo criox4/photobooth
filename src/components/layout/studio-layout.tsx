@@ -89,16 +89,12 @@ export function StudioLayout({
       className="min-h-screen relative flex items-center justify-center p-8"
       style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
     >
-      {/* Ring light container - wraps around content */}
+      {/* Ring light - full viewport with padding */}
       <div
-        className={`relative w-full max-w-7xl transition-all duration-500 ease-out ${
-          glowEnabled ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        className={`fixed inset-6 transition-all duration-500 ease-out pointer-events-none ${
+          glowEnabled ? 'opacity-100' : 'opacity-0'
         }`}
-        style={{
-          position: 'fixed',
-          inset: '32px',
-          ...ringLightStyle,
-        }}
+        style={ringLightStyle}
         aria-hidden="true"
       />
 
