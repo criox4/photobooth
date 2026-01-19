@@ -5,10 +5,11 @@ import { useEffect, useRef } from 'react';
 interface CameraViewfinderProps {
   videoRef: React.RefObject<HTMLVideoElement | null>;
   stream: MediaStream | null;
+  filterStyle?: string;  // CSS filter string
   className?: string;
 }
 
-export function CameraViewfinder({ videoRef, stream, className = '' }: CameraViewfinderProps) {
+export function CameraViewfinder({ videoRef, stream, filterStyle, className = '' }: CameraViewfinderProps) {
   const localVideoRef = useRef<HTMLVideoElement>(null);
 
   // Use the passed ref or fall back to local ref
@@ -33,7 +34,10 @@ export function CameraViewfinder({ videoRef, stream, className = '' }: CameraVie
         playsInline
         muted
         className="h-full w-full object-cover"
-        style={{ transform: 'scaleX(-1)' }}
+        style={{
+          transform: 'scaleX(-1)',
+          filter: filterStyle || 'none',
+        }}
       />
     </div>
   );
