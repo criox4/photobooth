@@ -31,11 +31,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Tailwind CSS configured with custom pastel color palette (blush pink, sage green, lavender, cream)
   3. Base layout component exists with Pinterest aesthetic (soft shadows, minimalist frames, clean typography)
   4. Design tokens documented for consistent use across components
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — Scaffold Next.js 15 project with TypeScript, Tailwind v4, and verify dev server
+- [ ] 01-02-PLAN.md — Implement Pinterest design tokens and base layout/UI components
 
 ### Phase 2: Camera Capture Core
 **Goal**: Users can access their webcam and capture 4 photos with countdown timing
@@ -139,7 +139,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Not started | - |
+| 1. Foundation | 0/2 | Planned | - |
 | 2. Camera Capture Core | 0/3 | Not started | - |
 | 3. Virtual Ring Light | 0/2 | Not started | - |
 | 4. Capture Review | 0/2 | Not started | - |
@@ -149,4 +149,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 ---
 *Roadmap created: 2025-01-19*
+*Phase 1 planned: 2025-01-19*
 *Coverage: 12/12 v1 requirements mapped*
