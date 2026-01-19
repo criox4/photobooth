@@ -7,6 +7,8 @@ import { PhotoSlot } from './photo-slot';
 interface PhotoGridProps {
   photos: string[];
   onRetake?: (index: number) => void;
+  /** Use dark theme styling */
+  dark?: boolean;
 }
 
 const containerClasses: Record<LayoutMode, string> = {
@@ -21,7 +23,7 @@ const slotClasses: Record<LayoutMode, string> = {
   horizontal: 'aspect-[3/4] h-48 flex-shrink-0',
 };
 
-export function PhotoGrid({ photos, onRetake }: PhotoGridProps) {
+export function PhotoGrid({ photos, onRetake, dark = false }: PhotoGridProps) {
   const [layout, setLayout] = useState<LayoutMode>('grid');
   const [isHydrated, setIsHydrated] = useState(false);
 
@@ -48,7 +50,7 @@ export function PhotoGrid({ photos, onRetake }: PhotoGridProps) {
   return (
     <div className="space-y-6">
       {/* Layout Switcher */}
-      <LayoutSwitcher layout={layout} onLayoutChange={handleLayoutChange} />
+      <LayoutSwitcher layout={layout} onLayoutChange={handleLayoutChange} dark={dark} />
 
       {/* Photo Container */}
       <div className={containerClasses[layout]}>
@@ -66,6 +68,7 @@ export function PhotoGrid({ photos, onRetake }: PhotoGridProps) {
               index={index}
               onRetake={onRetake || (() => {})}
               className="w-full h-full"
+              dark={dark}
             />
           </div>
         ))}

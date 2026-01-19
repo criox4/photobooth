@@ -47,6 +47,19 @@
   --color-cream-200: oklch(0.95 0.015 85);
   --color-cream-300: oklch(0.93 0.02 85);
 
+  /* Studio Dark Theme - immersive capture experience */
+  --color-studio-950: oklch(0.12 0.02 280);  /* Deep purple-black */
+  --color-studio-900: oklch(0.18 0.025 280); /* Dark purple */
+  --color-studio-800: oklch(0.25 0.03 280);  /* Charcoal purple */
+  --color-studio-700: oklch(0.35 0.035 280); /* Muted purple */
+  --color-studio-600: oklch(0.45 0.04 280);  /* Light purple-gray */
+
+  /* Vibrant Accents for dark theme */
+  --color-hot-pink: oklch(0.7 0.25 350);     /* Vibrant pink */
+  --color-electric-blue: oklch(0.7 0.2 250); /* Electric blue */
+  --color-sunny-yellow: oklch(0.9 0.15 90);  /* Sunny yellow */
+  --color-mint-green: oklch(0.8 0.15 160);   /* Fresh mint */
+
   /* Soft Shadows - Layered for realistic depth */
   --shadow-soft: 0 1px 2px oklch(0.2 0 0 / 0.05),
                  0 2px 4px oklch(0.2 0 0 / 0.05);

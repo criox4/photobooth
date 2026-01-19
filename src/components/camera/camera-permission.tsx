@@ -5,25 +5,40 @@ import type { CameraState } from '@/hooks/use-camera';
 interface CameraPermissionProps {
   state: CameraState;
   onRequestPermission: () => void;
+  /** Use dark theme styling */
+  dark?: boolean;
 }
 
-export function CameraPermission({ state, onRequestPermission }: CameraPermissionProps) {
+export function CameraPermission({ state, onRequestPermission, dark = false }: CameraPermissionProps) {
+  const containerClass = dark
+    ? 'flex min-h-64 flex-col items-center justify-center rounded-card bg-studio-900/80 p-8 shadow-card border border-studio-800'
+    : 'flex min-h-64 flex-col items-center justify-center rounded-card bg-cream-50 p-8 shadow-card';
+
+  const iconBgClass = dark ? 'bg-studio-800' : 'bg-blush-100';
+  const titleClass = dark ? 'text-lg font-semibold text-cream-100' : 'text-lg font-semibold text-gray-800';
+  const textClass = dark ? 'mt-1 text-sm text-studio-600' : 'mt-1 text-sm text-gray-600';
+  const spinnerColor = dark ? 'text-hot-pink' : 'text-blush-400';
+  const loadingTextClass = dark ? 'text-studio-600' : 'text-gray-600';
+
   return (
-    <div className="flex min-h-64 flex-col items-center justify-center rounded-card bg-cream-50 p-8 shadow-card">
+    <div className={containerClass}>
       {state === 'idle' && (
         <div className="flex flex-col items-center gap-4 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blush-100">
-            <CameraIcon className="h-8 w-8 text-blush-500" />
+          <div className={`flex h-16 w-16 items-center justify-center rounded-full ${iconBgClass}`}>
+            <CameraIcon className={dark ? 'h-8 w-8 text-hot-pink' : 'h-8 w-8 text-blush-500'} />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-gray-800">Enable Camera</h3>
-            <p className="mt-1 text-sm text-gray-600">
+            <h3 className={titleClass}>Enable Camera</h3>
+            <p className={textClass}>
               Allow camera access to start capturing photos
             </p>
           </div>
           <button
             onClick={onRequestPermission}
-            className="rounded-pill bg-blush-400 px-6 py-3 font-medium text-white shadow-soft transition-all hover:bg-blush-500 hover:shadow-card"
+            className={dark
+              ? 'rounded-pill bg-hot-pink px-6 py-3 font-medium text-white shadow-soft transition-all hover:bg-blush-500 hover:shadow-card'
+              : 'rounded-pill bg-blush-400 px-6 py-3 font-medium text-white shadow-soft transition-all hover:bg-blush-500 hover:shadow-card'
+            }
           >
             Enable Camera
           </button>
@@ -33,20 +48,20 @@ export function CameraPermission({ state, onRequestPermission }: CameraPermissio
       {state === 'requesting' && (
         <div className="flex flex-col items-center gap-4 text-center">
           <div className="flex h-16 w-16 items-center justify-center">
-            <LoadingSpinner className="h-10 w-10 text-blush-400" />
+            <LoadingSpinner className={`h-10 w-10 ${spinnerColor}`} />
           </div>
-          <p className="text-gray-600">Requesting camera access...</p>
+          <p className={loadingTextClass}>Requesting camera access...</p>
         </div>
       )}
 
       {state === 'denied' && (
         <div className="flex flex-col items-center gap-4 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+          <div className={`flex h-16 w-16 items-center justify-center rounded-full ${dark ? 'bg-red-900/50' : 'bg-red-100'}`}>
             <XCircleIcon className="h-8 w-8 text-red-500" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-red-600">Camera Access Denied</h3>
-            <p className="mt-1 text-sm text-gray-600">
+            <h3 className="text-lg font-semibold text-red-500">Camera Access Denied</h3>
+            <p className={textClass}>
               Please enable camera in your browser settings and refresh the page.
             </p>
           </div>
@@ -55,12 +70,12 @@ export function CameraPermission({ state, onRequestPermission }: CameraPermissio
 
       {state === 'not-found' && (
         <div className="flex flex-col items-center gap-4 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-100">
-            <AlertTriangleIcon className="h-8 w-8 text-amber-600" />
+          <div className={`flex h-16 w-16 items-center justify-center rounded-full ${dark ? 'bg-amber-900/50' : 'bg-amber-100'}`}>
+            <AlertTriangleIcon className="h-8 w-8 text-amber-500" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-amber-700">No Camera Found</h3>
-            <p className="mt-1 text-sm text-gray-600">
+            <h3 className="text-lg font-semibold text-amber-500">No Camera Found</h3>
+            <p className={textClass}>
               Please connect a camera and refresh the page.
             </p>
           </div>
@@ -69,18 +84,21 @@ export function CameraPermission({ state, onRequestPermission }: CameraPermissio
 
       {state === 'error' && (
         <div className="flex flex-col items-center gap-4 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+          <div className={`flex h-16 w-16 items-center justify-center rounded-full ${dark ? 'bg-red-900/50' : 'bg-red-100'}`}>
             <XCircleIcon className="h-8 w-8 text-red-500" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-red-600">Something Went Wrong</h3>
-            <p className="mt-1 text-sm text-gray-600">
+            <h3 className="text-lg font-semibold text-red-500">Something Went Wrong</h3>
+            <p className={textClass}>
               An error occurred accessing the camera. Please try again.
             </p>
           </div>
           <button
             onClick={onRequestPermission}
-            className="rounded-pill bg-gray-200 px-6 py-3 font-medium text-gray-700 shadow-soft transition-all hover:bg-gray-300 hover:shadow-card"
+            className={dark
+              ? 'rounded-pill bg-studio-800 px-6 py-3 font-medium text-cream-200 shadow-soft transition-all hover:bg-studio-700 hover:shadow-card border border-studio-700'
+              : 'rounded-pill bg-gray-200 px-6 py-3 font-medium text-gray-700 shadow-soft transition-all hover:bg-gray-300 hover:shadow-card'
+            }
           >
             Try Again
           </button>
