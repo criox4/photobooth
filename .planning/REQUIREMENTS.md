@@ -70,24 +70,24 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CAPT-01 | - | Pending |
-| CAPT-02 | - | Pending |
-| CAPT-03 | - | Pending |
-| CAPT-04 | - | Pending |
-| CAPT-05 | - | Pending |
-| EDIT-01 | - | Pending |
-| EDIT-02 | - | Pending |
-| EXPO-01 | - | Pending |
-| EXPO-02 | - | Pending |
-| UIUX-01 | - | Pending |
-| UIUX-02 | - | Pending |
-| UIUX-03 | - | Pending |
+| CAPT-01 | Phase 2 | Pending |
+| CAPT-02 | Phase 2 | Pending |
+| CAPT-03 | Phase 2 | Pending |
+| CAPT-04 | Phase 4 | Pending |
+| CAPT-05 | Phase 3 | Pending |
+| EDIT-01 | Phase 5 | Pending |
+| EDIT-02 | Phase 5 | Pending |
+| EXPO-01 | Phase 6 | Pending |
+| EXPO-02 | Phase 6 | Pending |
+| UIUX-01 | Phase 7 | Pending |
+| UIUX-02 | Phase 1 | Pending |
+| UIUX-03 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 12 total
-- Mapped to phases: 0
-- Unmapped: 12 (pending roadmap creation)
+- Mapped to phases: 12
+- Unmapped: 0
 
 ---
 *Requirements defined: 2025-01-19*
-*Last updated: 2025-01-19 after initial definition*
+*Last updated: 2025-01-19 after roadmap creation*
