@@ -63,11 +63,11 @@ Plans:
   2. User sees warmth slider (cool to warm) that adjusts color temperature
   3. User sees color tint options that apply subtle lighting tones
   4. Lighting adjustments apply to captured photos (not just preview)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+- [ ] 03-01-PLAN.md — Filter utilities, light settings hook, and enhanced capture with filter support
+- [ ] 03-02-PLAN.md — Light panel UI components, viewfinder glow, and capture page integration
 
 ### Phase 4: Capture Review
 **Goal**: Users can review their 4 photos and retake any before proceeding to editing
@@ -141,7 +141,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2025-01-19 |
 | 2. Camera Capture Core | 3/3 | Complete | 2025-01-19 |
-| 3. Virtual Ring Light | 0/2 | Not started | - |
+| 3. Virtual Ring Light | 0/2 | Planned | - |
 | 4. Capture Review | 0/2 | Not started | - |
 | 5. Photostrip Editor | 0/2 | Not started | - |
 | 6. Export System | 0/2 | Not started | - |
@@ -151,4 +151,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 *Roadmap created: 2025-01-19*
 *Phase 1 planned: 2025-01-19*
 *Phase 2 planned: 2025-01-19*
+*Phase 3 planned: 2025-01-19*
 *Coverage: 12/12 v1 requirements mapped*
