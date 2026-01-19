@@ -69,14 +69,14 @@ export function useLightSettings(): UseLightSettingsReturn {
     setSettings((prev) => ({ ...prev, tintIntensity: value }));
   }, []);
 
-  // Apply a preset's values to current settings
+  // Apply a preset's values - only brightness and warmth, preserve ring light settings
   const applyPreset = useCallback((preset: LightPreset) => {
-    setSettings({
+    setSettings((prev) => ({
+      ...prev,
       brightness: preset.brightness,
       warmth: preset.warmth,
-      tintColor: preset.tintColor,
-      tintIntensity: preset.tintIntensity,
-    });
+      // Keep existing tintColor and tintIntensity - ring light is separate
+    }));
   }, []);
 
   // Reset to default settings
