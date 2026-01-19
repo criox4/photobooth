@@ -3,14 +3,18 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 
 /**
- * State machine for the 4-photo capture sequence
- * Flow: idle -> countdown -> capturing -> interval (repeat 3x) -> complete
+ * State machine for the 4-photo capture sequence with review flow
+ * Flow: idle -> countdown -> capturing -> interval (repeat 3x) -> reviewing
+ * Review flow: reviewing <-> retaking -> comparing -> reviewing -> complete
  */
 export type SequenceState =
   | { status: 'idle' }
   | { status: 'countdown'; photoIndex: number; secondsRemaining: number }
   | { status: 'capturing'; photoIndex: number }
   | { status: 'interval'; photoIndex: number }
+  | { status: 'reviewing'; photos: string[] }
+  | { status: 'retaking'; photoIndex: number; photos: string[] }
+  | { status: 'comparing'; photoIndex: number; originalPhoto: string; newPhoto: string; photos: string[] }
   | { status: 'complete'; photos: string[] };
 
 export interface UseCaptureSequenceOptions {
@@ -33,6 +37,12 @@ export interface UseCaptureSequenceReturn {
   startSequence: () => void;
   /** Reset to idle state and clear all photos */
   reset: () => void;
+  /** Start retaking a specific photo (initiates single-photo capture) */
+  startRetake: (photoIndex: number) => void;
+  /** Confirm or reject the retaken photo */
+  confirmRetake: (useNew: boolean) => void;
+  /** Finish review and mark sequence as complete */
+  finishReview: () => void;
 }
 
 /**
@@ -40,6 +50,8 @@ export interface UseCaptureSequenceReturn {
  * - First photo requires manual trigger (user controls when to start)
  * - Remaining 3 photos fire automatically with interval
  * - Each capture preceded by countdown
+ * - After all photos, transitions to review state for user inspection
+ * - User can retake any photo and compare before confirming
  */
 export function useCaptureSequence(
   options: UseCaptureSequenceOptions
@@ -58,6 +70,13 @@ export function useCaptureSequence(
   const countdownTimerRef = useRef<NodeJS.Timeout | null>(null);
   const intervalTimerRef = useRef<NodeJS.Timeout | null>(null);
   const captureTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Ref to track if we're in retake mode (single photo capture)
+  const retakeContextRef = useRef<{
+    photoIndex: number;
+    originalPhoto: string;
+    photos: string[];
+  } | null>(null);
 
   // Clear all timers
   const clearAllTimers = useCallback(() => {
@@ -78,19 +97,46 @@ export function useCaptureSequence(
   // Handle capture completion and transition to next state
   const handleCapture = useCallback(
     (photoIndex: number) => {
-      setState({ status: 'capturing', photoIndex });
+      setState((currentState) => {
+        // If we're in retaking mode, stay in that context
+        if (currentState.status === 'retaking') {
+          return { status: 'capturing', photoIndex };
+        }
+        return { status: 'capturing', photoIndex };
+      });
 
       // Small delay to show capturing state, then take photo
       captureTimeoutRef.current = setTimeout(() => {
         const imageData = onCapture();
 
+        // Check if this is a retake capture
+        if (retakeContextRef.current !== null) {
+          const context = retakeContextRef.current;
+          if (imageData) {
+            // Transition to comparing state
+            setState({
+              status: 'comparing',
+              photoIndex: context.photoIndex,
+              originalPhoto: context.originalPhoto,
+              newPhoto: imageData,
+              photos: context.photos,
+            });
+          } else {
+            // Capture failed, return to reviewing
+            setState({ status: 'reviewing', photos: context.photos });
+          }
+          retakeContextRef.current = null;
+          return;
+        }
+
+        // Normal capture flow
         if (imageData) {
           setPhotos((prev) => {
             const newPhotos = [...prev, imageData];
 
-            // Check if sequence is complete
+            // Check if sequence is complete - transition to reviewing
             if (newPhotos.length >= totalPhotos) {
-              setState({ status: 'complete', photos: newPhotos });
+              setState({ status: 'reviewing', photos: newPhotos });
             } else {
               // Transition to interval before next countdown
               setState({ status: 'interval', photoIndex });
@@ -100,14 +146,14 @@ export function useCaptureSequence(
           });
         } else {
           // Capture failed, but continue sequence
-          if (photoIndex + 1 >= totalPhotos) {
-            setPhotos((prev) => {
-              setState({ status: 'complete', photos: prev });
-              return prev;
-            });
-          } else {
-            setState({ status: 'interval', photoIndex });
-          }
+          setPhotos((prev) => {
+            if (photoIndex + 1 >= totalPhotos) {
+              setState({ status: 'reviewing', photos: prev });
+            } else {
+              setState({ status: 'interval', photoIndex });
+            }
+            return prev;
+          });
         }
       }, 100);
     },
@@ -154,6 +200,7 @@ export function useCaptureSequence(
   const startSequence = useCallback(() => {
     if (state.status !== 'idle') return;
     setPhotos([]);
+    retakeContextRef.current = null;
     startCountdown(0);
   }, [state.status, startCountdown]);
 
@@ -162,7 +209,60 @@ export function useCaptureSequence(
     clearAllTimers();
     setState({ status: 'idle' });
     setPhotos([]);
+    retakeContextRef.current = null;
   }, [clearAllTimers]);
+
+  // Start retaking a specific photo
+  const startRetake = useCallback(
+    (photoIndex: number) => {
+      if (state.status !== 'reviewing') return;
+
+      const currentPhotos = state.photos;
+      const originalPhoto = currentPhotos[photoIndex];
+
+      // Store context for when capture completes
+      retakeContextRef.current = {
+        photoIndex,
+        originalPhoto,
+        photos: currentPhotos,
+      };
+
+      // Transition to retaking state
+      setState({ status: 'retaking', photoIndex, photos: currentPhotos });
+
+      // Start countdown for single photo capture
+      startCountdown(photoIndex);
+    },
+    [state, startCountdown]
+  );
+
+  // Confirm or reject the retaken photo
+  const confirmRetake = useCallback(
+    (useNew: boolean) => {
+      if (state.status !== 'comparing') return;
+
+      const { photoIndex, newPhoto, photos: currentPhotos } = state;
+
+      if (useNew) {
+        // Replace the photo at the index with the new one
+        const updatedPhotos = [...currentPhotos];
+        updatedPhotos[photoIndex] = newPhoto;
+        setPhotos(updatedPhotos);
+        setState({ status: 'reviewing', photos: updatedPhotos });
+      } else {
+        // Keep original, return to reviewing
+        setState({ status: 'reviewing', photos: currentPhotos });
+      }
+    },
+    [state]
+  );
+
+  // Finish review and mark sequence as complete
+  const finishReview = useCallback(() => {
+    if (state.status !== 'reviewing') return;
+    setState({ status: 'complete', photos: state.photos });
+    setPhotos(state.photos);
+  }, [state]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -176,5 +276,8 @@ export function useCaptureSequence(
     photos,
     startSequence,
     reset,
+    startRetake,
+    confirmRetake,
+    finishReview,
   };
 }
