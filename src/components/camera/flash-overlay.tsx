@@ -3,20 +3,24 @@
 interface FlashOverlayProps {
   /** Whether to show the flash effect */
   show: boolean;
+  /** Key for forcing animation restart on each capture */
+  flashKey?: number;
 }
 
 /**
- * Full-screen white flash overlay for capture feedback
- * Renders only when show is true, using the flash animation
+ * Edge glow flash overlay for capture feedback
+ * Renders an inward-pulse glow effect from edges when capturing
+ * Uses key prop to force animation restart on subsequent captures
  */
-export function FlashOverlay({ show }: FlashOverlayProps) {
+export function FlashOverlay({ show, flashKey }: FlashOverlayProps) {
   if (!show) {
     return null;
   }
 
   return (
     <div
-      className="absolute inset-0 bg-white pointer-events-none animate-flash"
+      key={flashKey}
+      className="absolute inset-0 pointer-events-none animate-edge-glow"
       aria-hidden="true"
     />
   );
