@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { LayoutSwitcher, LayoutMode } from './layout-switcher';
+import { PhotoSlot } from './photo-slot';
 
 interface PhotoGridProps {
   photos: string[];
@@ -56,16 +57,15 @@ export function PhotoGrid({ photos, onRetake }: PhotoGridProps) {
             key={index}
             className={`
               ${slotClasses[layout]}
-              rounded-card shadow-card overflow-hidden
               opacity-0 animate-fly-in
             `}
             style={{ animationDelay: `${index * 100}ms` }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={photo}
-              alt={`Captured photo ${index + 1}`}
-              className="w-full h-full object-cover"
+            <PhotoSlot
+              photo={photo}
+              index={index}
+              onRetake={onRetake || (() => {})}
+              className="w-full h-full"
             />
           </div>
         ))}
