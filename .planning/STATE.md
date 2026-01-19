@@ -5,7 +5,7 @@
 See: .planning/PROJECT.md (updated 2025-01-19)
 
 **Core value:** Bring the playful, memorable photobooth experience to anyone with a webcam — no physical booth required.
-**Current focus:** Phase 3 - Virtual Ring Light (Complete)
+**Current focus:** Phase 4 - Capture Review (Next)
 
 ## Current Position
 
@@ -105,8 +105,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-19
-Stopped at: Completed 03-02-PLAN.md (Phase 3 complete)
+Stopped at: Phase 3 complete - verified and approved
 Resume file: None
 
 ---
-*Next step: Start Phase 4 - Photo Strip Generation*
+*Next step: Plan Phase 4 - Capture Review (run `/gsd:discuss-phase 4` or `/gsd:plan-phase 4`)*
