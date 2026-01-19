@@ -1,0 +1,152 @@
+# Roadmap: Photobooth
+
+## Overview
+
+This roadmap transforms a web-based photobooth concept into a fully functional application. The journey progresses from project foundation through camera capture, virtual ring light (the key differentiator), capture review, photostrip editing, export functionality, and finally mobile polish. Each phase delivers a verifiable, coherent capability that builds toward the core value: bringing the playful photobooth experience to anyone with a webcam.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Foundation** - Project setup with Next.js, Tailwind, and Pinterest aesthetic base
+- [ ] **Phase 2: Camera Capture Core** - Webcam access, countdown, and hybrid 4-photo capture sequence
+- [ ] **Phase 3: Virtual Ring Light** - Real-time lighting enhancement on webcam feed
+- [ ] **Phase 4: Capture Review** - Preview captured photos, retake any shot, smooth transitions
+- [ ] **Phase 5: Photostrip Editor** - Photo filters and classic 2x6" strip layout assembly
+- [ ] **Phase 6: Export System** - Download photostrip as PNG or JPG
+- [ ] **Phase 7: Mobile and Polish** - Responsive design and final UI refinements
+
+## Phase Details
+
+### Phase 1: Foundation
+**Goal**: Establish project infrastructure with Next.js 15.5, React 19, Tailwind CSS v4, and the Pinterest aesthetic design system
+**Depends on**: Nothing (first phase)
+**Requirements**: UIUX-02
+**Success Criteria** (what must be TRUE):
+  1. Next.js project runs locally with hot reload working
+  2. Tailwind CSS configured with custom pastel color palette (blush pink, sage green, lavender, cream)
+  3. Base layout component exists with Pinterest aesthetic (soft shadows, minimalist frames, clean typography)
+  4. Design tokens documented for consistent use across components
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: TBD
+- [ ] 01-02: TBD
+
+### Phase 2: Camera Capture Core
+**Goal**: Users can access their webcam and capture 4 photos with countdown timing
+**Depends on**: Phase 1
+**Requirements**: CAPT-01, CAPT-02, CAPT-03
+**Success Criteria** (what must be TRUE):
+  1. User can grant camera permission with clear UI feedback for all states (granted, denied, not found)
+  2. User sees 3-second countdown with visual indicator before each photo
+  3. User triggers first photo manually, remaining 3 fire automatically
+  4. Camera LED turns off when leaving capture screen (no memory leaks)
+  5. Works on Chrome, Firefox, Safari, Edge (modern browsers)
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: TBD
+- [ ] 02-02: TBD
+- [ ] 02-03: TBD
+
+### Phase 3: Virtual Ring Light
+**Goal**: Users can enhance their photos with real-time lighting adjustments before capture
+**Depends on**: Phase 2
+**Requirements**: CAPT-05
+**Success Criteria** (what must be TRUE):
+  1. User sees brightness slider that visually changes webcam feed in real-time
+  2. User sees warmth slider (cool to warm) that adjusts color temperature
+  3. User sees color tint options that apply subtle lighting tones
+  4. Lighting adjustments apply to captured photos (not just preview)
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: TBD
+- [ ] 03-02: TBD
+
+### Phase 4: Capture Review
+**Goal**: Users can review their 4 photos and retake any before proceeding to editing
+**Depends on**: Phase 3
+**Requirements**: CAPT-04, UIUX-03
+**Success Criteria** (what must be TRUE):
+  1. User sees all 4 captured photos displayed after capture sequence completes
+  2. User can tap/click any photo to retake just that one
+  3. User sees smooth animation when transitioning between capture and review screens
+  4. Flash effect animation plays when photo is captured
+  5. User can proceed to editor only when satisfied with all 4 photos
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: TBD
+- [ ] 04-02: TBD
+
+### Phase 5: Photostrip Editor
+**Goal**: Users can apply filters and see their photos arranged in the classic photostrip layout
+**Depends on**: Phase 4
+**Requirements**: EDIT-01, EDIT-02
+**Success Criteria** (what must be TRUE):
+  1. User can apply B&W filter to all photos
+  2. User can apply sepia filter to all photos
+  3. User can apply vintage filter to all photos
+  4. User can reset to original (no filter)
+  5. Photos display in 2x6" vertical strip layout with proper spacing and borders
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: TBD
+- [ ] 05-02: TBD
+
+### Phase 6: Export System
+**Goal**: Users can download their completed photostrip in standard image formats
+**Depends on**: Phase 5
+**Requirements**: EXPO-01, EXPO-02
+**Success Criteria** (what must be TRUE):
+  1. User can click "Download PNG" and receive a PNG file of their photostrip
+  2. User can click "Download JPG" and receive a JPG file of their photostrip
+  3. Downloaded images are high quality (not blurry or pixelated)
+  4. File names are descriptive (e.g., photostrip-2025-01-19.png)
+**Plans**: TBD
+
+Plans:
+- [ ] 06-01: TBD
+- [ ] 06-02: TBD
+
+### Phase 7: Mobile and Polish
+**Goal**: Application works beautifully on mobile devices with touch-optimized interactions
+**Depends on**: Phase 6
+**Requirements**: UIUX-01
+**Success Criteria** (what must be TRUE):
+  1. App displays correctly on mobile screens (iPhone, Android)
+  2. Camera capture works on mobile browsers (especially iOS Safari)
+  3. Touch interactions are responsive and intuitive
+  4. All buttons and controls are appropriately sized for touch
+  5. No horizontal scrolling on any screen size
+**Plans**: TBD
+
+Plans:
+- [ ] 07-01: TBD
+- [ ] 07-02: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation | 0/2 | Not started | - |
+| 2. Camera Capture Core | 0/3 | Not started | - |
+| 3. Virtual Ring Light | 0/2 | Not started | - |
+| 4. Capture Review | 0/2 | Not started | - |
+| 5. Photostrip Editor | 0/2 | Not started | - |
+| 6. Export System | 0/2 | Not started | - |
+| 7. Mobile and Polish | 0/2 | Not started | - |
+
+---
+*Roadmap created: 2025-01-19*
+*Coverage: 12/12 v1 requirements mapped*
