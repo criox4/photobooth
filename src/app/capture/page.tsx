@@ -231,6 +231,7 @@ export default function CapturePage() {
       warmth={lightSettings.warmth}
       tintColor={lightSettings.tintColor}
       intensity={lightSettings.tintIntensity || 0.8}
+      glowEnabled={cameraState === 'active'}
     >
       <div className="max-w-5xl mx-auto">
         {/* Show camera permission flow if camera not active */}

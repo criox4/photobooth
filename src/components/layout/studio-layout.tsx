@@ -11,6 +11,8 @@ interface StudioLayoutProps {
   tintColor?: string | null;
   /** Glow intensity (0-1) */
   intensity?: number;
+  /** Whether to show the edge glow (default: true) */
+  glowEnabled?: boolean;
 }
 
 /**
@@ -23,6 +25,7 @@ export function StudioLayout({
   warmth = 0,
   tintColor = null,
   intensity = 0.8,
+  glowEnabled = true,
 }: StudioLayoutProps) {
   // Calculate glow color based on warmth or tint - INCREASED intensity multipliers
   const glowColor = useMemo(() => {
@@ -79,9 +82,11 @@ export function StudioLayout({
 
   return (
     <div className="min-h-screen bg-studio-950 relative">
-      {/* Full-viewport glow layer */}
+      {/* Full-viewport glow layer - fades in when enabled */}
       <div
-        className="fixed inset-0 pointer-events-none transition-all duration-500 ease-out z-0"
+        className={`fixed inset-0 pointer-events-none transition-all duration-700 ease-out z-0 ${
+          glowEnabled ? 'opacity-100' : 'opacity-0'
+        }`}
         style={viewportGlowStyle}
         aria-hidden="true"
       />
