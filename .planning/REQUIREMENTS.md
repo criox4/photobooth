@@ -9,9 +9,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Capture
 
-- [ ] **CAPT-01**: User can access webcam with proper permission handling across browsers
-- [ ] **CAPT-02**: User sees 3-second countdown before each photo with visual feedback
-- [ ] **CAPT-03**: User triggers first photo, remaining 3 fire automatically (hybrid capture)
+- [x] **CAPT-01**: User can access webcam with proper permission handling across browsers
+- [x] **CAPT-02**: User sees 3-second countdown before each photo with visual feedback
+- [x] **CAPT-03**: User triggers first photo, remaining 3 fire automatically (hybrid capture)
 - [ ] **CAPT-04**: User can preview captured photos and retake any shot before proceeding
 - [ ] **CAPT-05**: User can adjust virtual ring light with brightness, warmth, and color tint controls
 
@@ -70,9 +70,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CAPT-01 | Phase 2 | Pending |
-| CAPT-02 | Phase 2 | Pending |
-| CAPT-03 | Phase 2 | Pending |
+| CAPT-01 | Phase 2 | Complete |
+| CAPT-02 | Phase 2 | Complete |
+| CAPT-03 | Phase 2 | Complete |
 | CAPT-04 | Phase 4 | Pending |
 | CAPT-05 | Phase 3 | Pending |
 | EDIT-01 | Phase 5 | Pending |

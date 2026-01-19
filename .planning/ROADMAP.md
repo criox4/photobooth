@@ -13,7 +13,7 @@ This roadmap transforms a web-based photobooth concept into a fully functional a
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Project setup with Next.js, Tailwind, and Pinterest aesthetic base
-- [ ] **Phase 2: Camera Capture Core** - Webcam access, countdown, and hybrid 4-photo capture sequence
+- [x] **Phase 2: Camera Capture Core** - Webcam access, countdown, and hybrid 4-photo capture sequence
 - [ ] **Phase 3: Virtual Ring Light** - Real-time lighting enhancement on webcam feed
 - [ ] **Phase 4: Capture Review** - Preview captured photos, retake any shot, smooth transitions
 - [ ] **Phase 5: Photostrip Editor** - Photo filters and classic 2x6" strip layout assembly
@@ -50,9 +50,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Camera hook with permission handling, viewfinder, and capture utility
-- [ ] 02-02-PLAN.md — Capture sequence hook, countdown overlay, and keyboard trigger
-- [ ] 02-03-PLAN.md — Capture page assembly with full 4-photo flow integration
+- [x] 02-01-PLAN.md — Camera hook with permission handling, viewfinder, and capture utility
+- [x] 02-02-PLAN.md — Capture sequence hook, countdown overlay, and keyboard trigger
+- [x] 02-03-PLAN.md — Capture page assembly with full 4-photo flow integration
 
 ### Phase 3: Virtual Ring Light
 **Goal**: Users can enhance their photos with real-time lighting adjustments before capture
@@ -140,7 +140,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2025-01-19 |
-| 2. Camera Capture Core | 0/3 | Planned | - |
+| 2. Camera Capture Core | 3/3 | Complete | 2025-01-19 |
 | 3. Virtual Ring Light | 0/2 | Not started | - |
 | 4. Capture Review | 0/2 | Not started | - |
 | 5. Photostrip Editor | 0/2 | Not started | - |
