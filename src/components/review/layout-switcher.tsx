@@ -5,6 +5,8 @@ export type LayoutMode = 'grid' | 'vertical' | 'horizontal';
 interface LayoutSwitcherProps {
   layout: LayoutMode;
   onLayoutChange: (layout: LayoutMode) => void;
+  /** Use dark theme styling */
+  dark?: boolean;
 }
 
 const layouts: { mode: LayoutMode; label: string; icon: React.ReactNode }[] = [
@@ -64,7 +66,18 @@ const layouts: { mode: LayoutMode; label: string; icon: React.ReactNode }[] = [
   },
 ];
 
-export function LayoutSwitcher({ layout, onLayoutChange }: LayoutSwitcherProps) {
+export function LayoutSwitcher({ layout, onLayoutChange, dark = false }: LayoutSwitcherProps) {
+  const getButtonClass = (isActive: boolean) => {
+    if (dark) {
+      return isActive
+        ? 'bg-hot-pink/20 text-hot-pink shadow-soft'
+        : 'bg-studio-800 text-studio-600 hover:bg-studio-700 hover:text-cream-200';
+    }
+    return isActive
+      ? 'bg-blush-100 text-blush-500 shadow-soft'
+      : 'bg-cream-100 text-sage-400 hover:bg-cream-200 hover:text-sage-500';
+  };
+
   return (
     <div className="flex gap-2 justify-center">
       {layouts.map(({ mode, label, icon }) => {
@@ -76,14 +89,7 @@ export function LayoutSwitcher({ layout, onLayoutChange }: LayoutSwitcherProps) 
             onClick={() => onLayoutChange(mode)}
             aria-label={label}
             aria-pressed={isActive}
-            className={`
-              p-2 rounded-lg transition-all duration-200
-              ${
-                isActive
-                  ? 'bg-blush-100 text-blush-500 shadow-soft'
-                  : 'bg-cream-100 text-sage-400 hover:bg-cream-200 hover:text-sage-500'
-              }
-            `}
+            className={`p-2 rounded-lg transition-all duration-200 ${getButtonClass(isActive)}`}
           >
             {icon}
           </button>

@@ -148,18 +148,18 @@ export function LightPanel({
     preset.tintIntensity === settings.tintIntensity;
 
   return (
-    <div className="w-72 bg-white/90 backdrop-blur-sm rounded-card shadow-card overflow-hidden">
+    <div className="w-72 bg-studio-900/80 backdrop-blur-sm rounded-card shadow-card overflow-hidden border border-studio-800/50">
       {/* Header */}
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full flex items-center justify-between p-4 hover:bg-cream-50 transition-colors"
+        className="w-full flex items-center justify-between p-4 hover:bg-studio-800/50 transition-colors"
       >
         <div>
-          <span className="font-semibold text-sage-500">Virtual Ring Light</span>
-          <p className="text-xs text-gray-400 text-left">Adjust lighting for your photos</p>
+          <span className="font-semibold text-hot-pink">Virtual Ring Light</span>
+          <p className="text-xs text-studio-600 text-left">Adjust lighting for your photos</p>
         </div>
         <ChevronDownIcon
-          className={`transform transition-transform duration-200 ${
+          className={`text-studio-600 transform transition-transform duration-200 ${
             isExpanded ? '' : '-rotate-90'
           }`}
         />
@@ -171,10 +171,10 @@ export function LightPanel({
           {/* Presets section */}
           <div className="space-y-2">
             <div>
-              <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <span className="text-xs font-medium text-studio-600 uppercase tracking-wider">
                 Quick Presets
               </span>
-              <p className="text-xs text-gray-400 mt-0.5">Tap to apply a lighting mood</p>
+              <p className="text-xs text-studio-700 mt-0.5">Tap to apply a lighting mood</p>
             </div>
             <div className="flex gap-2 flex-wrap">
               {presets.map((preset) => (
@@ -190,7 +190,7 @@ export function LightPanel({
                   title={preset.name}
                 >
                   {/* Tooltip on hover */}
-                  <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                  <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-cream-200 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                     {preset.name}
                   </span>
                 </button>
@@ -208,8 +208,9 @@ export function LightPanel({
               max={1.5}
               step={0.01}
               onChange={onBrightnessChange}
+              dark
             />
-            <p className="text-[10px] text-gray-400 pl-6">
+            <p className="text-[10px] text-studio-600 pl-6">
               {settings.brightness < 0.8 ? 'Darker' : settings.brightness > 1.2 ? 'Brighter' : 'Normal'} lighting
             </p>
           </div>
@@ -224,8 +225,9 @@ export function LightPanel({
               max={1}
               step={0.01}
               onChange={onWarmthChange}
+              dark
             />
-            <div className="flex justify-between text-[10px] text-gray-400 pl-6">
+            <div className="flex justify-between text-[10px] text-studio-600 pl-6">
               <span>Cool (blue)</span>
               <span>Warm (orange)</span>
             </div>
@@ -234,12 +236,12 @@ export function LightPanel({
           {/* Tint section */}
           <div className="space-y-2">
             <div>
-              <div className="flex items-center gap-2 text-sm font-medium text-sage-500">
+              <div className="flex items-center gap-2 text-sm font-medium text-hot-pink">
                 <DropletIcon />
                 <span>Edge Glow Color</span>
               </div>
-              <p className="text-[10px] text-gray-400 pl-6 mt-0.5">
-                Adds a colored glow around the viewfinder
+              <p className="text-[10px] text-studio-600 pl-6 mt-0.5">
+                Changes the ring light color around the screen
               </p>
             </div>
             <div className="flex gap-2 flex-wrap pl-6">
@@ -261,8 +263,8 @@ export function LightPanel({
             {settings.tintColor && (
               <div className="pt-1 pl-6">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs text-gray-500">Glow Intensity</span>
-                  <span className="text-xs text-gray-400">{Math.round(settings.tintIntensity * 100)}%</span>
+                  <span className="text-xs text-studio-600">Glow Intensity</span>
+                  <span className="text-xs text-cream-200">{Math.round(settings.tintIntensity * 100)}%</span>
                 </div>
                 <input
                   type="range"
@@ -273,19 +275,19 @@ export function LightPanel({
                   onChange={(e) =>
                     onTintIntensityChange(parseFloat(e.target.value))
                   }
-                  className="w-full h-1.5 rounded-full bg-cream-200 cursor-pointer appearance-none
+                  className="w-full h-1.5 rounded-full bg-studio-800 cursor-pointer appearance-none
                     [&::-webkit-slider-thumb]:appearance-none
                     [&::-webkit-slider-thumb]:w-4
                     [&::-webkit-slider-thumb]:h-4
                     [&::-webkit-slider-thumb]:rounded-full
-                    [&::-webkit-slider-thumb]:bg-blush-300
+                    [&::-webkit-slider-thumb]:bg-hot-pink
                     [&::-webkit-slider-thumb]:shadow-soft
                     [&::-webkit-slider-thumb]:cursor-pointer
                     [&::-moz-range-thumb]:appearance-none
                     [&::-moz-range-thumb]:w-4
                     [&::-moz-range-thumb]:h-4
                     [&::-moz-range-thumb]:rounded-full
-                    [&::-moz-range-thumb]:bg-blush-300
+                    [&::-moz-range-thumb]:bg-hot-pink
                     [&::-moz-range-thumb]:shadow-soft
                     [&::-moz-range-thumb]:cursor-pointer
                     [&::-moz-range-thumb]:border-0"
@@ -295,18 +297,18 @@ export function LightPanel({
           </div>
 
           {/* Divider */}
-          <div className="border-t border-cream-200 pt-3">
+          <div className="border-t border-studio-800 pt-3">
             {/* Compare toggle */}
             <label className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={isComparing}
                 onChange={(e) => onCompareToggle(e.target.checked)}
-                className="w-4 h-4 rounded border-cream-300 text-blush-400 focus:ring-blush-300"
+                className="w-4 h-4 rounded border-studio-700 bg-studio-800 text-hot-pink focus:ring-hot-pink"
               />
               <div>
-                <span className="text-sm text-gray-600">Preview Original</span>
-                <p className="text-[10px] text-gray-400">See how it looks without effects</p>
+                <span className="text-sm text-cream-200">Preview Original</span>
+                <p className="text-[10px] text-studio-600">See how it looks without effects</p>
               </div>
             </label>
           </div>
@@ -314,7 +316,7 @@ export function LightPanel({
           {/* Reset button */}
           <button
             onClick={onReset}
-            className="w-full text-sm text-gray-500 hover:text-blush-500 transition-colors py-2 border border-cream-200 rounded-lg hover:border-blush-300"
+            className="w-full text-sm text-studio-600 hover:text-hot-pink transition-colors py-2 border border-studio-800 rounded-lg hover:border-hot-pink"
           >
             Reset to Default
           </button>

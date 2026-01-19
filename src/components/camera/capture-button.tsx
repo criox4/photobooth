@@ -9,6 +9,7 @@ interface CaptureButtonProps {
 /**
  * Camera shutter-style capture button
  * Large circular button with inner white circle for shutter aesthetic
+ * Uses hot-pink for better visibility on dark backgrounds
  */
 export function CaptureButton({ onClick, disabled = false, children }: CaptureButtonProps) {
   return (
@@ -17,11 +18,11 @@ export function CaptureButton({ onClick, disabled = false, children }: CaptureBu
       disabled={disabled}
       className={`
         w-20 h-20 rounded-full
-        bg-blush-400 hover:bg-blush-500 active:bg-blush-600
+        bg-hot-pink hover:bg-blush-500 active:bg-blush-600
         shadow-elevated transition-all duration-150
         flex items-center justify-center
-        focus:ring-2 focus:ring-blush-300 focus:ring-offset-2 focus:outline-none
-        ${disabled ? 'opacity-50 cursor-not-allowed hover:bg-blush-400' : ''}
+        focus:ring-2 focus:ring-hot-pink/50 focus:ring-offset-2 focus:ring-offset-studio-950 focus:outline-none
+        ${disabled ? 'opacity-50 cursor-not-allowed hover:bg-hot-pink' : ''}
       `}
       aria-label="Capture photo"
     >
