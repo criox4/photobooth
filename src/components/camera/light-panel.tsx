@@ -148,13 +148,16 @@ export function LightPanel({
     preset.tintIntensity === settings.tintIntensity;
 
   return (
-    <div className="w-64 bg-white/90 backdrop-blur-sm rounded-card shadow-card overflow-hidden">
+    <div className="w-72 bg-white/90 backdrop-blur-sm rounded-card shadow-card overflow-hidden">
       {/* Header */}
       <button
         onClick={() => setIsExpanded(!isExpanded)}
         className="w-full flex items-center justify-between p-4 hover:bg-cream-50 transition-colors"
       >
-        <span className="font-semibold text-sage-500">Light</span>
+        <div>
+          <span className="font-semibold text-sage-500">Virtual Ring Light</span>
+          <p className="text-xs text-gray-400 text-left">Adjust lighting for your photos</p>
+        </div>
         <ChevronDownIcon
           className={`transform transition-transform duration-200 ${
             isExpanded ? '' : '-rotate-90'
@@ -164,63 +167,87 @@ export function LightPanel({
 
       {/* Collapsible content */}
       {isExpanded && (
-        <div className="px-4 pb-4 space-y-4">
+        <div className="px-4 pb-4 space-y-5">
           {/* Presets section */}
           <div className="space-y-2">
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Presets
-            </span>
+            <div>
+              <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+                Quick Presets
+              </span>
+              <p className="text-xs text-gray-400 mt-0.5">Tap to apply a lighting mood</p>
+            </div>
             <div className="flex gap-2 flex-wrap">
               {presets.map((preset) => (
                 <button
                   key={preset.name}
                   onClick={() => onPresetSelect(preset)}
-                  className={`w-8 h-8 rounded-full transition-all ${
+                  className={`group relative w-9 h-9 rounded-full transition-all ${
                     isPresetActive(preset)
                       ? 'ring-2 ring-blush-400 ring-offset-2'
                       : 'hover:scale-110'
                   }`}
                   style={{ background: getPresetGradient(preset) }}
                   title={preset.name}
-                />
+                >
+                  {/* Tooltip on hover */}
+                  <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    {preset.name}
+                  </span>
+                </button>
               ))}
             </div>
           </div>
 
           {/* Brightness slider */}
-          <LightSlider
-            label="Brightness"
-            icon={<SunIcon />}
-            value={settings.brightness}
-            min={0.5}
-            max={1.5}
-            step={0.01}
-            onChange={onBrightnessChange}
-          />
+          <div className="space-y-1">
+            <LightSlider
+              label="Brightness"
+              icon={<SunIcon />}
+              value={settings.brightness}
+              min={0.5}
+              max={1.5}
+              step={0.01}
+              onChange={onBrightnessChange}
+            />
+            <p className="text-[10px] text-gray-400 pl-6">
+              {settings.brightness < 0.8 ? 'Darker' : settings.brightness > 1.2 ? 'Brighter' : 'Normal'} lighting
+            </p>
+          </div>
 
           {/* Warmth slider */}
-          <LightSlider
-            label="Warmth"
-            icon={<ThermometerIcon />}
-            value={settings.warmth}
-            min={-1}
-            max={1}
-            step={0.01}
-            onChange={onWarmthChange}
-          />
+          <div className="space-y-1">
+            <LightSlider
+              label="Color Temperature"
+              icon={<ThermometerIcon />}
+              value={settings.warmth}
+              min={-1}
+              max={1}
+              step={0.01}
+              onChange={onWarmthChange}
+            />
+            <div className="flex justify-between text-[10px] text-gray-400 pl-6">
+              <span>Cool (blue)</span>
+              <span>Warm (orange)</span>
+            </div>
+          </div>
 
           {/* Tint section */}
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-medium text-sage-500">
-              <DropletIcon />
-              <span>Accent Tint</span>
+            <div>
+              <div className="flex items-center gap-2 text-sm font-medium text-sage-500">
+                <DropletIcon />
+                <span>Edge Glow Color</span>
+              </div>
+              <p className="text-[10px] text-gray-400 pl-6 mt-0.5">
+                Adds a colored glow around the viewfinder
+              </p>
             </div>
-            <div className="flex gap-2 flex-wrap">
+            <div className="flex gap-2 flex-wrap pl-6">
               {TINT_COLORS.map((tint) => (
                 <button
                   key={tint.name}
                   onClick={() => onTintColorChange(tint.value)}
-                  className={`w-6 h-6 rounded-full transition-all ${tint.bg} ${
+                  className={`w-7 h-7 rounded-full transition-all ${tint.bg} ${
                     settings.tintColor === tint.value
                       ? 'ring-2 ring-blush-400 ring-offset-1'
                       : 'hover:scale-110'
@@ -232,7 +259,11 @@ export function LightPanel({
 
             {/* Tint intensity slider (only visible when tint selected) */}
             {settings.tintColor && (
-              <div className="pt-2">
+              <div className="pt-1 pl-6">
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs text-gray-500">Glow Intensity</span>
+                  <span className="text-xs text-gray-400">{Math.round(settings.tintIntensity * 100)}%</span>
+                </div>
                 <input
                   type="range"
                   value={settings.tintIntensity}
@@ -259,26 +290,31 @@ export function LightPanel({
                     [&::-moz-range-thumb]:cursor-pointer
                     [&::-moz-range-thumb]:border-0"
                 />
-                <span className="text-xs text-gray-400">Intensity</span>
               </div>
             )}
           </div>
 
-          {/* Compare toggle */}
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={isComparing}
-              onChange={(e) => onCompareToggle(e.target.checked)}
-              className="w-4 h-4 rounded border-cream-300 text-blush-400 focus:ring-blush-300"
-            />
-            <span className="text-sm text-gray-600">Show Original</span>
-          </label>
+          {/* Divider */}
+          <div className="border-t border-cream-200 pt-3">
+            {/* Compare toggle */}
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isComparing}
+                onChange={(e) => onCompareToggle(e.target.checked)}
+                className="w-4 h-4 rounded border-cream-300 text-blush-400 focus:ring-blush-300"
+              />
+              <div>
+                <span className="text-sm text-gray-600">Preview Original</span>
+                <p className="text-[10px] text-gray-400">See how it looks without effects</p>
+              </div>
+            </label>
+          </div>
 
           {/* Reset button */}
           <button
             onClick={onReset}
-            className="w-full text-sm text-gray-500 hover:text-blush-500 transition-colors py-1"
+            className="w-full text-sm text-gray-500 hover:text-blush-500 transition-colors py-2 border border-cream-200 rounded-lg hover:border-blush-300"
           >
             Reset to Default
           </button>
