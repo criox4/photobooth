@@ -1,26 +1,64 @@
+/*
+ * Photobooth Design System
+ * Pinterest Aesthetic: Soft pastels, minimalist frames, clean typography
+ *
+ * Colors: blush (pink), sage (green), lavender (purple), cream (neutral)
+ * Shadows: soft (subtle), card (medium), elevated (prominent)
+ * Radius: soft (0.75rem), card (1rem), pill (full round)
+ */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Font Integration */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+@theme {
+  /* Pinterest Aesthetic Color Palette */
+  /* Blush Pink */
+  --color-blush-50: oklch(0.98 0.01 350);
+  --color-blush-100: oklch(0.95 0.02 350);
+  --color-blush-200: oklch(0.90 0.04 350);
+  --color-blush-300: oklch(0.85 0.06 350);
+  --color-blush-400: oklch(0.75 0.08 350);
+  --color-blush-500: oklch(0.65 0.10 350);
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Sage Green */
+  --color-sage-50: oklch(0.98 0.01 140);
+  --color-sage-100: oklch(0.95 0.02 140);
+  --color-sage-200: oklch(0.90 0.04 140);
+  --color-sage-300: oklch(0.85 0.06 140);
+  --color-sage-400: oklch(0.75 0.08 140);
+  --color-sage-500: oklch(0.65 0.10 140);
+
+  /* Lavender */
+  --color-lavender-50: oklch(0.98 0.01 290);
+  --color-lavender-100: oklch(0.95 0.02 290);
+  --color-lavender-200: oklch(0.90 0.04 290);
+  --color-lavender-300: oklch(0.85 0.06 290);
+  --color-lavender-400: oklch(0.75 0.08 290);
+  --color-lavender-500: oklch(0.65 0.10 290);
+
+  /* Cream */
+  --color-cream-50: oklch(0.99 0.005 85);
+  --color-cream-100: oklch(0.97 0.01 85);
+  --color-cream-200: oklch(0.95 0.015 85);
+  --color-cream-300: oklch(0.93 0.02 85);
+
+  /* Soft Shadows - Layered for realistic depth */
+  --shadow-soft: 0 1px 2px oklch(0.2 0 0 / 0.05),
+                 0 2px 4px oklch(0.2 0 0 / 0.05);
+  --shadow-card: 0 2px 4px oklch(0.2 0 0 / 0.04),
+                 0 4px 8px oklch(0.2 0 0 / 0.04),
+                 0 8px 16px oklch(0.2 0 0 / 0.02);
+  --shadow-elevated: 0 4px 6px oklch(0.2 0 0 / 0.05),
+                     0 10px 15px oklch(0.2 0 0 / 0.04),
+                     0 20px 25px oklch(0.2 0 0 / 0.03);
+
+  /* Border Radius - Soft, rounded aesthetic */
+  --radius-soft: 0.75rem;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
 }
