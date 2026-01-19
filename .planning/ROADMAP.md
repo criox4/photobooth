@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - Project setup with Next.js, Tailwind, and Pinterest aesthetic base
 - [x] **Phase 2: Camera Capture Core** - Webcam access, countdown, and hybrid 4-photo capture sequence
 - [x] **Phase 3: Virtual Ring Light** - Real-time lighting enhancement on webcam feed
-- [ ] **Phase 4: Capture Review** - Preview captured photos, retake any shot, smooth transitions
+- [x] **Phase 4: Capture Review** - Preview captured photos, retake any shot, smooth transitions
 - [ ] **Phase 5: Photostrip Editor** - Photo filters and classic 2x6" strip layout assembly
 - [ ] **Phase 6: Export System** - Download photostrip as PNG or JPG
 - [ ] **Phase 7: Mobile and Polish** - Responsive design and final UI refinements
@@ -82,9 +82,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Edge glow flash effect and shutter sound hook
-- [ ] 04-02-PLAN.md — Extended capture sequence with review states and photo grid layouts
-- [ ] 04-03-PLAN.md — Retake workflow, comparison UI, and capture page integration
+- [x] 04-01-PLAN.md — Edge glow flash effect and shutter sound hook
+- [x] 04-02-PLAN.md — Extended capture sequence with review states and photo grid layouts
+- [x] 04-03-PLAN.md — Retake workflow, comparison UI, and capture page integration (includes dark studio mode with ring light)
 
 ### Phase 5: Photostrip Editor
 **Goal**: Users can apply filters and see their photos arranged in the classic photostrip layout
@@ -143,7 +143,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 1. Foundation | 2/2 | Complete | 2025-01-19 |
 | 2. Camera Capture Core | 3/3 | Complete | 2025-01-19 |
 | 3. Virtual Ring Light | 2/2 | Complete | 2026-01-19 |
-| 4. Capture Review | 0/3 | Planned | - |
+| 4. Capture Review | 3/3 | Complete | 2026-01-20 |
 | 5. Photostrip Editor | 0/2 | Not started | - |
 | 6. Export System | 0/2 | Not started | - |
 | 7. Mobile and Polish | 0/2 | Not started | - |

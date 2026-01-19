@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-19)
 
 **Core value:** Bring the playful, memorable photobooth experience to anyone with a webcam — no physical booth required.
-**Current focus:** Phase 4 - Capture Review (In Progress)
+**Current focus:** Phase 4 Complete - Ready for Phase 5
 
 ## Current Position
 
-Phase: 4 of 7 (Capture Review)
-Plan: 2 of 3 in current phase - COMPLETE
-Status: In progress
-Last activity: 2026-01-20 — Completed 04-02-PLAN.md
+Phase: 4 of 7 (Capture Review) - COMPLETE
+Plan: 3 of 3 in current phase - COMPLETE
+Status: Complete
+Last activity: 2026-01-20 — Completed Phase 4 with dark studio mode and ring light
 
-Progress: [██████░░░░] 60% (9/15 total plans)
+Progress: [████████░░] 80% (12/15 total plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
-- Average duration: 3.3 min
-- Total execution time: 0.50 hours
+- Total plans completed: 12
+- Average duration: 3 min
+- Total execution time: 0.6 hours
 
 **By Phase:**
 
@@ -30,11 +30,11 @@ Progress: [██████░░░░] 60% (9/15 total plans)
 | 1-Foundation | 2/2 | 11 min | 5.5 min |
 | 2-Camera Capture Core | 3/3 | 9 min | 3 min |
 | 3-Virtual Ring Light | 2/2 | 5 min | 2.5 min |
-| 4-Capture Review | 2/3 | 4 min | 2 min |
+| 4-Capture Review | 3/3 | 10 min | 3.3 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (2 min), 03-02 (3 min), 04-01 (2 min), 04-02 (2 min)
-- Trend: Steady velocity
+- Last 5 plans: 03-02 (3 min), 04-01 (2 min), 04-02 (2 min), 04-03 (6 min)
+- Trend: Steady velocity (04-03 longer due to extensive UI refinements)
 
 *Updated after each plan completion*
 
@@ -73,6 +73,11 @@ Recent decisions affecting current work:
 | Optional flashKey prop | Animation restart on subsequent captures | 04-01 |
 | retakeContextRef for tracking | Capture flow uses setTimeout; regular state would be stale in closures | 04-02 |
 | useEffect for localStorage read | Avoid Next.js hydration mismatch (server doesn't have localStorage) | 04-02 |
+| Dark studio mode | Immersive capture experience with dark background | 04-03 |
+| macOS-style ring light | Visible border ring with glow effect around viewport | 04-03 |
+| Separate ring light from presets | Image presets only change brightness/warmth, preserve ring light | 04-03 |
+| Tabbed control panel | Image/Ring Light/Tips tabs for cleaner UI | 04-03 |
+| Glass morphism styling | backdrop-blur with semi-transparent backgrounds | 04-03 |
 
 ### Patterns Established
 
@@ -104,6 +109,10 @@ Recent decisions affecting current work:
 | retake-context-ref | Track retake state through async capture flow | 04-02 |
 | layout-persistence | localStorage for user preference across sessions | 04-02 |
 | hydration-safe-state | Initialize state on mount to avoid SSR mismatch | 04-02 |
+| StudioLayout component | Dark immersive layout for capture page | 04-03 |
+| Ring light via border + box-shadow | Visible ring with glow emanating outward | 04-03 |
+| Tabbed panel interface | Separate concerns into tabs with icons | 04-03 |
+| Inline oklch fallback | Use style prop for colors when Tailwind classes fail | 04-03 |
 
 ### Pending Todos
 
@@ -116,8 +125,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-20
-Stopped at: Completed 04-02-PLAN.md (Review States & Photo Grid)
+Stopped at: Completed Phase 4 (Capture Review) with dark studio mode
 Resume file: None
 
 ---
-*Next step: Execute 04-03-PLAN.md (run `/gsd:execute-phase 04-03`)*
+*Next step: Plan Phase 5 (run `/gsd:discuss-phase 5` or `/gsd:plan-phase 5`)*
