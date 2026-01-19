@@ -160,7 +160,7 @@ export default function CapturePage() {
   const renderViewfinder = (showControls: boolean, isRetakeMode: boolean = false) => (
     <div className="flex flex-col items-center gap-6">
       {/* Viewfinder with rounded corners - LARGER */}
-      <div className="relative w-full max-w-2xl aspect-video rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10">
+      <div className="relative w-full max-w-3xl aspect-video rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10">
         <CameraViewfinder
           videoRef={videoRef}
           stream={stream}
