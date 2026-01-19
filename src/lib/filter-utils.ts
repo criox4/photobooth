@@ -41,7 +41,7 @@ export const DEFAULT_LIGHT_SETTINGS: LightSettings = {
 };
 
 /**
- * Predefined light presets for quick selection
+ * Predefined light presets for quick selection - expanded set
  */
 export const LIGHT_PRESETS: LightPreset[] = [
   {
@@ -83,6 +83,34 @@ export const LIGHT_PRESETS: LightPreset[] = [
     name: 'Soft',
     brightness: 0.95,
     warmth: 0.15,
+    tintColor: null,
+    tintIntensity: 0,
+  },
+  {
+    name: 'Bright',
+    brightness: 1.25,
+    warmth: 0.1,
+    tintColor: null,
+    tintIntensity: 0,
+  },
+  {
+    name: 'Moody',
+    brightness: 0.85,
+    warmth: 0.2,
+    tintColor: null,
+    tintIntensity: 0,
+  },
+  {
+    name: 'Sunset',
+    brightness: 1.05,
+    warmth: 0.8,
+    tintColor: null,
+    tintIntensity: 0,
+  },
+  {
+    name: 'Arctic',
+    brightness: 1.1,
+    warmth: -0.6,
     tintColor: null,
     tintIntensity: 0,
   },

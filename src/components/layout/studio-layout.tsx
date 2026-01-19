@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import Link from 'next/link';
 
 interface StudioLayoutProps {
   children: React.ReactNode;
@@ -15,7 +16,7 @@ interface StudioLayoutProps {
 /**
  * Dark studio layout with full-viewport ring light effect
  * The glow emanates from all edges of the screen like macOS edge lighting
- * Creates an immersive photo studio atmosphere
+ * Creates an immersive photo studio atmosphere - no navbar for full immersion
  */
 export function StudioLayout({
   children,
@@ -23,56 +24,56 @@ export function StudioLayout({
   tintColor = null,
   intensity = 0.8,
 }: StudioLayoutProps) {
-  // Calculate glow color based on warmth or tint
+  // Calculate glow color based on warmth or tint - INCREASED intensity multipliers
   const glowColor = useMemo(() => {
     if (tintColor) {
-      // Use tint color with alpha
-      return tintColor.replace(')', ` / ${0.4 * intensity})`);
+      // Use tint color with higher alpha for more visible glow
+      const alpha = 0.5 + (intensity * 0.4); // 0.5 to 0.9 range
+      return tintColor.replace(')', ` / ${alpha})`);
     }
 
     // Calculate from warmth
     let hue: number;
     let chroma: number;
-    const lightness = 0.65;
+    const lightness = 0.7; // Brighter
 
     if (warmth > 0) {
       // Warm: amber to orange
       hue = 45 - warmth * 20;
-      chroma = 0.18 + warmth * 0.08;
+      chroma = 0.2 + warmth * 0.1; // More saturated
     } else if (warmth < 0) {
       // Cool: blue
       const coolAmount = Math.abs(warmth);
       hue = 220 + coolAmount * 30;
-      chroma = 0.15 + coolAmount * 0.1;
+      chroma = 0.18 + coolAmount * 0.12; // More saturated
     } else {
       // Neutral warm
       hue = 45;
-      chroma = 0.15;
+      chroma = 0.18;
     }
 
-    return `oklch(${lightness} ${chroma} ${hue} / ${0.35 * intensity})`;
+    const alpha = 0.45 + (intensity * 0.35); // 0.45 to 0.8 range
+    return `oklch(${lightness} ${chroma} ${hue} / ${alpha})`;
   }, [warmth, tintColor, intensity]);
 
-  // Build the full-viewport glow effect
+  // Build the full-viewport glow effect - LARGER spread and more layers
   const viewportGlowStyle = useMemo(() => ({
-    // Multiple layered box shadows from all edges
     boxShadow: [
-      // Top edge glow
-      `inset 0 80px 120px -40px ${glowColor}`,
-      // Bottom edge glow
-      `inset 0 -80px 120px -40px ${glowColor}`,
-      // Left edge glow
-      `inset 80px 0 120px -40px ${glowColor}`,
-      // Right edge glow
-      `inset -80px 0 120px -40px ${glowColor}`,
-      // Corner enhancement - top left
-      `inset 60px 60px 100px -30px ${glowColor}`,
-      // Corner enhancement - top right
-      `inset -60px 60px 100px -30px ${glowColor}`,
-      // Corner enhancement - bottom left
-      `inset 60px -60px 100px -30px ${glowColor}`,
-      // Corner enhancement - bottom right
-      `inset -60px -60px 100px -30px ${glowColor}`,
+      // Primary edge glows - larger spread
+      `inset 0 120px 180px -50px ${glowColor}`,
+      `inset 0 -120px 180px -50px ${glowColor}`,
+      `inset 120px 0 180px -50px ${glowColor}`,
+      `inset -120px 0 180px -50px ${glowColor}`,
+      // Secondary edge glows - softer spread
+      `inset 0 200px 300px -100px ${glowColor}`,
+      `inset 0 -200px 300px -100px ${glowColor}`,
+      `inset 200px 0 300px -100px ${glowColor}`,
+      `inset -200px 0 300px -100px ${glowColor}`,
+      // Corner enhancements
+      `inset 100px 100px 150px -40px ${glowColor}`,
+      `inset -100px 100px 150px -40px ${glowColor}`,
+      `inset 100px -100px 150px -40px ${glowColor}`,
+      `inset -100px -100px 150px -40px ${glowColor}`,
     ].join(', '),
   }), [glowColor]);
 
@@ -85,16 +86,29 @@ export function StudioLayout({
         aria-hidden="true"
       />
 
-      {/* Header with dark theme */}
-      <header className="relative z-10 border-b border-studio-800/50 bg-studio-900/60 backdrop-blur-sm">
-        <nav className="mx-auto max-w-7xl px-4 py-4 flex items-center justify-between">
-          <span className="text-lg font-semibold text-hot-pink">Photobooth</span>
-          <span className="text-xs text-studio-600 uppercase tracking-wider">Studio Mode</span>
-        </nav>
-      </header>
+      {/* Close button - top right corner */}
+      <Link
+        href="/"
+        className="fixed top-4 right-4 z-50 p-3 rounded-full bg-studio-900/80 border border-studio-800 text-studio-600 hover:text-cream-200 hover:bg-studio-800 transition-colors backdrop-blur-sm"
+        aria-label="Exit studio mode"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="w-5 h-5"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </Link>
 
-      {/* Main content */}
-      <main className="relative z-10 mx-auto max-w-7xl px-4 py-8">
+      {/* Main content - full height, no header */}
+      <main className="relative z-10 min-h-screen flex items-center justify-center px-4 py-8">
         {children}
       </main>
     </div>
