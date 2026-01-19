@@ -6,6 +6,7 @@ export type CameraState = 'idle' | 'requesting' | 'active' | 'denied' | 'not-fou
 
 export interface UseCameraReturn {
   videoRef: React.RefObject<HTMLVideoElement | null>;
+  stream: MediaStream | null;
   state: CameraState;
   error: Error | null;
   startCamera: () => Promise<void>;
@@ -14,7 +15,7 @@ export interface UseCameraReturn {
 
 export function useCamera(): UseCameraReturn {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
+  const [stream, setStream] = useState<MediaStream | null>(null);
   const [state, setState] = useState<CameraState>('idle');
   const [error, setError] = useState<Error | null>(null);
 
@@ -23,7 +24,7 @@ export function useCamera(): UseCameraReturn {
     setError(null);
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const mediaStream = await navigator.mediaDevices.getUserMedia({
         video: {
           width: { ideal: 1280 },
           height: { ideal: 720 },
@@ -32,13 +33,7 @@ export function useCamera(): UseCameraReturn {
         audio: false,
       });
 
-      streamRef.current = stream;
-
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
-      }
-
+      setStream(mediaStream);
       setState('active');
     } catch (err) {
       const caughtError = err as Error;
@@ -55,24 +50,24 @@ export function useCamera(): UseCameraReturn {
   }, []);
 
   const stopCamera = useCallback(() => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach(track => track.stop());
-      streamRef.current = null;
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+      setStream(null);
     }
     if (videoRef.current) {
       videoRef.current.srcObject = null;
     }
     setState('idle');
-  }, []);
+  }, [stream]);
 
   // Cleanup on unmount - CRITICAL for preventing memory leaks
   useEffect(() => {
     return () => {
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach(track => track.stop());
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
       }
     };
-  }, []);
+  }, [stream]);
 
-  return { videoRef, state, error, startCamera, stopCamera };
+  return { videoRef, stream, state, error, startCamera, stopCamera };
 }

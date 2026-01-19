@@ -15,7 +15,7 @@ import { FlashOverlay } from '@/components/camera/flash-overlay';
 
 export default function CapturePage() {
   // Camera stream management
-  const { videoRef, state: cameraState, startCamera } = useCamera();
+  const { videoRef, stream, state: cameraState, startCamera } = useCamera();
 
   // Flash state for capture feedback
   const [showFlash, setShowFlash] = useState(false);
@@ -77,6 +77,7 @@ export default function CapturePage() {
             <div className="relative aspect-video">
               <CameraViewfinder
                 videoRef={videoRef}
+                stream={stream}
                 className="w-full h-full"
               />
 
