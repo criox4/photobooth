@@ -79,11 +79,12 @@ Plans:
   3. User sees smooth animation when transitioning between capture and review screens
   4. Flash effect animation plays when photo is captured
   5. User can proceed to editor only when satisfied with all 4 photos
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+- [ ] 04-01-PLAN.md — Edge glow flash effect and shutter sound hook
+- [ ] 04-02-PLAN.md — Extended capture sequence with review states and photo grid layouts
+- [ ] 04-03-PLAN.md — Retake workflow, comparison UI, and capture page integration
 
 ### Phase 5: Photostrip Editor
 **Goal**: Users can apply filters and see their photos arranged in the classic photostrip layout
@@ -142,7 +143,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 1. Foundation | 2/2 | Complete | 2025-01-19 |
 | 2. Camera Capture Core | 3/3 | Complete | 2025-01-19 |
 | 3. Virtual Ring Light | 2/2 | Complete | 2026-01-19 |
-| 4. Capture Review | 0/2 | Not started | - |
+| 4. Capture Review | 0/3 | Planned | - |
 | 5. Photostrip Editor | 0/2 | Not started | - |
 | 6. Export System | 0/2 | Not started | - |
 | 7. Mobile and Polish | 0/2 | Not started | - |
@@ -152,4 +153,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 *Phase 1 planned: 2025-01-19*
 *Phase 2 planned: 2025-01-19*
 *Phase 3 planned: 2025-01-19*
+*Phase 4 planned: 2026-01-20*
 *Coverage: 12/12 v1 requirements mapped*
