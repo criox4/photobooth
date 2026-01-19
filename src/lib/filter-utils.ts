@@ -1,0 +1,134 @@
+/**
+ * Light settings types and filter string generation utilities
+ *
+ * Used by the virtual ring light feature to transform slider values
+ * into CSS filter strings for both preview and capture.
+ */
+
+/**
+ * Light settings that control the virtual ring light effect
+ */
+export interface LightSettings {
+  /** Brightness multiplier: 0.5 (dark) to 1.5 (bright), 1 = normal */
+  brightness: number;
+  /** Warmth: -1 (cool/blue) to 1 (warm/orange), 0 = neutral */
+  warmth: number;
+  /** Optional accent tint color (oklch format or null) */
+  tintColor: string | null;
+  /** Tint intensity: 0 (none) to 1 (full) */
+  tintIntensity: number;
+}
+
+/**
+ * A named preset combining light settings with a display name
+ */
+export interface LightPreset {
+  name: string;
+  brightness: number;
+  warmth: number;
+  tintColor: string | null;
+  tintIntensity: number;
+}
+
+/**
+ * Default light settings (no adjustment)
+ */
+export const DEFAULT_LIGHT_SETTINGS: LightSettings = {
+  brightness: 1,
+  warmth: 0,
+  tintColor: null,
+  tintIntensity: 0,
+};
+
+/**
+ * Predefined light presets for quick selection
+ */
+export const LIGHT_PRESETS: LightPreset[] = [
+  {
+    name: 'Natural',
+    brightness: 1,
+    warmth: 0,
+    tintColor: null,
+    tintIntensity: 0,
+  },
+  {
+    name: 'Warm',
+    brightness: 1.05,
+    warmth: 0.4,
+    tintColor: null,
+    tintIntensity: 0,
+  },
+  {
+    name: 'Cool',
+    brightness: 1,
+    warmth: -0.4,
+    tintColor: null,
+    tintIntensity: 0,
+  },
+  {
+    name: 'Golden Hour',
+    brightness: 1.1,
+    warmth: 0.6,
+    tintColor: null,
+    tintIntensity: 0,
+  },
+  {
+    name: 'Studio',
+    brightness: 1.15,
+    warmth: 0.1,
+    tintColor: null,
+    tintIntensity: 0,
+  },
+  {
+    name: 'Soft',
+    brightness: 0.95,
+    warmth: 0.15,
+    tintColor: null,
+    tintIntensity: 0,
+  },
+];
+
+/**
+ * Build a CSS filter string from light settings
+ *
+ * Filter order matters (per MDN): brightness -> sepia -> saturate -> hue-rotate
+ *
+ * @param settings - The light settings to convert
+ * @returns CSS filter string (e.g., "brightness(110%) sepia(15%) saturate(105%)")
+ */
+export function buildFilterString(settings: LightSettings): string {
+  const filters: string[] = [];
+
+  // Brightness: CSS percentage, 100% = no change
+  const brightnessPercent = Math.round(settings.brightness * 100);
+  filters.push(`brightness(${brightnessPercent}%)`);
+
+  // Warmth using sepia + saturate + hue-rotate combination
+  if (settings.warmth > 0) {
+    // Warm: sepia adds yellow-brown cast
+    const sepiaPercent = Math.round(settings.warmth * 35);
+    const saturatePercent = Math.round(100 + settings.warmth * 15);
+    const hueShift = Math.round(settings.warmth * -5); // Slight shift toward orange
+
+    filters.push(`sepia(${sepiaPercent}%)`);
+    filters.push(`saturate(${saturatePercent}%)`);
+    if (hueShift !== 0) {
+      filters.push(`hue-rotate(${hueShift}deg)`);
+    }
+  } else if (settings.warmth < 0) {
+    // Cool: hue-rotate toward blue, reduce saturation
+    const coolAmount = Math.abs(settings.warmth);
+    const hueShift = Math.round(coolAmount * 20); // Shift toward blue
+    const saturatePercent = Math.round(100 - coolAmount * 10);
+
+    filters.push(`hue-rotate(${hueShift}deg)`);
+    filters.push(`saturate(${saturatePercent}%)`);
+  }
+
+  // Return 'none' if only default brightness (no effective filter)
+  if (filters.length === 1 && brightnessPercent === 100) {
+    return 'none';
+  }
+
+  return filters.join(' ');
+}
