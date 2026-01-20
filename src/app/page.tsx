@@ -1,31 +1,40 @@
 import { BaseLayout } from "@/components/layout/base-layout";
-import { PhotoCard } from "@/components/ui/photo-card";
+import { NeonButton } from "@/components/ui/neon-button";
+import { KawaiiCharacter } from "@/components/ui/kawaii-character";
+import Link from "next/link";
 
 export default function Home() {
   return (
     <BaseLayout>
-      <div className="space-y-8">
-        <h1 className="text-3xl font-bold text-blush-500">Photobooth</h1>
-        <p className="text-gray-600">
-          Capture moments with Pinterest-style photo cards.
+      <div className="flex flex-col items-center justify-center min-h-[80vh] text-center space-y-8">
+        {/* Kawaii mascot */}
+        <KawaiiCharacter expression="excited" size="lg" />
+
+        {/* Main heading with neon glow */}
+        <h1
+          className="text-6xl md:text-8xl font-bold text-white"
+          style={{
+            fontFamily: 'var(--font-dynapuff)',
+            textShadow: '0 0 20px oklch(0.6 0.25 350 / 0.5), 0 0 40px oklch(0.5 0.2 350 / 0.3)',
+          }}
+        >
+          Photobooth
+        </h1>
+
+        {/* Tagline */}
+        <p
+          className="text-xl md:text-2xl max-w-md"
+          style={{ color: 'oklch(0.9 0.02 280 / 0.7)' }}
+        >
+          Capture cosmic moments with playful filters and stickers
         </p>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <PhotoCard
-            src="https://placehold.co/300x400/f5e6e8/333333?text=Photo+1"
-            alt="Sample photo 1"
-            title="Blush Moments"
-          />
-          <PhotoCard
-            src="https://placehold.co/300x400/e8f0e6/333333?text=Photo+2"
-            alt="Sample photo 2"
-            title="Sage Dreams"
-          />
-          <PhotoCard
-            src="https://placehold.co/300x400/e8e6f5/333333?text=Photo+3"
-            alt="Sample photo 3"
-            title="Lavender Vibes"
-          />
-        </div>
+
+        {/* CTA button */}
+        <Link href="/capture">
+          <NeonButton variant="rainbow" size="lg">
+            Start Capturing
+          </NeonButton>
+        </Link>
       </div>
     </BaseLayout>
   );
