@@ -108,6 +108,9 @@ Recent decisions affecting current work:
 | Gradient fills for space SVGs | Creates depth and visual interest for decorative elements | 07-02 |
 | viewBox 0 0 100 100 standard | All SVGs scale uniformly, easy to work with | 07-02 |
 | #FFB5C5 pink blush color | Pink blush is iconic kawaii element, matches neon palette | 07-02 |
+| 6+6 background split | Equal representation of simple and space themes | 07-03 |
+| Gradient detection via includes('gradient') | Simple runtime check for CSS property selection | 07-03 |
+| Tab styling with border-bottom accent | Consistent with dark theme, pink accent | 07-03 |
 | Inline style for box-shadow glow | Complex multi-layer shadows not expressible in Tailwind | 07-04 |
 | Event handlers for hover states | Cleanest way to manage dynamic inline styles with hover | 07-04 |
 | oklch colors for glow effects | Perceptually uniform, matches existing design system | 07-04 |
@@ -174,6 +177,9 @@ Recent decisions affecting current work:
 | getStickerById/getStickersByCategory | Helper functions for sticker lookup | 07-02 |
 | KawaiiCharacter expressions | Conditional SVG rendering based on expression prop | 07-02 |
 | SIZE_MAP constant | Maps size prop values to pixel dimensions | 07-02 |
+| BackgroundCategory type union | Picker category types (simple, space) | 07-03 |
+| isGradient helper | CSS property selection for gradient vs solid | 07-03 |
+| Category filtering pattern | array.filter on category prop for picker UIs | 07-03 |
 | NeonButton variants | pink, cyan, orange, rainbow with size-based classes | 07-04 |
 | EmptyState composition | KawaiiCharacter + title + message + optional action | 07-04 |
 | Glow intensity on hover | Base shadow + hover shadow overlay for neon effect | 07-04 |
