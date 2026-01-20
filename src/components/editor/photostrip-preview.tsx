@@ -80,16 +80,21 @@ export function PhotostripPreview({
     </div>
   );
 
+  // When fillHeight is true, the strip should fill available height
+  // and calculate width from aspect ratio. This is key for tall layouts like classic (1:3).
+  const containerStyle: React.CSSProperties = {
+    backgroundColor,
+    boxShadow: 'var(--shadow-elevated)',
+    padding: '12px',
+    aspectRatio,
+    ...(fixedWidth ? { width: `${fixedWidth}px` } : {}),
+    ...(fillHeight ? { height: '100%', maxHeight: '100%', width: 'auto' } : {}),
+  };
+
   return (
     <div
-      className={`flex flex-col ${fillHeight ? 'h-full' : ''}`}
-      style={{
-        backgroundColor,
-        aspectRatio,
-        boxShadow: 'var(--shadow-elevated)',
-        padding: '12px',
-        ...(fixedWidth ? { width: `${fixedWidth}px` } : {}),
-      }}
+      className="flex flex-col"
+      style={containerStyle}
     >
       {/* Caption at top if position is 'top' */}
       {captionStyle.position === 'top' && captionElement}

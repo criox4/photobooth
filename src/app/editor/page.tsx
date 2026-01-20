@@ -132,10 +132,10 @@ function EditorContent() {
       className="min-h-screen relative"
       style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
     >
-      {/* Centered container layout */}
-      <main className="relative z-10 min-h-screen flex flex-col items-center px-8 py-10">
-        {/* Header */}
-        <header className="w-full max-w-7xl flex items-center justify-between mb-8">
+      {/* Full-height flex layout */}
+      <main className="relative z-10 h-screen flex flex-col px-8 py-6">
+        {/* Header - fixed height */}
+        <header className="w-full max-w-7xl mx-auto flex items-center justify-between mb-6 shrink-0">
           <Link
             href="/capture"
             className="flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/80 hover:text-white hover:bg-white/20 transition-all duration-200 shadow-lg"
@@ -162,14 +162,15 @@ function EditorContent() {
           <div className="w-[100px]" />
         </header>
 
-        {/* Main content: Strip + Controls side by side */}
-        <div className="w-full max-w-7xl flex flex-col lg:flex-row gap-10 flex-1 items-start">
-          {/* Left: Photostrip Preview - fixed height container */}
-          <div className="lg:w-[420px] xl:w-[480px] shrink-0 flex justify-center lg:sticky lg:top-10">
-            <div className="relative w-full">
-              {/* Fixed-size preview container - strip fills height */}
+        {/* Main content: Strip + Controls side by side - fills remaining space */}
+        <div className="w-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-10 flex-1 min-h-0">
+          {/* Left: Photostrip Preview - dynamic height based on viewport */}
+          <div className="lg:w-[420px] xl:w-[480px] shrink-0 flex items-center justify-center">
+            <div className="relative h-full w-full flex items-center justify-center">
+              {/* Dynamic preview container - fills available height */}
               <div
-                className="h-[550px] flex items-center justify-center overflow-hidden bg-black/20 rounded-xl p-6"
+                className="h-full max-h-full flex items-center justify-center overflow-hidden bg-black/20 rounded-xl p-4"
+                style={{ minHeight: '400px' }}
               >
                 <PhotostripPreview
                   photos={photos}
@@ -210,8 +211,8 @@ function EditorContent() {
             </div>
           </div>
 
-          {/* Right: Controls in 2-column grid */}
-          <div className="flex-1 flex flex-col gap-6">
+          {/* Right: Controls in 2-column grid - scrollable if needed */}
+          <div className="flex-1 flex flex-col gap-6 min-h-0 overflow-y-auto pr-2">
             {/* 2-column controls grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Layout Picker */}
@@ -273,10 +274,10 @@ function EditorContent() {
               </div>
             </div>
 
-            {/* Continue Button - full width */}
+            {/* Continue Button - full width, sticky at bottom of controls */}
             <button
               onClick={handleContinueToDownload}
-              className="w-full px-10 py-5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xl font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-[1.02] transition-all duration-200"
+              className="w-full px-10 py-5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xl font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-[1.02] transition-all duration-200 shrink-0 mt-auto"
             >
               Continue to Download
             </button>
