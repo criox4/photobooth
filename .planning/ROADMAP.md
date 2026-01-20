@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Camera Capture Core** - Webcam access, countdown, and hybrid 4-photo capture sequence
 - [x] **Phase 3: Virtual Ring Light** - Real-time lighting enhancement on webcam feed
 - [x] **Phase 4: Capture Review** - Preview captured photos, retake any shot, smooth transitions
-- [ ] **Phase 5: Photostrip Editor** - Photo filters and classic 2x6" strip layout assembly
+- [x] **Phase 5: Photostrip Editor** - Photo filters and classic 2x6" strip layout assembly
 - [ ] **Phase 6: Export System** - Download photostrip as PNG or JPG
 - [ ] **Phase 7: Mobile and Polish** - Responsive design and final UI refinements
 
@@ -99,9 +99,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — Filter presets, background picker, and caption input components
-- [ ] 05-02-PLAN.md — Photostrip preview and swipeable filter carousel
-- [ ] 05-03-PLAN.md — Editor page assembly and capture-to-editor navigation
+- [x] 05-01-PLAN.md — Filter presets, background picker, and caption input components
+- [x] 05-02-PLAN.md — Photostrip preview and swipeable filter carousel
+- [x] 05-03-PLAN.md — Editor page assembly and capture-to-editor navigation
 
 ### Phase 6: Export System
 **Goal**: Users can download their completed photostrip in standard image formats
@@ -145,7 +145,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 2. Camera Capture Core | 3/3 | Complete | 2025-01-19 |
 | 3. Virtual Ring Light | 2/2 | Complete | 2026-01-19 |
 | 4. Capture Review | 3/3 | Complete | 2026-01-20 |
-| 5. Photostrip Editor | 0/3 | Planned | - |
+| 5. Photostrip Editor | 3/3 | Complete | 2026-01-20 |
 | 6. Export System | 0/2 | Not started | - |
 | 7. Mobile and Polish | 0/2 | Not started | - |
 
