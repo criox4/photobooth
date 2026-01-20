@@ -349,6 +349,149 @@ function parseAspectRatio(aspectRatio: string): number {
 }
 
 /**
+ * Options for exporting a photostrip with stickers
+ */
+export interface ExportWithStickersOptions extends ExportOptions {
+  /** Data URL of the sticker layer (transparent PNG from Konva) */
+  stickerLayerDataUrl?: string;
+}
+
+/**
+ * Render the photostrip (photos, background, caption) to a canvas
+ *
+ * Shared helper function used by both export functions.
+ *
+ * @param options - Export configuration
+ * @returns Canvas element with rendered photostrip
+ */
+async function renderPhotostripToCanvas(
+  options: ExportOptions
+): Promise<HTMLCanvasElement> {
+  // Wait for fonts to be fully loaded
+  await document.fonts.ready;
+
+  // Calculate canvas dimensions based on layout aspect ratio
+  const layoutConfig = getLayoutById(options.layout);
+  const aspectRatio = layoutConfig
+    ? parseAspectRatio(layoutConfig.aspectRatio)
+    : 1 / 3;
+  const canvasWidth = EXPORT_WIDTH;
+  const canvasHeight = Math.round(EXPORT_WIDTH / aspectRatio);
+
+  // Create canvas
+  const canvas = document.createElement('canvas');
+  canvas.width = canvasWidth;
+  canvas.height = canvasHeight;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Could not get canvas context');
+  }
+
+  // Fill background
+  ctx.fillStyle = options.backgroundColor;
+  ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+  // Calculate padding and gap based on scale
+  const scale = canvasWidth / PREVIEW_REFERENCE_WIDTH;
+  const padding = Math.round(8 * scale);
+  const gap = Math.round(4 * scale);
+
+  // Calculate photo positions
+  const positions = calculatePhotoPositions(
+    options.layout,
+    canvasWidth,
+    canvasHeight,
+    padding,
+    gap
+  );
+
+  // Validate positions don't exceed canvas bounds
+  for (const pos of positions) {
+    pos.x = Math.max(0, Math.min(pos.x, canvasWidth - 1));
+    pos.y = Math.max(0, Math.min(pos.y, canvasHeight - 1));
+    pos.width = Math.min(pos.width, canvasWidth - pos.x);
+    pos.height = Math.min(pos.height, canvasHeight - pos.y);
+  }
+
+  // Load and draw each photo with filter
+  for (let i = 0; i < options.photos.length && i < 4; i++) {
+    const photoSrc = options.photos[i];
+    const position = positions[i];
+
+    try {
+      const img = await loadImage(photoSrc);
+
+      // Set filter before drawing
+      ctx.filter = options.cssFilter || 'none';
+      ctx.drawImage(img, position.x, position.y, position.width, position.height);
+      // Reset filter after drawing
+      ctx.filter = 'none';
+    } catch (imgError) {
+      console.warn(`Failed to load photo ${i + 1}:`, imgError);
+      // Continue with remaining photos
+    }
+  }
+
+  // Draw caption if present
+  if (options.caption && options.caption.trim()) {
+    drawCaption(
+      ctx,
+      options.caption,
+      options.captionFontFamily,
+      options.captionStyle,
+      canvas
+    );
+  }
+
+  return canvas;
+}
+
+/**
+ * Download canvas as an image file
+ *
+ * @param canvas - Canvas to download
+ * @param format - Output format (png or jpg)
+ * @returns Filename of downloaded file
+ */
+async function downloadCanvas(
+  canvas: HTMLCanvasElement,
+  format: ExportFormat
+): Promise<string> {
+  const filename = generateFilename(format);
+
+  await new Promise<void>((resolve, reject) => {
+    const mimeType = format === 'png' ? 'image/png' : 'image/jpeg';
+    const quality = format === 'jpg' ? JPEG_QUALITY : undefined;
+
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) {
+          reject(new Error('Failed to create image blob'));
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.download = filename;
+        anchor.href = url;
+        anchor.click();
+
+        // Clean up after small delay to ensure download starts
+        setTimeout(() => {
+          URL.revokeObjectURL(url);
+          resolve();
+        }, 100);
+      },
+      mimeType,
+      quality
+    );
+  });
+
+  return filename;
+}
+
+/**
  * Export the photostrip as a downloadable image
  *
  * Renders photos, background, and caption to a canvas, then triggers
@@ -363,115 +506,52 @@ export async function exportPhotostrip(
   format: ExportFormat
 ): Promise<{ success: true; filename: string } | { success: false; error: string }> {
   try {
-    // Wait for fonts to be fully loaded
-    await document.fonts.ready;
+    const canvas = await renderPhotostripToCanvas(options);
+    const filename = await downloadCanvas(canvas, format);
+    return { success: true, filename };
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Export failed',
+    };
+  }
+}
 
-    // Calculate canvas dimensions based on layout aspect ratio
-    const layoutConfig = getLayoutById(options.layout);
-    const aspectRatio = layoutConfig
-      ? parseAspectRatio(layoutConfig.aspectRatio)
-      : 1 / 3;
-    const canvasWidth = EXPORT_WIDTH;
-    const canvasHeight = Math.round(EXPORT_WIDTH / aspectRatio);
+/**
+ * Export the photostrip with stickers as a downloadable image
+ *
+ * Renders photos, background, and caption to a canvas, then composites
+ * the sticker layer on top before triggering download.
+ *
+ * @param options - Export configuration including sticker layer
+ * @param format - Output format (png or jpg)
+ * @returns Result object with success status and filename or error
+ */
+export async function exportPhotostripWithStickers(
+  options: ExportWithStickersOptions,
+  format: ExportFormat
+): Promise<{ success: true; filename: string } | { success: false; error: string }> {
+  try {
+    const canvas = await renderPhotostripToCanvas(options);
 
-    // Create canvas
-    const canvas = document.createElement('canvas');
-    canvas.width = canvasWidth;
-    canvas.height = canvasHeight;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      return { success: false, error: 'Could not get canvas context' };
-    }
-
-    // Fill background
-    ctx.fillStyle = options.backgroundColor;
-    ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-    // Calculate padding and gap based on scale
-    const scale = canvasWidth / PREVIEW_REFERENCE_WIDTH;
-    const padding = Math.round(8 * scale);
-    const gap = Math.round(4 * scale);
-
-    // Calculate photo positions
-    const positions = calculatePhotoPositions(
-      options.layout,
-      canvasWidth,
-      canvasHeight,
-      padding,
-      gap
-    );
-
-    // Validate positions don't exceed canvas bounds
-    for (const pos of positions) {
-      pos.x = Math.max(0, Math.min(pos.x, canvasWidth - 1));
-      pos.y = Math.max(0, Math.min(pos.y, canvasHeight - 1));
-      pos.width = Math.min(pos.width, canvasWidth - pos.x);
-      pos.height = Math.min(pos.height, canvasHeight - pos.y);
-    }
-
-    // Load and draw each photo with filter
-    for (let i = 0; i < options.photos.length && i < 4; i++) {
-      const photoSrc = options.photos[i];
-      const position = positions[i];
+    // If sticker layer provided, composite it on top
+    if (options.stickerLayerDataUrl) {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        return { success: false, error: 'Could not get canvas context for stickers' };
+      }
 
       try {
-        const img = await loadImage(photoSrc);
-
-        // Set filter before drawing
-        ctx.filter = options.cssFilter || 'none';
-        ctx.drawImage(img, position.x, position.y, position.width, position.height);
-        // Reset filter after drawing
-        ctx.filter = 'none';
-      } catch (imgError) {
-        console.warn(`Failed to load photo ${i + 1}:`, imgError);
-        // Continue with remaining photos
+        const stickerImg = await loadImage(options.stickerLayerDataUrl);
+        // Draw sticker layer scaled to fill the canvas
+        ctx.drawImage(stickerImg, 0, 0, canvas.width, canvas.height);
+      } catch (stickerError) {
+        console.warn('Failed to load sticker layer:', stickerError);
+        // Continue without stickers
       }
     }
 
-    // Draw caption if present
-    if (options.caption && options.caption.trim()) {
-      drawCaption(
-        ctx,
-        options.caption,
-        options.captionFontFamily,
-        options.captionStyle,
-        canvas
-      );
-    }
-
-    // Generate filename
-    const filename = generateFilename(format);
-
-    // Convert to blob and trigger download
-    await new Promise<void>((resolve, reject) => {
-      const mimeType = format === 'png' ? 'image/png' : 'image/jpeg';
-      const quality = format === 'jpg' ? JPEG_QUALITY : undefined;
-
-      canvas.toBlob(
-        (blob) => {
-          if (!blob) {
-            reject(new Error('Failed to create image blob'));
-            return;
-          }
-
-          const url = URL.createObjectURL(blob);
-          const anchor = document.createElement('a');
-          anchor.download = filename;
-          anchor.href = url;
-          anchor.click();
-
-          // Clean up after small delay to ensure download starts
-          setTimeout(() => {
-            URL.revokeObjectURL(url);
-            resolve();
-          }, 100);
-        },
-        mimeType,
-        quality
-      );
-    });
-
+    const filename = await downloadCanvas(canvas, format);
     return { success: true, filename };
   } catch (error) {
     return {
