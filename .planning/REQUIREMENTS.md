@@ -22,8 +22,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Export
 
-- [ ] **EXPO-01**: User can download completed photostrip as PNG
-- [ ] **EXPO-02**: User can download completed photostrip as JPG
+- [x] **EXPO-01**: User can download completed photostrip as PNG
+- [x] **EXPO-02**: User can download completed photostrip as JPG
 
 ### UI/UX
 
@@ -77,8 +77,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CAPT-05 | Phase 3 | Complete |
 | EDIT-01 | Phase 5 | Complete |
 | EDIT-02 | Phase 5 | Complete |
-| EXPO-01 | Phase 6 | Pending |
-| EXPO-02 | Phase 6 | Pending |
+| EXPO-01 | Phase 6 | Complete |
+| EXPO-02 | Phase 6 | Complete |
 | UIUX-01 | Phase 7 | Pending |
 | UIUX-02 | Phase 1 | Complete |
 | UIUX-03 | Phase 4 | Complete |
