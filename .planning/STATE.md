@@ -10,17 +10,17 @@ See: .planning/PROJECT.md (updated 2025-01-19)
 ## Current Position
 
 Phase: 7 of 7 (Visual Design Overhaul)
-Plan: 4 of 10 in current phase
+Plan: 5 of 10 in current phase
 Status: In progress
-Last activity: 2026-01-21 — Completed 07-04-PLAN.md (space UI components)
+Last activity: 2026-01-21 — Completed 07-05-PLAN.md (sticker overlay system)
 
-Progress: [████████████████░░░░] 78% (21/27 total plans)
+Progress: [█████████████████░░░] 81% (22/27 total plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 21
-- Average duration: 5.0 min
+- Total plans completed: 22
+- Average duration: 4.9 min
 - Total execution time: 1.8 hours
 
 **By Phase:**
@@ -33,11 +33,11 @@ Progress: [████████████████░░░░] 78% (21
 | 4-Capture Review | 3/3 | 10 min | 3.3 min |
 | 5-Photostrip Editor | 3/3 | 49 min | 16.3 min |
 | 6-Export System | 2/2 | 10 min | 5 min |
-| 7-Visual Design Overhaul | 4/10 | 11 min | 2.8 min |
+| 7-Visual Design Overhaul | 5/10 | 13 min | 2.6 min |
 
 **Recent Trend:**
-- Last 5 plans: 06-02 (8 min), 07-01 (2 min), 07-02 (3 min), 07-03 (3 min), 07-04 (3 min)
-- Trend: Phase 7 progressing well - UI components with neon effects complete
+- Last 5 plans: 07-01 (2 min), 07-02 (3 min), 07-03 (3 min), 07-04 (3 min), 07-05 (2 min)
+- Trend: Phase 7 progressing well - sticker overlay system complete
 
 *Updated after each plan completion*
 
@@ -114,6 +114,10 @@ Recent decisions affecting current work:
 | Inline style for box-shadow glow | Complex multi-layer shadows not expressible in Tailwind | 07-04 |
 | Event handlers for hover states | Cleanest way to manage dynamic inline styles with hover | 07-04 |
 | oklch colors for glow effects | Perceptually uniform, matches existing design system | 07-04 |
+| Date.now + random for unique IDs | Simple, collision-free ID generation without UUID dependency | 07-05 |
+| Corner-only anchors for resize | Cleaner UI, prevents distortion with side anchors | 07-05 |
+| Center offset for rotation | Better UX when rotating - rotates around center not corner | 07-05 |
+| keepRatio true for resize | Prevents sticker distortion during resize | 07-05 |
 
 ### Patterns Established
 
@@ -183,6 +187,10 @@ Recent decisions affecting current work:
 | NeonButton variants | pink, cyan, orange, rainbow with size-based classes | 07-04 |
 | EmptyState composition | KawaiiCharacter + title + message + optional action | 07-04 |
 | Glow intensity on hover | Base shadow + hover shadow overlay for neon effect | 07-04 |
+| PlacedSticker interface | id, stickerId, src, x, y, width, rotation for sticker instances | 07-05 |
+| Konva Transformer attachment | useEffect with nodes() to attach transformer to selected element | 07-05 |
+| Scale reset after transform | Apply scale to width, then reset scaleX/Y to 1 | 07-05 |
+| useImage with anonymous cross-origin | Enables canvas operations on loaded images | 07-05 |
 
 ### Pending Todos
 
@@ -195,8 +203,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-21
-Stopped at: Completed 07-04-PLAN.md (space UI components)
+Stopped at: Completed 07-05-PLAN.md (sticker overlay system)
 Resume file: None
 
 ---
-*Next step: 07-05-PLAN.md - Continue Phase 7 visual design overhaul*
+*Next step: 07-06-PLAN.md - Continue Phase 7 visual design overhaul*
