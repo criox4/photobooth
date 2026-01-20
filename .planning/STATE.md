@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-19)
 
 **Core value:** Bring the playful, memorable photobooth experience to anyone with a webcam — no physical booth required.
-**Current focus:** Phase 5 - Photostrip Editor (Plan 01 complete)
+**Current focus:** Phase 5 - Photostrip Editor (Plan 02 complete)
 
 ## Current Position
 
 Phase: 5 of 7 (Photostrip Editor)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-01-20 — Completed 05-01 editor foundation (filter presets, background picker, caption input)
+Last activity: 2026-01-20 — Completed 05-02 strip layout and filter carousel
 
-Progress: [█████████░] 87% (13/15 total plans)
+Progress: [█████████░] 93% (14/15 total plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 13
+- Total plans completed: 14
 - Average duration: 3 min
-- Total execution time: 0.6 hours
+- Total execution time: 0.65 hours
 
 **By Phase:**
 
@@ -31,10 +31,10 @@ Progress: [█████████░] 87% (13/15 total plans)
 | 2-Camera Capture Core | 3/3 | 9 min | 3 min |
 | 3-Virtual Ring Light | 2/2 | 5 min | 2.5 min |
 | 4-Capture Review | 3/3 | 10 min | 3.3 min |
-| 5-Photostrip Editor | 1/3 | 2 min | 2 min |
+| 5-Photostrip Editor | 2/3 | 4 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (2 min), 04-02 (2 min), 04-03 (6 min), 05-01 (2 min)
+- Last 5 plans: 04-02 (2 min), 04-03 (6 min), 05-01 (2 min), 05-02 (2 min)
 - Trend: Steady velocity
 
 *Updated after each plan completion*
@@ -81,6 +81,10 @@ Recent decisions affecting current work:
 | Glass morphism styling | backdrop-blur with semi-transparent backgrounds | 04-03 |
 | Sharp corners on editor components | User decision: no border-radius on strip elements | 05-01 |
 | Safari polyfill pattern | Import context-filter-polyfill at module level | 05-01 |
+| Polaroid bottom padding 32px | Mimic instant film aesthetic with larger bottom border | 05-02 |
+| Staggered fly-in 100ms delay | Playful animation per photo | 05-02 |
+| Filter carousel shows all 4 visible | Not a scrolling/hidden carousel | 05-02 |
+| Swipe wrap-around navigation | Last -> first, first -> last for continuous browsing | 05-02 |
 
 ### Patterns Established
 
@@ -118,6 +122,9 @@ Recent decisions affecting current work:
 | Inline oklch fallback | Use style prop for colors when Tailwind classes fail | 04-03 |
 | PhotoFilterPreset interface | id/name/cssFilter for filter definitions | 05-01 |
 | Controlled editor components | value/onChange props for editor inputs | 05-01 |
+| Polaroid frame padding | 8px sides/top, 32px bottom for instant film look | 05-02 |
+| useSwipeable hook | trackMouse true for desktop, preventScrollOnSwipe true | 05-02 |
+| FilterButton selected state | Outline ring + scale transform for selection indicator | 05-02 |
 
 ### Pending Todos
 
@@ -130,8 +137,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-20
-Stopped at: Completed 05-01-PLAN.md (editor foundation)
+Stopped at: Completed 05-02-PLAN.md (strip layout and filter carousel)
 Resume file: None
 
 ---
-*Next step: Execute 05-02-PLAN.md (strip layout and polaroid frames)*
+*Next step: Execute 05-03-PLAN.md (editor page integration and download)*
