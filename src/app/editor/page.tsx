@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState, useEffect } from 'react';
+import { Suspense, useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { PhotostripPreview } from '@/components/editor/photostrip-preview';
@@ -12,11 +12,15 @@ import { LayoutPicker } from '@/components/editor/layout-picker';
 import { FontPicker } from '@/components/editor/font-picker';
 import { CaptionStylePicker } from '@/components/editor/caption-style-picker';
 import { PHOTO_FILTER_PRESETS } from '@/lib/photo-filter-presets';
-import { type StripLayoutId } from '@/lib/strip-layouts';
+import { type StripLayoutId, getLayoutById } from '@/lib/strip-layouts';
 import { getCaptionFontById, type CaptionFontId } from '@/lib/caption-fonts';
 import { type CaptionStyle, DEFAULT_CAPTION_STYLE } from '@/lib/caption-styles';
 import { PreviewModal } from '@/components/editor/preview-modal';
 import { ExportModal } from '@/components/editor/export-modal';
+import { StarBackground } from '@/components/ui/star-background';
+import { useStickers } from '@/hooks/use-stickers';
+import { StickerPicker } from '@/components/editor/sticker-picker';
+import { StickerCanvas, type StickerCanvasRef } from '@/components/editor/sticker-canvas';
 
 /**
  * Loading fallback for the editor page
@@ -25,9 +29,10 @@ function EditorLoadingFallback() {
   return (
     <div
       className="min-h-screen flex items-center justify-center p-8"
-      style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
+      style={{ backgroundColor: 'oklch(0.08 0.02 280)' }}
     >
-      <p className="text-xl text-white/60">Loading photos...</p>
+      <StarBackground />
+      <p className="text-xl text-white/60 relative z-10">Loading photos...</p>
     </div>
   );
 }
@@ -100,10 +105,11 @@ function EditorContent() {
   if (photos.length === 0) {
     return (
       <div
-        className="min-h-screen flex flex-col items-center justify-center gap-8 p-8"
-        style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
+        className="min-h-screen flex flex-col items-center justify-center gap-8 p-8 relative"
+        style={{ backgroundColor: 'oklch(0.08 0.02 280)' }}
       >
-        <div className="text-center space-y-3">
+        <StarBackground />
+        <div className="text-center space-y-3 relative z-10">
           <h1 className="text-3xl font-bold text-white">No Photos Found</h1>
           <p className="text-lg text-white/60">
             Take some photos first to create your photostrip.
@@ -111,7 +117,7 @@ function EditorContent() {
         </div>
         <Link
           href="/capture"
-          className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-lg font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
+          className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-lg font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200 relative z-10"
         >
           Go to Capture
         </Link>
@@ -125,8 +131,9 @@ function EditorContent() {
   return (
     <div
       className="min-h-screen relative"
-      style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
+      style={{ backgroundColor: 'oklch(0.08 0.02 280)' }}
     >
+      <StarBackground />
       {/* Full-height flex layout */}
       <main className="relative z-10 h-screen flex flex-col px-8 py-6">
         {/* Header - fixed height */}
