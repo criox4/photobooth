@@ -152,7 +152,8 @@ export function LightPanel({
                       }`}
                       style={{
                         background: getPresetGradient(preset),
-                        ringOffsetColor: 'rgba(0,0,0,0.3)',
+                        // @ts-expect-error Tailwind CSS custom property for ring-offset-color
+                        '--tw-ring-offset-color': 'rgba(0,0,0,0.3)',
                       }}
                       title={preset.name}
                     >
@@ -295,7 +296,8 @@ export function LightPanel({
                     }`}
                     style={{
                       backgroundColor: tint.color,
-                      ringOffsetColor: 'rgba(0,0,0,0.3)',
+                      // @ts-expect-error Tailwind CSS custom property for ring-offset-color
+                      '--tw-ring-offset-color': 'rgba(0,0,0,0.3)',
                     }}
                     title={tint.name}
                   >

@@ -47,7 +47,8 @@ export function PhotoThumbnails({
             `}
             style={{
               backgroundColor: photo ? undefined : dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
-              ringOffsetColor: dark ? 'rgba(0,0,0,0.4)' : 'white',
+              // @ts-expect-error Tailwind CSS custom property for ring-offset-color
+              '--tw-ring-offset-color': dark ? 'rgba(0,0,0,0.4)' : 'white',
             }}
           >
             {photo ? (
