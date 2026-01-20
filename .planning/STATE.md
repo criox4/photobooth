@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2025-01-19)
 ## Current Position
 
 Phase: 7 of 7 (Visual Design Overhaul)
-Plan: 5 of 10 in current phase
+Plan: 6 of 10 in current phase
 Status: In progress
-Last activity: 2026-01-21 — Completed 07-05-PLAN.md (sticker overlay system)
+Last activity: 2026-01-21 - Completed 07-06-PLAN.md (sticker canvas & picker)
 
-Progress: [█████████████████░░░] 81% (22/27 total plans)
+Progress: [█████████████████░░░] 85% (23/27 total plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 22
-- Average duration: 4.9 min
-- Total execution time: 1.8 hours
+- Total plans completed: 23
+- Average duration: 4.8 min
+- Total execution time: 1.9 hours
 
 **By Phase:**
 
@@ -33,11 +33,11 @@ Progress: [█████████████████░░░] 81% (22
 | 4-Capture Review | 3/3 | 10 min | 3.3 min |
 | 5-Photostrip Editor | 3/3 | 49 min | 16.3 min |
 | 6-Export System | 2/2 | 10 min | 5 min |
-| 7-Visual Design Overhaul | 5/10 | 13 min | 2.6 min |
+| 7-Visual Design Overhaul | 6/10 | 16 min | 2.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 07-01 (2 min), 07-02 (3 min), 07-03 (3 min), 07-04 (3 min), 07-05 (2 min)
-- Trend: Phase 7 progressing well - sticker overlay system complete
+- Last 5 plans: 07-02 (3 min), 07-03 (3 min), 07-04 (3 min), 07-05 (2 min), 07-06 (3 min)
+- Trend: Phase 7 progressing well - sticker canvas & picker complete
 
 *Updated after each plan completion*
 
@@ -118,6 +118,9 @@ Recent decisions affecting current work:
 | Corner-only anchors for resize | Cleaner UI, prevents distortion with side anchors | 07-05 |
 | Center offset for rotation | Better UX when rotating - rotates around center not corner | 07-05 |
 | keepRatio true for resize | Prevents sticker distortion during resize | 07-05 |
+| Keyboard delete only (no visual button) | Simpler implementation, parent can add delete button if needed | 07-06 |
+| forwardRef with useImperativeHandle | Required for export integration (toDataURL access) | 07-06 |
+| Touch-action none for mobile drag | Prevents scroll interference during sticker drag | 07-06 |
 
 ### Patterns Established
 
@@ -191,6 +194,10 @@ Recent decisions affecting current work:
 | Konva Transformer attachment | useEffect with nodes() to attach transformer to selected element | 07-05 |
 | Scale reset after transform | Apply scale to width, then reset scaleX/Y to 1 | 07-05 |
 | useImage with anonymous cross-origin | Enables canvas operations on loaded images | 07-05 |
+| StickerCanvas forwardRef | Expose getStage and toDataURL via useImperativeHandle | 07-06 |
+| Konva deselect pattern | Check e.target === e.target.getStage() for background click | 07-06 |
+| Keyboard handler cleanup | useEffect with window.removeEventListener on unmount | 07-06 |
+| StickerPicker grid | 3 columns, 60x60 buttons with hover scale-110 | 07-06 |
 
 ### Pending Todos
 
@@ -203,8 +210,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-21
-Stopped at: Completed 07-05-PLAN.md (sticker overlay system)
+Stopped at: Completed 07-06-PLAN.md (sticker canvas & picker)
 Resume file: None
 
 ---
-*Next step: 07-06-PLAN.md - Continue Phase 7 visual design overhaul*
+*Next step: 07-07-PLAN.md - Continue Phase 7 visual design overhaul*
