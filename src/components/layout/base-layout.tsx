@@ -1,12 +1,22 @@
-export function BaseLayout({ children }: { children: React.ReactNode }) {
+'use client';
+
+import { StarBackground } from '@/components/ui/star-background';
+
+interface BaseLayoutProps {
+  children: React.ReactNode;
+}
+
+export function BaseLayout({ children }: BaseLayoutProps) {
   return (
-    <div className="min-h-screen bg-cream-50">
-      <header className="border-b border-cream-200 bg-white/80 backdrop-blur-sm">
-        <nav className="mx-auto max-w-7xl px-4 py-4">
-          <span className="text-lg font-semibold text-blush-500">Photobooth</span>
-        </nav>
-      </header>
-      <main className="mx-auto max-w-7xl px-4 py-8">
+    <div
+      className="min-h-screen relative"
+      style={{ backgroundColor: 'oklch(0.08 0.02 280)' }}
+    >
+      {/* Star background */}
+      <StarBackground />
+
+      {/* Main content */}
+      <main className="relative z-10 container mx-auto px-6 py-8">
         {children}
       </main>
     </div>
