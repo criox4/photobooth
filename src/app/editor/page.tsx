@@ -181,70 +181,79 @@ function EditorContent() {
               </div>
             </div>
 
-            {/* Right: Controls Panel */}
-            <div className="flex-1 w-full space-y-6">
-              {/* Layout Picker */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-                <LayoutPicker
-                  selectedLayout={selectedLayout}
-                  onLayoutChange={setSelectedLayout}
-                  dark
-                />
+            {/* Right: Controls Panel - 2 column grid layout */}
+            <div className="flex-1 w-full flex flex-col gap-3">
+              {/* Grid layout for controls */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                {/* Left column */}
+                <div className="flex flex-col gap-3">
+                  {/* Layout Picker */}
+                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
+                    <LayoutPicker
+                      selectedLayout={selectedLayout}
+                      onLayoutChange={setSelectedLayout}
+                      dark
+                    />
+                  </div>
+
+                  {/* Filter Carousel */}
+                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
+                    <h2 className="text-sm font-semibold text-white mb-2">
+                      Filter
+                    </h2>
+                    <FilterCarousel
+                      selectedIndex={selectedFilterIndex}
+                      onSelect={setSelectedFilterIndex}
+                      samplePhoto={photos[0]}
+                      dark
+                    />
+                  </div>
+
+                  {/* Background Picker */}
+                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
+                    <BackgroundPicker
+                      selectedColor={backgroundColor}
+                      onColorChange={setBackgroundColor}
+                      dark
+                    />
+                  </div>
+                </div>
+
+                {/* Right column */}
+                <div className="flex flex-col gap-3">
+                  {/* Caption Input */}
+                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
+                    <CaptionInput
+                      value={caption}
+                      onChange={setCaption}
+                      dark
+                    />
+                  </div>
+
+                  {/* Font Picker */}
+                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
+                    <FontPicker
+                      selectedFont={selectedFont}
+                      onFontChange={setSelectedFont}
+                      dark
+                    />
+                  </div>
+
+                  {/* Caption Style Picker */}
+                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
+                    <CaptionStylePicker
+                      style={captionStyle}
+                      onStyleChange={setCaptionStyle}
+                      dark
+                    />
+                  </div>
+                </div>
               </div>
 
-              {/* Filter Carousel */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-                <h2 className="text-lg font-semibold text-white mb-3">
-                  Filter
-                </h2>
-                <FilterCarousel
-                  selectedIndex={selectedFilterIndex}
-                  onSelect={setSelectedFilterIndex}
-                  samplePhoto={photos[0]}
-                  dark
-                />
-              </div>
-
-              {/* Background Picker */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-                <BackgroundPicker
-                  selectedColor={backgroundColor}
-                  onColorChange={setBackgroundColor}
-                  dark
-                />
-              </div>
-
-              {/* Caption Input */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-                <CaptionInput
-                  value={caption}
-                  onChange={setCaption}
-                  dark
-                />
-              </div>
-
-              {/* Font Picker */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-                <FontPicker
-                  selectedFont={selectedFont}
-                  onFontChange={setSelectedFont}
-                  dark
-                />
-              </div>
-
-              {/* Caption Style Picker */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-                <CaptionStylePicker
-                  style={captionStyle}
-                  onStyleChange={setCaptionStyle}
-                  dark
-                />
-              </div>
-
-              {/* Continue Button */}
+              {/* Continue Button - spans full width */}
               <button
                 onClick={handleContinueToDownload}
-                className="w-full px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-lg font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
+                className="w-full px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-base font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
               >
                 Continue to Download
               </button>

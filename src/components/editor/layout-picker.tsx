@@ -24,11 +24,11 @@ export function LayoutPicker({
   dark = false,
 }: LayoutPickerProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <label className={`text-sm font-medium ${dark ? 'text-white/80' : 'text-cream-300'}`}>
         Strip Layout
       </label>
-      <div className="flex gap-3">
+      <div className="flex gap-2">
         {STRIP_LAYOUTS.map((layout) => (
           <button
             key={layout.id}
@@ -36,12 +36,12 @@ export function LayoutPicker({
             title={`${layout.name}: ${layout.description}`}
             onClick={() => onLayoutChange(layout.id as StripLayoutId)}
             className={`
-              flex flex-col items-center p-2 border-2 transition-all
+              flex flex-col items-center p-1.5 border transition-all
               ${
                 selectedLayout === layout.id
                   ? dark
-                    ? 'ring-2 ring-offset-2 ring-offset-transparent ring-pink-400 border-pink-400 bg-white/20'
-                    : 'ring-2 ring-offset-2 ring-blush-300 border-blush-400 bg-white/80'
+                    ? 'ring-1 ring-offset-1 ring-offset-transparent ring-pink-400 border-pink-400 bg-white/20'
+                    : 'ring-1 ring-offset-1 ring-blush-300 border-blush-400 bg-white/80'
                   : dark
                     ? 'border-white/20 hover:border-white/40 bg-white/10'
                     : 'border-cream-200 hover:border-cream-300 bg-white/40'
@@ -52,7 +52,7 @@ export function LayoutPicker({
           >
             {/* Layout thumbnail icon */}
             <LayoutIcon layoutId={layout.id} dark={dark} />
-            <span className={`text-xs mt-1 ${dark ? 'text-white/70' : 'text-studio-600'}`}>
+            <span className={`text-[10px] mt-0.5 ${dark ? 'text-white/70' : 'text-studio-600'}`}>
               {layout.name}
             </span>
           </button>
@@ -67,13 +67,13 @@ export function LayoutPicker({
  */
 function LayoutIcon({ layoutId, dark = false }: { layoutId: string; dark?: boolean }) {
   const boxClass = dark ? 'bg-white/40' : 'bg-studio-300';
-  const containerClass = 'w-12 h-14 flex';
+  const containerClass = 'w-9 h-11 flex';
 
   switch (layoutId) {
     case 'classic':
       // 4 boxes stacked vertically
       return (
-        <div className={`${containerClass} flex-col gap-0.5`}>
+        <div className={`${containerClass} flex-col gap-px`}>
           <div className={`${boxClass} flex-1`} />
           <div className={`${boxClass} flex-1`} />
           <div className={`${boxClass} flex-1`} />
@@ -84,7 +84,7 @@ function LayoutIcon({ layoutId, dark = false }: { layoutId: string; dark?: boole
     case 'grid':
       // 2x2 grid
       return (
-        <div className={`${containerClass} flex-wrap gap-0.5`}>
+        <div className={`${containerClass} flex-wrap gap-px`}>
           <div className={`${boxClass} w-[calc(50%-1px)] h-[calc(50%-1px)]`} />
           <div className={`${boxClass} w-[calc(50%-1px)] h-[calc(50%-1px)]`} />
           <div className={`${boxClass} w-[calc(50%-1px)] h-[calc(50%-1px)]`} />
@@ -95,9 +95,9 @@ function LayoutIcon({ layoutId, dark = false }: { layoutId: string; dark?: boole
     case 'big-small':
       // 1 large on left, 3 small stacked on right
       return (
-        <div className={`${containerClass} gap-0.5`}>
-          <div className={`${boxClass} w-7 h-full`} />
-          <div className="flex flex-col gap-0.5 flex-1">
+        <div className={`${containerClass} gap-px`}>
+          <div className={`${boxClass} w-5 h-full`} />
+          <div className="flex flex-col gap-px flex-1">
             <div className={`${boxClass} flex-1`} />
             <div className={`${boxClass} flex-1`} />
             <div className={`${boxClass} flex-1`} />
@@ -108,12 +108,12 @@ function LayoutIcon({ layoutId, dark = false }: { layoutId: string; dark?: boole
     case 'side-by-side':
       // 2 columns with 2 photos each
       return (
-        <div className={`${containerClass} gap-0.5`}>
-          <div className="flex flex-col gap-0.5 flex-1">
+        <div className={`${containerClass} gap-px`}>
+          <div className="flex flex-col gap-px flex-1">
             <div className={`${boxClass} flex-1`} />
             <div className={`${boxClass} flex-1`} />
           </div>
-          <div className="flex flex-col gap-0.5 flex-1">
+          <div className="flex flex-col gap-px flex-1">
             <div className={`${boxClass} flex-1`} />
             <div className={`${boxClass} flex-1`} />
           </div>

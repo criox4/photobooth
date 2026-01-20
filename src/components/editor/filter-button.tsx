@@ -21,6 +21,8 @@ interface FilterButtonProps {
   samplePhoto: string;
   /** Use dark theme styling */
   dark?: boolean;
+  /** Use compact sizing */
+  compact?: boolean;
 }
 
 export function FilterButton({
@@ -29,22 +31,26 @@ export function FilterButton({
   onClick,
   samplePhoto,
   dark = false,
+  compact = false,
 }: FilterButtonProps) {
+  const size = compact ? 'w-12 h-12' : 'w-16 h-16';
+  const textSize = compact ? 'text-[10px]' : 'text-xs';
+
   return (
     <button
       type="button"
       onClick={onClick}
-      className="flex flex-col items-center gap-1 transition-transform duration-150"
+      className="flex flex-col items-center gap-0.5 transition-transform duration-150"
       style={{
         transform: isSelected ? 'scale(1.08)' : 'scale(1)',
       }}
     >
       {/* Preview thumbnail */}
       <div
-        className="w-16 h-16 overflow-hidden"
+        className={`${size} overflow-hidden`}
         style={{
-          outline: isSelected ? '3px solid var(--color-hot-pink)' : '2px solid transparent',
-          outlineOffset: '2px',
+          outline: isSelected ? '2px solid var(--color-hot-pink)' : '1px solid transparent',
+          outlineOffset: '1px',
         }}
       >
         <img
@@ -59,7 +65,7 @@ export function FilterButton({
 
       {/* Filter name */}
       <span
-        className="text-xs font-medium"
+        className={`${textSize} font-medium`}
         style={{
           color: isSelected
             ? 'var(--color-hot-pink)'
