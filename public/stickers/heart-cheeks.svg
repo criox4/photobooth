@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Round face -->
+  <circle cx="50" cy="50" r="38" stroke="#333" stroke-width="2" fill="none"/>
+
+  <!-- Left closed happy eye -->
+  <path d="M30 45 Q35 40 40 45" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Right closed happy eye -->
+  <path d="M60 45 Q65 40 70 45" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Happy smile -->
+  <path d="M38 62 Q50 74 62 62" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Left heart blush -->
+  <path d="M22 55 C22 52 25 50 27 52 C29 50 32 52 32 55 C32 59 27 63 27 63 C27 63 22 59 22 55 Z"
+        fill="#FFB5C5"/>
+
+  <!-- Right heart blush -->
+  <path d="M68 55 C68 52 71 50 73 52 C75 50 78 52 78 55 C78 59 73 63 73 63 C73 63 68 59 68 55 Z"
+        fill="#FFB5C5"/>
+</svg>

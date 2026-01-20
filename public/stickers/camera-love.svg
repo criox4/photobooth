@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Camera body -->
+  <rect x="15" y="35" width="70" height="50" rx="8" stroke="#333" stroke-width="2" fill="none"/>
+
+  <!-- Camera top bump (viewfinder) -->
+  <rect x="35" y="25" width="25" height="12" rx="3" stroke="#333" stroke-width="2" fill="none"/>
+
+  <!-- Lens outer ring -->
+  <circle cx="50" cy="60" r="18" stroke="#333" stroke-width="2" fill="none"/>
+
+  <!-- Lens inner ring -->
+  <circle cx="50" cy="60" r="12" stroke="#333" stroke-width="1.5" fill="none"/>
+
+  <!-- Lens center (eye) -->
+  <circle cx="50" cy="60" r="5" stroke="#333" stroke-width="1.5" fill="#333"/>
+
+  <!-- Eye highlight -->
+  <circle cx="52" cy="58" r="1.5" fill="white"/>
+
+  <!-- Left kawaii eye -->
+  <circle cx="30" cy="52" r="3" stroke="#333" stroke-width="1.5" fill="#333"/>
+
+  <!-- Right kawaii eye -->
+  <circle cx="70" cy="52" r="3" stroke="#333" stroke-width="1.5" fill="#333"/>
+
+  <!-- Small smile -->
+  <path d="M45 75 Q50 80 55 75" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Left blush -->
+  <ellipse cx="25" cy="60" rx="4" ry="2.5" fill="#FFB5C5"/>
+
+  <!-- Right blush -->
+  <ellipse cx="75" cy="60" rx="4" ry="2.5" fill="#FFB5C5"/>
+
+  <!-- Floating heart above -->
+  <path d="M45 10 C45 5 50 2 53 6 C56 2 61 5 61 10 C61 16 53 22 53 22 C53 22 45 16 45 10 Z"
+        stroke="#333" stroke-width="1.5" fill="#FFB5C5"/>
+
+  <!-- Flash button -->
+  <circle cx="75" cy="30" r="3" stroke="#333" stroke-width="1.5" fill="none"/>
+</svg>
