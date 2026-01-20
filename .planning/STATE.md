@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-19)
 
 **Core value:** Bring the playful, memorable photobooth experience to anyone with a webcam — no physical booth required.
-**Current focus:** Phase 5 - Photostrip Editor (COMPLETE)
+**Current focus:** Phase 6 - Export System
 
 ## Current Position
 
-Phase: 5 of 7 (Photostrip Editor)
-Plan: 3 of 3 in current phase (PHASE COMPLETE)
-Status: Phase complete
-Last activity: 2026-01-20 — Completed 05-03 editor page assembly
+Phase: 6 of 7 (Export System)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-01-20 — Completed 06-01 export utilities
 
-Progress: [██████████] 100% (15/15 total plans)
+Progress: [████████████████░░░░] 80% (16/20 total plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
-- Average duration: 3 min
-- Total execution time: 0.65 hours
+- Total plans completed: 16
+- Average duration: 5.4 min
+- Total execution time: 1.4 hours
 
 **By Phase:**
 
@@ -32,10 +32,11 @@ Progress: [██████████] 100% (15/15 total plans)
 | 3-Virtual Ring Light | 2/2 | 5 min | 2.5 min |
 | 4-Capture Review | 3/3 | 10 min | 3.3 min |
 | 5-Photostrip Editor | 3/3 | 49 min | 16.3 min |
+| 6-Export System | 1/2 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-03 (6 min), 05-01 (2 min), 05-02 (2 min), 05-03 (45 min)
-- Trend: 05-03 took longer due to multiple checkpoint iterations for layout refinement
+- Last 5 plans: 05-01 (2 min), 05-02 (2 min), 05-03 (45 min), 06-01 (2 min)
+- Trend: 06-01 was fast (utilities only, no UI)
 
 *Updated after each plan completion*
 
@@ -92,6 +93,10 @@ Recent decisions affecting current work:
 | Caption styling controls | Size, alignment, rotation (-15 to +15), position | 05-03 |
 | 2-column controls grid | Compact layout for editor controls | 05-03 |
 | Layout-specific sizing | Classic fills height, others use max-width | 05-03 |
+| EXPORT_WIDTH = 1200px | Optimal for social sharing without excessive file size | 06-01 |
+| JPEG_QUALITY = 0.9 | Balance quality/size per CONTEXT.md (0.85-0.90 range) | 06-01 |
+| Light caption text (oklch 0.98) | Ensures readability on dark studio backgrounds | 06-01 |
+| Bounds clamping for positions | Defensive validation before canvas drawing | 06-01 |
 
 ### Patterns Established
 
@@ -140,6 +145,11 @@ Recent decisions affecting current work:
 | PreviewModal component | Full-size modal overlay pattern | 05-03 |
 | fillHeight prop | Layout-specific sizing strategy | 05-03 |
 | dark prop pattern | Components accept dark prop for theme switching | 05-03 |
+| exportPhotostrip async pattern | Returns { success, filename } or { success: false, error } | 06-01 |
+| calculatePhotoPositions | Layout-specific geometry for canvas rendering | 06-01 |
+| resolveFontFamily | CSS variable to computed font for canvas | 06-01 |
+| getAndIncrementDownloadCounter | Daily filename uniqueness via localStorage | 06-01 |
+| toBlob + createObjectURL download | Memory-efficient file download pattern | 06-01 |
 
 ### Pending Todos
 
@@ -152,8 +162,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-20
-Stopped at: Completed 05-03-PLAN.md (editor page assembly) - PHASE 5 COMPLETE
+Stopped at: Completed 06-01-PLAN.md (export utilities)
 Resume file: None
 
 ---
-*Next step: Phase 6 (Export) or Phase 7 (Polish) - await user direction*
+*Next step: 06-02 (export modal) to complete Phase 6*
