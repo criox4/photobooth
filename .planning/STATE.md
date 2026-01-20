@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-01-19)
 
 **Core value:** Bring the playful, memorable photobooth experience to anyone with a webcam — no physical booth required.
-**Current focus:** Phase 6 - Export System
+**Current focus:** Phase 7 - Mobile and Polish
 
 ## Current Position
 
 Phase: 6 of 7 (Export System)
-Plan: 1 of 2 in current phase
-Status: In progress
-Last activity: 2026-01-20 — Completed 06-01 export utilities
+Plan: 2 of 2 in current phase
+Status: Phase complete
+Last activity: 2026-01-20 — Completed 06-02-PLAN.md (export modal)
 
-Progress: [████████████████░░░░] 80% (16/20 total plans)
+Progress: [██████████████████░░] 85% (17/20 total plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 16
-- Average duration: 5.4 min
-- Total execution time: 1.4 hours
+- Total plans completed: 17
+- Average duration: 5.5 min
+- Total execution time: 1.6 hours
 
 **By Phase:**
 
@@ -32,11 +32,11 @@ Progress: [████████████████░░░░] 80% (16
 | 3-Virtual Ring Light | 2/2 | 5 min | 2.5 min |
 | 4-Capture Review | 3/3 | 10 min | 3.3 min |
 | 5-Photostrip Editor | 3/3 | 49 min | 16.3 min |
-| 6-Export System | 1/2 | 2 min | 2 min |
+| 6-Export System | 2/2 | 10 min | 5 min |
 
 **Recent Trend:**
-- Last 5 plans: 05-01 (2 min), 05-02 (2 min), 05-03 (45 min), 06-01 (2 min)
-- Trend: 06-01 was fast (utilities only, no UI)
+- Last 5 plans: 05-02 (2 min), 05-03 (45 min), 06-01 (2 min), 06-02 (8 min)
+- Trend: Phase 6 complete with modal integration
 
 *Updated after each plan completion*
 
@@ -97,6 +97,9 @@ Recent decisions affecting current work:
 | JPEG_QUALITY = 0.9 | Balance quality/size per CONTEXT.md (0.85-0.90 range) | 06-01 |
 | Light caption text (oklch 0.98) | Ensures readability on dark studio backgrounds | 06-01 |
 | Bounds clamping for positions | Defensive validation before canvas drawing | 06-01 |
+| Fixed 280px modal preview | Consistent sizing regardless of layout type | 06-02 |
+| State machine for export | idle/exporting/success/error discriminated union | 06-02 |
+| Download Again flow | Reset to idle then trigger download | 06-02 |
 
 ### Patterns Established
 
@@ -150,6 +153,9 @@ Recent decisions affecting current work:
 | resolveFontFamily | CSS variable to computed font for canvas | 06-01 |
 | getAndIncrementDownloadCounter | Daily filename uniqueness via localStorage | 06-01 |
 | toBlob + createObjectURL download | Memory-efficient file download pattern | 06-01 |
+| ExportState discriminated union | idle/exporting/success/error states | 06-02 |
+| Modal body scroll lock | document.body.style.overflow control | 06-02 |
+| Download feedback pattern | Filename display with re-download option | 06-02 |
 
 ### Pending Todos
 
@@ -162,8 +168,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-20
-Stopped at: Completed 06-01-PLAN.md (export utilities)
+Stopped at: Completed 06-02-PLAN.md (export modal) - Phase 6 complete
 Resume file: None
 
 ---
-*Next step: 06-02 (export modal) to complete Phase 6*
+*Next step: Phase 7 (Mobile and Polish) - final phase*
