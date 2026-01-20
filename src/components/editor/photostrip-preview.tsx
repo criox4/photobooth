@@ -89,8 +89,12 @@ export function PhotostripPreview({
   // - Other layouts are more square/wide - should be constrained by width, not height
   const isClassicLayout = layout === 'classic';
 
+  // Determine if background is a gradient (contains 'gradient')
+  const isGradient = backgroundColor.includes('gradient');
+
   const containerStyle: React.CSSProperties = {
-    backgroundColor,
+    // Use 'background' for gradients, 'backgroundColor' for solid colors
+    ...(isGradient ? { background: backgroundColor } : { backgroundColor }),
     boxShadow: 'var(--shadow-elevated)',
     padding: '12px',
     aspectRatio,

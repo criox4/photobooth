@@ -2,62 +2,39 @@
  * Strip background definitions for photostrip editor
  *
  * Backgrounds are organized into categories:
- * - simple: Solid pastel colors from design system
- * - space: Gradient backgrounds with cosmic themes
+ * - simple: Classic solid colors (neutral and pastels)
+ * - playful: Bright, fun colors for vibrant photostrips
  */
 
-export type BackgroundCategory = 'simple' | 'space';
+export type BackgroundCategory = 'simple' | 'playful';
 
 export interface StripBackground {
   id: string;
   name: string;
-  value: string; // CSS color or gradient
+  value: string; // CSS color (solid colors for canvas compatibility)
   category: BackgroundCategory;
 }
 
 export const STRIP_BACKGROUNDS: StripBackground[] = [
-  // Simple backgrounds (solid colors from design system)
-  { id: 'cream', name: 'Cream', value: 'oklch(0.97 0.01 85)', category: 'simple' },
-  { id: 'blush', name: 'Blush Pink', value: 'oklch(0.95 0.02 350)', category: 'simple' },
-  { id: 'sage', name: 'Sage Green', value: 'oklch(0.95 0.02 140)', category: 'simple' },
-  { id: 'lavender', name: 'Lavender', value: 'oklch(0.95 0.02 290)', category: 'simple' },
-  { id: 'white', name: 'White', value: 'oklch(0.99 0.005 0)', category: 'simple' },
-  { id: 'black', name: 'Black', value: 'oklch(0.1 0.02 280)', category: 'simple' },
+  // Simple backgrounds (neutral and soft pastels)
+  { id: 'white', name: 'White', value: '#FFFFFF', category: 'simple' },
+  { id: 'cream', name: 'Cream', value: '#FFF8E7', category: 'simple' },
+  { id: 'soft-gray', name: 'Soft Gray', value: '#F5F5F5', category: 'simple' },
+  { id: 'blush', name: 'Blush Pink', value: '#FFE4EC', category: 'simple' },
+  { id: 'sage', name: 'Sage Green', value: '#E8F5E9', category: 'simple' },
+  { id: 'lavender', name: 'Lavender', value: '#F3E5F5', category: 'simple' },
+  { id: 'sky-blue', name: 'Sky Blue', value: '#E3F2FD', category: 'simple' },
+  { id: 'peach', name: 'Peach', value: '#FFECD2', category: 'simple' },
 
-  // Space backgrounds (gradients with cosmic themes)
-  { id: 'deep-space', name: 'Deep Space', value: 'oklch(0.08 0.02 280)', category: 'space' },
-  {
-    id: 'nebula-purple',
-    name: 'Nebula Purple',
-    value: 'linear-gradient(135deg, oklch(0.15 0.05 280) 0%, oklch(0.22 0.1 320) 100%)',
-    category: 'space',
-  },
-  {
-    id: 'cosmic-pink',
-    name: 'Cosmic Pink',
-    value: 'linear-gradient(180deg, oklch(0.12 0.03 280) 0%, oklch(0.25 0.15 350) 100%)',
-    category: 'space',
-  },
-  {
-    id: 'aurora-cyan',
-    name: 'Aurora Cyan',
-    value: 'linear-gradient(135deg, oklch(0.1 0.02 280) 0%, oklch(0.3 0.12 195) 100%)',
-    category: 'space',
-  },
-  {
-    id: 'sunset-glow',
-    name: 'Sunset Glow',
-    value:
-      'linear-gradient(180deg, oklch(0.15 0.04 280) 0%, oklch(0.4 0.18 50) 50%, oklch(0.35 0.2 350) 100%)',
-    category: 'space',
-  },
-  {
-    id: 'neon-night',
-    name: 'Neon Night',
-    value:
-      'linear-gradient(135deg, oklch(0.08 0.02 280) 0%, oklch(0.2 0.15 350) 50%, oklch(0.25 0.12 195) 100%)',
-    category: 'space',
-  },
+  // Playful backgrounds (bright, fun colors)
+  { id: 'hot-pink', name: 'Hot Pink', value: '#FF69B4', category: 'playful' },
+  { id: 'coral', name: 'Coral', value: '#FF7F7F', category: 'playful' },
+  { id: 'sunshine', name: 'Sunshine', value: '#FFD93D', category: 'playful' },
+  { id: 'mint', name: 'Mint', value: '#98FB98', category: 'playful' },
+  { id: 'aqua', name: 'Aqua', value: '#7FDBFF', category: 'playful' },
+  { id: 'periwinkle', name: 'Periwinkle', value: '#CCCCFF', category: 'playful' },
+  { id: 'candy-purple', name: 'Candy Purple', value: '#DDA0DD', category: 'playful' },
+  { id: 'tangerine', name: 'Tangerine', value: '#FFA07A', category: 'playful' },
 ];
 
 /**
@@ -79,5 +56,5 @@ export function getBackgroundsByCategory(category: BackgroundCategory): StripBac
  */
 export const BACKGROUND_CATEGORIES: { id: BackgroundCategory; label: string }[] = [
   { id: 'simple', label: 'Simple' },
-  { id: 'space', label: 'Space' },
+  { id: 'playful', label: 'Playful' },
 ];
