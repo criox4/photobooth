@@ -102,6 +102,9 @@
 
   /* Fly-in Animation for photo grid */
   --animate-fly-in: fly-in 400ms ease-out forwards;
+
+  /* Rainbow shift for neon buttons */
+  --animate-rainbow: rainbow-shift 3s ease infinite;
 }
 
 @keyframes countdown {
@@ -148,5 +151,14 @@
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes rainbow-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
   }
 }
