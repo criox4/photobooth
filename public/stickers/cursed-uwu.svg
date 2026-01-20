@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Yellow face -->
+  <circle cx="50" cy="50" r="45" fill="#FFCC00"/>
+  <circle cx="50" cy="50" r="42" fill="#FFD93D"/>
+
+  <!-- UwU eyes (^) -->
+  <path d="M22 48 L35 38 L48 48" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 48 L65 38 L78 48" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- w mouth -->
+  <path d="M35 65 Q42 72 50 65 Q58 72 65 65" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Heavy blush -->
+  <ellipse cx="22" cy="55" rx="9" ry="5" fill="#FF9999" opacity="0.7"/>
+  <ellipse cx="78" cy="55" rx="9" ry="5" fill="#FF9999" opacity="0.7"/>
+</svg>

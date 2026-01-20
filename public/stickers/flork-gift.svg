@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Blob body -->
+  <path d="M10 95 Q5 70 18 55 Q32 42 45 55 Q58 68 52 95 Z" fill="white" stroke="#333" stroke-width="3"/>
+
+  <!-- Excited face -->
+  <circle cx="25" cy="62" r="3" fill="#333"/>
+  <circle cx="38" cy="62" r="3" fill="#333"/>
+  <circle cx="26" cy="60" r="1" fill="white"/>
+  <circle cx="39" cy="60" r="1" fill="white"/>
+  <path d="M28 72 Q32 78 36 72" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Arms holding gift -->
+  <path d="M48 75 L55 70" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Gift box -->
+  <rect x="55" y="55" width="35" height="30" rx="2" fill="#E8F5E9" stroke="#333" stroke-width="2"/>
+  <line x1="72" y1="55" x2="72" y2="85" stroke="#FF69B4" stroke-width="3"/>
+  <line x1="55" y1="70" x2="90" y2="70" stroke="#FF69B4" stroke-width="3"/>
+
+  <!-- Bow -->
+  <circle cx="72" cy="55" r="6" fill="#FF69B4"/>
+  <path d="M66 50 Q62 45 66 42 Q70 40 72 45" fill="#FF69B4"/>
+  <path d="M78 50 Q82 45 78 42 Q74 40 72 45" fill="#FF69B4"/>
+
+  <!-- Hearts on gift -->
+  <path d="M62 62 Q62 60 64 60 Q66 60 66 62 Q66 65 64 67 Q62 65 62 62" fill="#FF69B4"/>
+  <path d="M80 75 Q80 73 82 73 Q84 73 84 75 Q84 78 82 80 Q80 78 80 75" fill="#FF69B4"/>
+</svg>

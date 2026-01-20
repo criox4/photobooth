@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Blob body (wider, showing love) -->
+  <path d="M20 95 Q10 70 25 50 Q45 30 55 50 Q70 30 75 50 Q90 70 80 95 Z" fill="white" stroke="#333" stroke-width="3"/>
+
+  <!-- Simple face -->
+  <circle cx="50" cy="60" r="2" fill="#333"/>
+
+  <!-- Heart in chest -->
+  <path d="M42 72 Q42 65 50 65 Q58 65 58 72 Q58 80 50 88 Q42 80 42 72" fill="#FF69B4" stroke="#333" stroke-width="2"/>
+
+  <!-- Arms making heart shape -->
+  <path d="M25 55 Q15 45 25 35 Q35 30 45 45" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M75 55 Q85 45 75 35 Q65 30 55 45" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

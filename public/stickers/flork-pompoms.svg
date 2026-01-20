@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Party hat -->
+  <path d="M40 30 L50 10 L60 30" fill="#98FB98" stroke="#333" stroke-width="2"/>
+  <circle cx="50" cy="10" r="3" fill="#FFD700"/>
+
+  <!-- Blob body -->
+  <path d="M30 95 Q25 70 40 55 Q55 42 65 55 Q80 68 75 95 Z" fill="white" stroke="#333" stroke-width="3"/>
+
+  <!-- Simple face -->
+  <circle cx="45" cy="60" r="2" fill="#333"/>
+  <circle cx="58" cy="60" r="2" fill="#333"/>
+
+  <!-- Arms with pompoms -->
+  <path d="M32 65 L15 50" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M72 65 L88 50" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Left pompom -->
+  <circle cx="12" cy="45" r="10" fill="#FF69B4"/>
+  <circle cx="8" cy="42" r="4" fill="#FF1493"/>
+  <circle cx="15" cy="40" r="4" fill="#FF1493"/>
+  <circle cx="10" cy="48" r="4" fill="#FF1493"/>
+  <circle cx="16" cy="47" r="4" fill="#FF1493"/>
+
+  <!-- Right pompom -->
+  <circle cx="92" cy="45" r="10" fill="#FF69B4"/>
+  <circle cx="88" cy="42" r="4" fill="#FF1493"/>
+  <circle cx="95" cy="40" r="4" fill="#FF1493"/>
+  <circle cx="90" cy="48" r="4" fill="#FF1493"/>
+  <circle cx="96" cy="47" r="4" fill="#FF1493"/>
+
+  <!-- Blush -->
+  <ellipse cx="38" cy="68" rx="4" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="65" cy="68" rx="4" ry="2" fill="#FFB5C5"/>
+</svg>

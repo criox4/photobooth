@@ -1,44 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Light background for visibility -->
-  <rect x="5" y="15" width="90" height="80" rx="8" fill="#E8F5E9"/>
-
   <!-- Camera body -->
-  <rect x="15" y="35" width="70" height="50" rx="8" stroke="#333" stroke-width="2" fill="none"/>
+  <rect x="15" y="30" width="70" height="50" rx="8" fill="#607D8B"/>
+  <rect x="18" y="33" width="64" height="44" rx="6" fill="#78909C"/>
 
-  <!-- Camera top bump (viewfinder) -->
-  <rect x="35" y="25" width="25" height="12" rx="3" stroke="#333" stroke-width="2" fill="none"/>
+  <!-- Flash bump -->
+  <rect x="20" y="22" width="20" height="12" rx="3" fill="#455A64"/>
 
-  <!-- Lens outer ring -->
-  <circle cx="50" cy="60" r="18" stroke="#333" stroke-width="2" fill="none"/>
+  <!-- Lens -->
+  <circle cx="50" cy="55" r="20" fill="#37474F"/>
+  <circle cx="50" cy="55" r="16" fill="#263238"/>
+  <circle cx="50" cy="55" r="10" fill="#00BCD4"/>
+  <circle cx="45" cy="50" r="4" fill="white" opacity="0.6"/>
 
-  <!-- Lens inner ring -->
-  <circle cx="50" cy="60" r="12" stroke="#333" stroke-width="1.5" fill="none"/>
+  <!-- Kawaii face on camera -->
+  <circle cx="30" cy="45" r="3" fill="#333"/>
+  <circle cx="70" cy="45" r="3" fill="#333"/>
+  <path d="M28 52 Q30 55 32 52" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M68 52 Q70 55 72 52" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
 
-  <!-- Lens center (eye) -->
-  <circle cx="50" cy="60" r="5" stroke="#333" stroke-width="1.5" fill="#333"/>
+  <!-- Heart above camera -->
+  <path d="M45 12 C45 5 55 5 55 12 C55 5 65 5 65 12 C65 22 55 30 55 30 C55 30 45 22 45 12"
+        fill="#FF1493"/>
 
-  <!-- Eye highlight -->
-  <circle cx="52" cy="58" r="1.5" fill="white"/>
-
-  <!-- Left kawaii eye -->
-  <circle cx="30" cy="52" r="3" stroke="#333" stroke-width="1.5" fill="#333"/>
-
-  <!-- Right kawaii eye -->
-  <circle cx="70" cy="52" r="3" stroke="#333" stroke-width="1.5" fill="#333"/>
-
-  <!-- Small smile -->
-  <path d="M45 75 Q50 80 55 75" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-
-  <!-- Left blush -->
-  <ellipse cx="25" cy="60" rx="4" ry="2.5" fill="#FFB5C5"/>
-
-  <!-- Right blush -->
-  <ellipse cx="75" cy="60" rx="4" ry="2.5" fill="#FFB5C5"/>
-
-  <!-- Floating heart above -->
-  <path d="M45 10 C45 5 50 2 53 6 C56 2 61 5 61 10 C61 16 53 22 53 22 C53 22 45 16 45 10 Z"
-        stroke="#FF69B4" stroke-width="1.5" fill="#FFB5C5"/>
-
-  <!-- Flash button -->
-  <circle cx="75" cy="30" r="3" stroke="#333" stroke-width="1.5" fill="none"/>
+  <!-- Blush on camera -->
+  <ellipse cx="25" cy="50" rx="4" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="75" cy="50" rx="4" ry="2" fill="#FFB5C5"/>
 </svg>

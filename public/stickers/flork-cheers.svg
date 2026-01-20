@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Party hat -->
+  <path d="M40 30 L50 10 L60 30" fill="#FF4444" stroke="#333" stroke-width="2"/>
+  <line x1="42" y1="25" x2="58" y2="25" stroke="#fff" stroke-width="2"/>
+  <circle cx="50" cy="10" r="3" fill="#FFD700"/>
+
+  <!-- Blob body -->
+  <path d="M25 95 Q20 65 35 45 Q50 30 65 45 Q80 60 75 95 Z" fill="white" stroke="#333" stroke-width="3"/>
+
+  <!-- Happy face -->
+  <circle cx="42" cy="55" r="2" fill="#333"/>
+  <circle cx="58" cy="55" r="2" fill="#333"/>
+  <path d="M45 65 Q50 70 55 65" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Arm holding mug -->
+  <path d="M70 60 L82 50" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Beer mug -->
+  <rect x="78" y="42" width="15" height="18" rx="2" fill="#FFD93D" stroke="#333" stroke-width="2"/>
+  <path d="M93 46 Q98 48 98 52 Q98 56 93 58" stroke="#333" stroke-width="2" fill="none"/>
+  <ellipse cx="85" cy="44" rx="6" ry="2" fill="white"/>
+
+  <!-- Blush -->
+  <ellipse cx="35" cy="62" rx="4" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="65" cy="62" rx="4" ry="2" fill="#FFB5C5"/>
+</svg>

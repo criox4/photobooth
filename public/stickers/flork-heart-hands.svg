@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Party hat (rainbow) -->
+  <path d="M35 30 L50 5 L65 30" fill="none" stroke="#333" stroke-width="2"/>
+  <path d="M38 27 L50 8 L62 27" fill="#87CEEB"/>
+  <line x1="40" y1="22" x2="60" y2="22" stroke="#98FB98" stroke-width="3"/>
+  <line x1="42" y1="17" x2="58" y2="17" stroke="#DDA0DD" stroke-width="3"/>
+  <circle cx="50" cy="5" r="3" fill="#FFD700"/>
+
+  <!-- Blob body -->
+  <path d="M25 95 Q20 60 35 40 Q50 25 65 40 Q80 55 75 95 Z" fill="white" stroke="#333" stroke-width="3"/>
+
+  <!-- Simple face -->
+  <circle cx="42" cy="55" r="2" fill="#333"/>
+  <circle cx="58" cy="55" r="2" fill="#333"/>
+
+  <!-- Heart hands -->
+  <path d="M42 75 Q35 65 40 60 Q45 55 50 65 Q55 55 60 60 Q65 65 58 75 Q50 85 50 85 Q50 85 42 75"
+        fill="none" stroke="#333" stroke-width="3"/>
+  <path d="M44 73 Q38 65 42 62 Q46 58 50 66 Q54 58 58 62 Q62 65 56 73 Q50 80 50 80 Q50 80 44 73"
+        fill="#FF69B4"/>
+
+  <!-- Blush -->
+  <ellipse cx="35" cy="62" rx="4" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="65" cy="62" rx="4" ry="2" fill="#FFB5C5"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Yellow face -->
+  <circle cx="50" cy="55" r="42" fill="#FFCC00"/>
+  <circle cx="50" cy="55" r="39" fill="#FFD93D"/>
+
+  <!-- Party hat -->
+  <path d="M30 30 L50 0 L70 30 Z" fill="#E91E63"/>
+  <path d="M35 30 L50 8 L65 30 Z" fill="#9C27B0"/>
+  <circle cx="50" cy="2" r="5" fill="#FFD700"/>
+
+  <!-- Happy party eyes -->
+  <path d="M30 50 Q40 42 48 50" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M52 50 Q60 42 70 50" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Big happy smile -->
+  <path d="M32 68 Q50 85 68 68" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Confetti -->
+  <circle cx="15" cy="40" r="3" fill="#FF1493"/>
+  <circle cx="85" cy="35" r="2" fill="#00BCD4"/>
+  <circle cx="20" cy="70" r="2" fill="#FFD700"/>
+  <rect x="80" y="55" width="4" height="4" fill="#4CAF50" transform="rotate(30 82 57)"/>
+
+  <!-- Blush -->
+  <ellipse cx="25" cy="62" rx="6" ry="4" fill="#FFB5C5" opacity="0.7"/>
+  <ellipse cx="75" cy="62" rx="6" ry="4" fill="#FFB5C5" opacity="0.7"/>
+</svg>
