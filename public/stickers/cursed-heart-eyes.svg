@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Yellow face -->
+  <circle cx="50" cy="50" r="45" fill="#FFCC00"/>
+  <circle cx="50" cy="50" r="42" fill="#FFD93D"/>
+
+  <!-- Heart eyes -->
+  <path d="M25 42 C25 35 32 32 35 38 C38 32 45 35 45 42 C45 50 35 58 35 58 C35 58 25 50 25 42" fill="#FF1493"/>
+  <path d="M55 42 C55 35 62 32 65 38 C68 32 75 35 75 42 C75 50 65 58 65 58 C65 58 55 50 55 42" fill="#FF1493"/>
+
+  <!-- Happy smile -->
+  <path d="M32 68 Q50 82 68 68" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Blush -->
+  <ellipse cx="22" cy="60" rx="7" ry="4" fill="#FFB5C5" opacity="0.8"/>
+  <ellipse cx="78" cy="60" rx="7" ry="4" fill="#FFB5C5" opacity="0.8"/>
+</svg>

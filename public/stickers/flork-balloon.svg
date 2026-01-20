@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Balloon -->
+  <ellipse cx="25" cy="20" rx="12" ry="15" fill="#FF4444"/>
+  <path d="M25 35 L25 38 L23 36 L27 36 L25 38" fill="#FF4444"/>
+  <path d="M25 38 Q20 50 15 70" stroke="#333" stroke-width="1.5" fill="none"/>
+
+  <!-- Party hat -->
+  <path d="M55 25 L65 5 L75 25" fill="none" stroke="#FF4444" stroke-width="2"/>
+  <path d="M57 22 L65 8 L73 22" fill="#FF4444"/>
+  <line x1="57" y1="18" x2="73" y2="18" stroke="#fff" stroke-width="2"/>
+  <circle cx="65" cy="5" r="3" fill="#FFD700"/>
+
+  <!-- Blob body -->
+  <path d="M40 90 Q35 60 50 40 Q65 25 80 40 Q90 55 85 90 Z" fill="white" stroke="#333" stroke-width="3"/>
+
+  <!-- Simple face -->
+  <circle cx="60" cy="50" r="2" fill="#333"/>
+  <circle cx="75" cy="50" r="2" fill="#333"/>
+
+  <!-- Arm holding balloon -->
+  <path d="M42 70 Q25 65 15 70" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Blush -->
+  <ellipse cx="55" cy="58" rx="4" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="80" cy="58" rx="4" ry="2" fill="#FFB5C5"/>
+</svg>

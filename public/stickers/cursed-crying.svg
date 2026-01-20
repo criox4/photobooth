@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Yellow face -->
+  <circle cx="50" cy="50" r="45" fill="#FFCC00"/>
+  <circle cx="50" cy="50" r="42" fill="#FFD93D"/>
+
+  <!-- Crying eyes -->
+  <ellipse cx="35" cy="42" rx="10" ry="12" fill="white"/>
+  <ellipse cx="65" cy="42" rx="10" ry="12" fill="white"/>
+  <circle cx="35" cy="44" r="6" fill="#333"/>
+  <circle cx="65" cy="44" r="6" fill="#333"/>
+  <circle cx="33" cy="42" r="2" fill="white"/>
+  <circle cx="63" cy="42" r="2" fill="white"/>
+
+  <!-- Sad eyebrows -->
+  <path d="M22 30 Q35 35 45 30" stroke="#333" stroke-width="2.5" fill="none"/>
+  <path d="M78 30 Q65 35 55 30" stroke="#333" stroke-width="2.5" fill="none"/>
+
+  <!-- Tears -->
+  <path d="M25 52 Q22 65 25 75" stroke="#4FC3F7" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M75 52 Q78 65 75 75" stroke="#4FC3F7" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+  <!-- Sad mouth -->
+  <path d="M35 72 Q50 65 65 72" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

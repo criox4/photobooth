@@ -12,6 +12,8 @@ type StickerCategory = Sticker['category'];
 
 const CATEGORIES: { id: StickerCategory; label: string }[] = [
   { id: 'kawaii', label: 'Kawaii' },
+  { id: 'cursed', label: 'Cursed' },
+  { id: 'flork', label: 'Flork' },
   { id: 'fun', label: 'Fun' },
   { id: 'space', label: 'Space' },
 ];
@@ -59,34 +61,36 @@ export function StickerPicker({ onStickerSelect, dark = false }: StickerPickerPr
         ))}
       </div>
 
-      {/* Sticker grid */}
-      <div className="grid grid-cols-3 gap-2">
-        {filteredStickers.map((sticker) => (
-          <button
-            key={sticker.id}
-            type="button"
-            title={sticker.name}
-            onClick={() => onStickerSelect(sticker.id)}
-            className={`
-              w-[60px] h-[60px] flex items-center justify-center
-              rounded-lg transition-all
-              ${
-                dark
-                  ? 'bg-white/10 hover:bg-white/20 hover:ring-2 hover:ring-white/30'
-                  : 'bg-cream-100 hover:bg-cream-200 hover:ring-2 hover:ring-cream-300'
-              }
-              hover:scale-110
-            `}
-            aria-label={`Add ${sticker.name} sticker`}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={sticker.src}
-              alt={sticker.name}
-              className="w-10 h-10 object-contain"
-            />
-          </button>
-        ))}
+      {/* Sticker grid with scroll */}
+      <div className="max-h-[200px] overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
+        <div className="grid grid-cols-3 gap-2 pr-1">
+          {filteredStickers.map((sticker) => (
+            <button
+              key={sticker.id}
+              type="button"
+              title={sticker.name}
+              onClick={() => onStickerSelect(sticker.id)}
+              className={`
+                w-[60px] h-[60px] flex items-center justify-center
+                rounded-lg transition-all
+                ${
+                  dark
+                    ? 'bg-white/20 backdrop-blur-sm hover:bg-white/30 hover:ring-2 hover:ring-white/40'
+                    : 'bg-cream-100/80 backdrop-blur-sm hover:bg-cream-200 hover:ring-2 hover:ring-cream-300'
+                }
+                hover:scale-110
+              `}
+              aria-label={`Add ${sticker.name} sticker`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={sticker.src}
+                alt={sticker.name}
+                className="w-10 h-10 object-contain"
+              />
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

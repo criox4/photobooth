@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Party hat -->
+  <path d="M40 35 L50 12 L60 35" fill="#FF4444" stroke="#333" stroke-width="2"/>
+  <path d="M42 32 L50 15 L58 32" fill="#FFD700"/>
+  <circle cx="50" cy="12" r="3" fill="#FFD700"/>
+
+  <!-- Blob body -->
+  <path d="M25 95 Q20 65 35 50 Q50 35 65 50 Q80 65 75 95 Z" fill="white" stroke="#333" stroke-width="3"/>
+
+  <!-- Happy face -->
+  <circle cx="42" cy="58" r="2" fill="#333"/>
+  <circle cx="58" cy="58" r="2" fill="#333"/>
+  <path d="M44 68 Q50 74 56 68" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Arms up celebrating -->
+  <path d="M28 60 Q15 45 10 30" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M72 60 Q85 45 90 30" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Confetti -->
+  <circle cx="15" cy="25" r="3" fill="#FF69B4"/>
+  <circle cx="85" cy="20" r="3" fill="#00BCD4"/>
+  <rect x="8" y="35" width="4" height="4" fill="#FFD700" transform="rotate(20 10 37)"/>
+  <rect x="88" y="32" width="4" height="4" fill="#9C27B0" transform="rotate(-15 90 34)"/>
+
+  <!-- Blush -->
+  <ellipse cx="35" cy="65" rx="4" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="65" cy="65" rx="4" ry="2" fill="#FFB5C5"/>
+</svg>

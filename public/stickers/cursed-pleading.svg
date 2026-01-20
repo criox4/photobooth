@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Yellow face -->
+  <circle cx="50" cy="50" r="45" fill="#FFCC00"/>
+  <circle cx="50" cy="50" r="42" fill="#FFD93D"/>
+
+  <!-- Big pleading eyes -->
+  <ellipse cx="35" cy="45" rx="14" ry="16" fill="white"/>
+  <ellipse cx="65" cy="45" rx="14" ry="16" fill="white"/>
+
+  <!-- Pupils with sparkles -->
+  <circle cx="35" cy="48" r="10" fill="#4A3728"/>
+  <circle cx="65" cy="48" r="10" fill="#4A3728"/>
+  <circle cx="32" cy="42" r="4" fill="white"/>
+  <circle cx="62" cy="42" r="4" fill="white"/>
+  <circle cx="38" cy="52" r="2" fill="white"/>
+  <circle cx="68" cy="52" r="2" fill="white"/>
+
+  <!-- Eyebrows (worried) -->
+  <path d="M22 32 Q35 28 45 35" stroke="#333" stroke-width="2.5" fill="none"/>
+  <path d="M78 32 Q65 28 55 35" stroke="#333" stroke-width="2.5" fill="none"/>
+
+  <!-- Small wobbly mouth -->
+  <path d="M40 72 Q50 78 60 72" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Blush -->
+  <ellipse cx="22" cy="58" rx="8" ry="5" fill="#FFB5C5" opacity="0.7"/>
+  <ellipse cx="78" cy="58" rx="8" ry="5" fill="#FFB5C5" opacity="0.7"/>
+</svg>

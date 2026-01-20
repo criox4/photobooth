@@ -2,7 +2,7 @@ export interface Sticker {
   id: string;
   name: string;
   src: string; // Path to SVG in public/
-  category: 'kawaii' | 'space' | 'fun';
+  category: 'kawaii' | 'space' | 'fun' | 'cursed' | 'flork';
   defaultWidth: number; // Default width when placed (in pixels)
 }
 
@@ -106,6 +106,157 @@ export const STICKERS: Sticker[] = [
     name: 'Sparkles',
     src: '/stickers/sparkle-burst.svg',
     category: 'fun',
+    defaultWidth: 70,
+  },
+
+  // Cursed emoji stickers
+  {
+    id: 'cursed-pleading',
+    name: 'Pleading',
+    src: '/stickers/cursed-pleading.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-smug',
+    name: 'Smug',
+    src: '/stickers/cursed-smug.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-flushed',
+    name: 'Flushed',
+    src: '/stickers/cursed-flushed.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-heart-eyes',
+    name: 'Heart Eyes',
+    src: '/stickers/cursed-heart-eyes.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-crying',
+    name: 'Crying',
+    src: '/stickers/cursed-crying.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-sunglasses',
+    name: 'Sunglasses',
+    src: '/stickers/cursed-sunglasses.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-uwu',
+    name: 'UwU',
+    src: '/stickers/cursed-uwu.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-angry',
+    name: 'Angry',
+    src: '/stickers/cursed-angry.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-think',
+    name: 'Think',
+    src: '/stickers/cursed-think.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-sleepy',
+    name: 'Sleepy',
+    src: '/stickers/cursed-sleepy.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-shocked',
+    name: 'Shocked',
+    src: '/stickers/cursed-shocked.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cursed-party',
+    name: 'Party',
+    src: '/stickers/cursed-party.svg',
+    category: 'cursed',
+    defaultWidth: 60,
+  },
+
+  // Flork stickers
+  {
+    id: 'flork-balloon',
+    name: 'Balloon',
+    src: '/stickers/flork-balloon.svg',
+    category: 'flork',
+    defaultWidth: 70,
+  },
+  {
+    id: 'flork-heart-hands',
+    name: 'Heart Hands',
+    src: '/stickers/flork-heart-hands.svg',
+    category: 'flork',
+    defaultWidth: 70,
+  },
+  {
+    id: 'flork-rose',
+    name: 'Rose',
+    src: '/stickers/flork-rose.svg',
+    category: 'flork',
+    defaultWidth: 70,
+  },
+  {
+    id: 'flork-cake',
+    name: 'Birthday',
+    src: '/stickers/flork-cake.svg',
+    category: 'flork',
+    defaultWidth: 90,
+  },
+  {
+    id: 'flork-cheers',
+    name: 'Cheers',
+    src: '/stickers/flork-cheers.svg',
+    category: 'flork',
+    defaultWidth: 70,
+  },
+  {
+    id: 'flork-celebrate',
+    name: 'Celebrate',
+    src: '/stickers/flork-celebrate.svg',
+    category: 'flork',
+    defaultWidth: 70,
+  },
+  {
+    id: 'flork-gift',
+    name: 'Gift',
+    src: '/stickers/flork-gift.svg',
+    category: 'flork',
+    defaultWidth: 70,
+  },
+  {
+    id: 'flork-pompoms',
+    name: 'Pompoms',
+    src: '/stickers/flork-pompoms.svg',
+    category: 'flork',
+    defaultWidth: 70,
+  },
+  {
+    id: 'flork-love',
+    name: 'Love',
+    src: '/stickers/flork-love.svg',
+    category: 'flork',
     defaultWidth: 70,
   },
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Left blob with party hat -->
+  <path d="M5 95 Q2 70 12 55 Q22 42 32 55 Q42 68 38 95 Z" fill="white" stroke="#333" stroke-width="2.5"/>
+  <path d="M15 45 L22 28 L29 45" fill="#FF4444" stroke="#333" stroke-width="1.5"/>
+  <circle cx="22" cy="28" r="2" fill="#FFD700"/>
+  <circle cx="18" cy="60" r="1.5" fill="#333"/>
+  <circle cx="26" cy="60" r="1.5" fill="#333"/>
+  <ellipse cx="14" cy="66" rx="3" ry="1.5" fill="#FFB5C5"/>
+
+  <!-- Arm holding cake -->
+  <path d="M38 75 L50 72" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Cake -->
+  <rect x="48" y="68" width="20" height="12" rx="2" fill="#FFF8DC" stroke="#333" stroke-width="1.5"/>
+  <rect x="46" y="65" width="24" height="5" rx="2" fill="#FFB6C1" stroke="#333" stroke-width="1.5"/>
+  <line x1="58" y1="65" x2="58" y2="58" stroke="#333" stroke-width="1.5"/>
+  <ellipse cx="58" cy="56" rx="2" ry="3" fill="#FFA500"/>
+
+  <!-- Right blob with balloon -->
+  <path d="M62 95 Q58 70 68 55 Q78 42 88 55 Q98 68 95 95 Z" fill="white" stroke="#333" stroke-width="2.5"/>
+  <path d="M72 45 L79 28 L86 45" fill="#9C27B0" stroke="#333" stroke-width="1.5"/>
+  <circle cx="79" cy="28" r="2" fill="#FFD700"/>
+  <circle cx="74" cy="60" r="1.5" fill="#333"/>
+  <circle cx="82" cy="60" r="1.5" fill="#333"/>
+  <ellipse cx="88" cy="66" rx="3" ry="1.5" fill="#FFB5C5"/>
+
+  <!-- Balloon -->
+  <ellipse cx="92" cy="25" rx="6" ry="8" fill="#FF69B4"/>
+  <path d="M92 33 L95 70" stroke="#333" stroke-width="1"/>
+</svg>

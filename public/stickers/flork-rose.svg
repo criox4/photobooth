@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Blob body -->
+  <path d="M15 95 Q10 65 25 45 Q40 30 55 45 Q70 60 65 95 Z" fill="white" stroke="#333" stroke-width="3"/>
+
+  <!-- Simple face -->
+  <circle cx="32" cy="55" r="2" fill="#333"/>
+  <circle cx="48" cy="55" r="2" fill="#333"/>
+
+  <!-- Arm holding rose -->
+  <path d="M60 70 L85 50" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Rose -->
+  <circle cx="88" cy="45" r="8" fill="#FF4444"/>
+  <circle cx="85" cy="42" r="5" fill="#FF6666"/>
+  <circle cx="90" cy="48" r="4" fill="#CC0000"/>
+  <path d="M88 53 L88 70" stroke="#228B22" stroke-width="2"/>
+  <path d="M88 60 Q92 58 94 62" stroke="#228B22" stroke-width="1.5" fill="none"/>
+
+  <!-- Blush -->
+  <ellipse cx="25" cy="62" rx="4" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="55" cy="62" rx="4" ry="2" fill="#FFB5C5"/>
+</svg>
