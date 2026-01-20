@@ -112,11 +112,11 @@ Plans:
   2. User can click "Download JPG" and receive a JPG file of their photostrip
   3. Downloaded images are high quality (not blurry or pixelated)
   4. File names are descriptive (e.g., photostrip-2025-01-19.png)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
+- [ ] 06-01-PLAN.md — Canvas rendering utilities and download logic for all layouts
+- [ ] 06-02-PLAN.md — Export modal component and editor page integration
 
 ### Phase 7: Mobile and Polish
 **Goal**: Application works beautifully on mobile devices with touch-optimized interactions
@@ -146,7 +146,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 3. Virtual Ring Light | 2/2 | Complete | 2026-01-19 |
 | 4. Capture Review | 3/3 | Complete | 2026-01-20 |
 | 5. Photostrip Editor | 3/3 | Complete | 2026-01-20 |
-| 6. Export System | 0/2 | Not started | - |
+| 6. Export System | 0/2 | Planned | - |
 | 7. Mobile and Polish | 0/2 | Not started | - |
 
 ---
@@ -156,4 +156,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 *Phase 3 planned: 2025-01-19*
 *Phase 4 planned: 2026-01-20*
 *Phase 5 planned: 2026-01-20*
+*Phase 6 planned: 2026-01-20*
 *Coverage: 12/12 v1 requirements mapped*
