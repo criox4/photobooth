@@ -18,6 +18,7 @@ import { FlashOverlay } from '@/components/camera/flash-overlay';
 import { LightPanel } from '@/components/camera/light-panel';
 import { PhotoGrid } from '@/components/review/photo-grid';
 import { RetakeComparison } from '@/components/review/retake-comparison';
+import { NeonButton } from '@/components/ui/neon-button';
 
 export default function CapturePage() {
   const router = useRouter();
@@ -277,7 +278,12 @@ export default function CapturePage() {
             {sequenceState.status === 'reviewing' && (
               <div className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-3xl font-bold text-white mb-2">Review Your Photos</h2>
+                  <h2
+                    className="text-3xl font-bold text-white mb-2"
+                    style={{ fontFamily: 'var(--font-dynapuff)' }}
+                  >
+                    Review Your Photos
+                  </h2>
                   <p className="text-white/50">Hover over a photo to retake it</p>
                 </div>
 
@@ -287,16 +293,13 @@ export default function CapturePage() {
                 <div className="flex justify-center gap-4">
                   <button
                     onClick={reset}
-                    className="px-6 py-3 rounded-2xl bg-white/10 text-white/80 font-medium shadow-lg hover:bg-white/20 transition-all duration-200 border border-white/10"
+                    className="px-6 py-3 rounded-2xl bg-white/10 text-white/80 font-medium shadow-lg hover:bg-white/20 transition-all duration-200 border border-white/20"
                   >
                     Start Over
                   </button>
-                  <button
-                    onClick={handleContinueToEditor}
-                    className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-lg font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
-                  >
+                  <NeonButton onClick={handleContinueToEditor} variant="rainbow" size="lg">
                     Continue to Editor
-                  </button>
+                  </NeonButton>
                 </div>
               </div>
             )}
@@ -319,23 +322,25 @@ export default function CapturePage() {
             {sequenceState.status === 'complete' && (
               <div className="text-center space-y-6">
                 <div>
-                  <h2 className="text-3xl font-bold text-white mb-2">Photos Ready!</h2>
+                  <h2
+                    className="text-3xl font-bold text-white mb-2"
+                    style={{ fontFamily: 'var(--font-dynapuff)' }}
+                  >
+                    Photos Ready!
+                  </h2>
                   <p className="text-white/50">Your photos are ready for the editor</p>
                 </div>
 
                 <div className="flex justify-center gap-4">
                   <button
                     onClick={reset}
-                    className="px-6 py-3 rounded-2xl bg-white/10 text-white/80 font-medium shadow-lg hover:bg-white/20 transition-all duration-200 border border-white/10"
+                    className="px-6 py-3 rounded-2xl bg-white/10 text-white/80 font-medium shadow-lg hover:bg-white/20 transition-all duration-200 border border-white/20"
                   >
                     Start Over
                   </button>
-                  <button
-                    onClick={handleContinueToEditor}
-                    className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-lg font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
-                  >
+                  <NeonButton onClick={handleContinueToEditor} variant="rainbow" size="lg">
                     Continue to Editor
-                  </button>
+                  </NeonButton>
                 </div>
               </div>
             )}
