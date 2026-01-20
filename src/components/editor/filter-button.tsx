@@ -19,6 +19,8 @@ interface FilterButtonProps {
   onClick: () => void;
   /** Photo URL for thumbnail preview */
   samplePhoto: string;
+  /** Use dark theme styling */
+  dark?: boolean;
 }
 
 export function FilterButton({
@@ -26,6 +28,7 @@ export function FilterButton({
   isSelected,
   onClick,
   samplePhoto,
+  dark = false,
 }: FilterButtonProps) {
   return (
     <button
@@ -58,7 +61,11 @@ export function FilterButton({
       <span
         className="text-xs font-medium"
         style={{
-          color: isSelected ? 'var(--color-hot-pink)' : 'var(--color-studio-600)',
+          color: isSelected
+            ? 'var(--color-hot-pink)'
+            : dark
+              ? 'rgba(255, 255, 255, 0.7)'
+              : 'var(--color-studio-600)',
         }}
       >
         {preset.name}

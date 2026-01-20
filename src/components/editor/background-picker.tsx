@@ -15,6 +15,8 @@ interface BackgroundPickerProps {
   selectedColor: string;
   /** Callback when a new color is selected */
   onColorChange: (color: string) => void;
+  /** Use dark theme styling */
+  dark?: boolean;
 }
 
 /**
@@ -27,10 +29,11 @@ interface BackgroundPickerProps {
 export function BackgroundPicker({
   selectedColor,
   onColorChange,
+  dark = false,
 }: BackgroundPickerProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label className="text-sm font-medium text-cream-300">
+      <label className={`text-sm font-medium ${dark ? 'text-white/80' : 'text-cream-300'}`}>
         Strip Background
       </label>
       <div className="flex gap-2">
@@ -44,8 +47,12 @@ export function BackgroundPicker({
               w-8 h-8 border-2 transition-all
               ${
                 selectedColor === bg.value
-                  ? 'ring-2 ring-offset-2 ring-blush-300 border-blush-400'
-                  : 'border-cream-200 hover:border-cream-300'
+                  ? dark
+                    ? 'ring-2 ring-offset-2 ring-offset-transparent ring-pink-400 border-pink-400'
+                    : 'ring-2 ring-offset-2 ring-blush-300 border-blush-400'
+                  : dark
+                    ? 'border-white/30 hover:border-white/50'
+                    : 'border-cream-200 hover:border-cream-300'
               }
             `}
             style={{ backgroundColor: bg.value }}
