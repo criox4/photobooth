@@ -33,14 +33,14 @@ export function FilterButton({
   dark = false,
   compact = false,
 }: FilterButtonProps) {
-  const size = compact ? 'w-12 h-12' : 'w-16 h-16';
-  const textSize = compact ? 'text-[10px]' : 'text-xs';
+  const size = compact ? 'w-[72px] h-[72px]' : 'w-20 h-20';
+  const textSize = compact ? 'text-xs' : 'text-sm';
 
   return (
     <button
       type="button"
       onClick={onClick}
-      className="flex flex-col items-center gap-0.5 transition-transform duration-150"
+      className="flex flex-col items-center gap-1.5 transition-transform duration-150"
       style={{
         transform: isSelected ? 'scale(1.08)' : 'scale(1)',
       }}
@@ -49,8 +49,8 @@ export function FilterButton({
       <div
         className={`${size} overflow-hidden`}
         style={{
-          outline: isSelected ? '2px solid var(--color-hot-pink)' : '1px solid transparent',
-          outlineOffset: '1px',
+          outline: isSelected ? '3px solid var(--color-hot-pink)' : '1px solid transparent',
+          outlineOffset: '2px',
         }}
       >
         <img

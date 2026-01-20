@@ -37,23 +37,23 @@ export function CaptionStylePicker({
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-4">
       <h2
-        className={`text-sm font-semibold ${dark ? 'text-white' : 'text-cream-400'}`}
+        className={`text-base font-semibold ${dark ? 'text-white' : 'text-cream-400'}`}
       >
         Caption Style
       </h2>
 
       {/* Size and Position on same row */}
-      <div className="flex gap-3">
+      <div className="flex gap-4">
         {/* Font Size */}
-        <div className="flex-1 flex flex-col gap-1">
+        <div className="flex-1 flex flex-col gap-2">
           <label
-            className={`text-xs font-medium ${dark ? 'text-white/70' : 'text-cream-300'}`}
+            className={`text-sm font-medium ${dark ? 'text-white/70' : 'text-cream-300'}`}
           >
             Size
           </label>
-          <div className="flex gap-0.5">
+          <div className="flex gap-1">
             {(Object.keys(CAPTION_SIZES) as CaptionSize[]).map((size) => {
               const isSelected = style.size === size;
               return (
@@ -61,15 +61,15 @@ export function CaptionStylePicker({
                   key={size}
                   onClick={() => updateStyle({ size })}
                   className={`
-                    flex-1 py-1.5 text-xs font-medium transition-all duration-200
+                    flex-1 py-2.5 text-sm font-medium transition-all duration-200
                     ${
                       dark
                         ? isSelected
-                          ? 'bg-pink-500/30 border border-pink-400'
-                          : 'bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20'
+                          ? 'bg-pink-500/30 border-2 border-pink-400'
+                          : 'bg-white/5 border-2 border-white/10 hover:bg-white/10 hover:border-white/20'
                         : isSelected
-                          ? 'bg-blush-100 border border-blush-300'
-                          : 'bg-white border border-cream-200 hover:border-cream-300'
+                          ? 'bg-blush-100 border-2 border-blush-300'
+                          : 'bg-white border-2 border-cream-200 hover:border-cream-300'
                     }
                   `}
                   aria-pressed={isSelected}
@@ -84,13 +84,13 @@ export function CaptionStylePicker({
         </div>
 
         {/* Position */}
-        <div className="flex-1 flex flex-col gap-1">
+        <div className="flex-1 flex flex-col gap-2">
           <label
-            className={`text-xs font-medium ${dark ? 'text-white/70' : 'text-cream-300'}`}
+            className={`text-sm font-medium ${dark ? 'text-white/70' : 'text-cream-300'}`}
           >
             Position
           </label>
-          <div className="flex gap-0.5">
+          <div className="flex gap-1">
             {CAPTION_POSITIONS.map((position) => {
               const isSelected = style.position === position;
               return (
@@ -98,15 +98,15 @@ export function CaptionStylePicker({
                   key={position}
                   onClick={() => updateStyle({ position })}
                   className={`
-                    flex-1 py-1.5 flex items-center justify-center gap-1 transition-all duration-200
+                    flex-1 py-2.5 flex items-center justify-center gap-1 transition-all duration-200
                     ${
                       dark
                         ? isSelected
-                          ? 'bg-pink-500/30 border border-pink-400'
-                          : 'bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20'
+                          ? 'bg-pink-500/30 border-2 border-pink-400'
+                          : 'bg-white/5 border-2 border-white/10 hover:bg-white/10 hover:border-white/20'
                         : isSelected
-                          ? 'bg-blush-100 border border-blush-300'
-                          : 'bg-white border border-cream-200 hover:border-cream-300'
+                          ? 'bg-blush-100 border-2 border-blush-300'
+                          : 'bg-white border-2 border-cream-200 hover:border-cream-300'
                     }
                   `}
                   aria-pressed={isSelected}
@@ -114,7 +114,7 @@ export function CaptionStylePicker({
                 >
                   <PositionIcon
                     position={position}
-                    className={`w-3.5 h-3.5 ${dark ? 'text-white' : 'text-gray-700'}`}
+                    className={`w-5 h-5 ${dark ? 'text-white' : 'text-gray-700'}`}
                   />
                 </button>
               );
@@ -124,15 +124,15 @@ export function CaptionStylePicker({
       </div>
 
       {/* Alignment and Slant on same row */}
-      <div className="flex gap-3">
+      <div className="flex gap-4">
         {/* Alignment */}
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-2">
           <label
-            className={`text-xs font-medium ${dark ? 'text-white/70' : 'text-cream-300'}`}
+            className={`text-sm font-medium ${dark ? 'text-white/70' : 'text-cream-300'}`}
           >
             Align
           </label>
-          <div className="flex gap-0.5">
+          <div className="flex gap-1">
             {CAPTION_ALIGNMENTS.map((alignment) => {
               const isSelected = style.alignment === alignment;
               return (
@@ -140,15 +140,15 @@ export function CaptionStylePicker({
                   key={alignment}
                   onClick={() => updateStyle({ alignment })}
                   className={`
-                    p-1.5 flex items-center justify-center transition-all duration-200
+                    p-2.5 flex items-center justify-center transition-all duration-200
                     ${
                       dark
                         ? isSelected
-                          ? 'bg-pink-500/30 border border-pink-400'
-                          : 'bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20'
+                          ? 'bg-pink-500/30 border-2 border-pink-400'
+                          : 'bg-white/5 border-2 border-white/10 hover:bg-white/10 hover:border-white/20'
                         : isSelected
-                          ? 'bg-blush-100 border border-blush-300'
-                          : 'bg-white border border-cream-200 hover:border-cream-300'
+                          ? 'bg-blush-100 border-2 border-blush-300'
+                          : 'bg-white border-2 border-cream-200 hover:border-cream-300'
                     }
                   `}
                   aria-pressed={isSelected}
@@ -156,7 +156,7 @@ export function CaptionStylePicker({
                 >
                   <AlignmentIcon
                     alignment={alignment}
-                    className={`w-4 h-4 ${dark ? 'text-white' : 'text-gray-700'}`}
+                    className={`w-5 h-5 ${dark ? 'text-white' : 'text-gray-700'}`}
                   />
                 </button>
               );
@@ -165,23 +165,23 @@ export function CaptionStylePicker({
         </div>
 
         {/* Rotation/Slant */}
-        <div className="flex-1 flex flex-col gap-1">
+        <div className="flex-1 flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <label
-              className={`text-xs font-medium ${dark ? 'text-white/70' : 'text-cream-300'}`}
+              className={`text-sm font-medium ${dark ? 'text-white/70' : 'text-cream-300'}`}
             >
               Slant
             </label>
             <span
-              className={`text-[10px] tabular-nums ${dark ? 'text-white/50' : 'text-cream-200'}`}
+              className={`text-xs tabular-nums ${dark ? 'text-white/50' : 'text-cream-200'}`}
             >
               {style.rotation > 0 ? '+' : ''}
               {style.rotation}deg
             </span>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <span
-              className={`text-[10px] ${dark ? 'text-white/40' : 'text-cream-200'}`}
+              className={`text-xs ${dark ? 'text-white/40' : 'text-cream-200'}`}
             >
               {ROTATION_MIN}
             </span>
@@ -193,18 +193,18 @@ export function CaptionStylePicker({
               value={style.rotation}
               onChange={(e) => updateStyle({ rotation: parseInt(e.target.value) })}
               className={`
-                flex-1 h-1.5 appearance-none cursor-pointer
+                flex-1 h-2 appearance-none cursor-pointer
                 ${dark ? 'bg-white/10' : 'bg-cream-200'}
                 [&::-webkit-slider-thumb]:appearance-none
-                [&::-webkit-slider-thumb]:w-3
-                [&::-webkit-slider-thumb]:h-3
+                [&::-webkit-slider-thumb]:w-4
+                [&::-webkit-slider-thumb]:h-4
                 [&::-webkit-slider-thumb]:rounded-full
                 [&::-webkit-slider-thumb]:bg-pink-500
                 [&::-webkit-slider-thumb]:cursor-pointer
                 [&::-webkit-slider-thumb]:shadow-md
                 [&::-moz-range-thumb]:appearance-none
-                [&::-moz-range-thumb]:w-3
-                [&::-moz-range-thumb]:h-3
+                [&::-moz-range-thumb]:w-4
+                [&::-moz-range-thumb]:h-4
                 [&::-moz-range-thumb]:rounded-full
                 [&::-moz-range-thumb]:bg-pink-500
                 [&::-moz-range-thumb]:cursor-pointer
@@ -213,7 +213,7 @@ export function CaptionStylePicker({
               `}
             />
             <span
-              className={`text-[10px] ${dark ? 'text-white/40' : 'text-cream-200'}`}
+              className={`text-xs ${dark ? 'text-white/40' : 'text-cream-200'}`}
             >
               +{ROTATION_MAX}
             </span>
