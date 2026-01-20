@@ -34,6 +34,8 @@ interface PhotostripPreviewProps {
   captionFontFamily?: string;
   /** Caption styling options (size, alignment, rotation, position) */
   captionStyle?: CaptionStyle;
+  /** Fixed width for the strip - useful for consistent sizing in containers */
+  fixedWidth?: number;
 }
 
 export function PhotostripPreview({
@@ -44,6 +46,7 @@ export function PhotostripPreview({
   layout = 'classic',
   captionFontFamily = 'var(--font-geist-sans)',
   captionStyle = DEFAULT_CAPTION_STYLE,
+  fixedWidth,
 }: PhotostripPreviewProps) {
   const layoutConfig = getLayoutById(layout);
   const aspectRatio = layoutConfig?.aspectRatio || '1 / 3';
@@ -82,6 +85,7 @@ export function PhotostripPreview({
         aspectRatio,
         boxShadow: 'var(--shadow-elevated)',
         padding: '12px',
+        ...(fixedWidth ? { width: `${fixedWidth}px` } : {}),
       }}
     >
       {/* Caption at top if position is 'top' */}
