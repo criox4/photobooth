@@ -53,6 +53,17 @@ function EditorContent() {
   const [showFullPreview, setShowFullPreview] = useState(false);
   const [showExportModal, setShowExportModal] = useState(false);
 
+  // Sticker state
+  const {
+    stickers,
+    selectedId,
+    addSticker,
+    updateSticker,
+    removeSticker,
+    selectSticker,
+  } = useStickers();
+  const stickerCanvasRef = useRef<StickerCanvasRef>(null);
+
   const searchParams = useSearchParams();
 
   // Read photos on mount from URL or sessionStorage
@@ -166,31 +177,49 @@ function EditorContent() {
 
         {/* Main content: Strip + Controls side by side - fills remaining space */}
         <div className="w-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-10 flex-1 min-h-0">
-          {/* Left: Photostrip Preview - dynamic height based on viewport */}
+          {/* Left: Photostrip Preview with sticker overlay */}
           <div className="lg:w-[420px] xl:w-[480px] shrink-0 flex items-center justify-center">
-            <div className="relative h-full w-full flex items-center justify-center">
-              {/* Dynamic preview container - fills available height */}
-              <div
-                className="h-full max-h-full flex items-center justify-center overflow-hidden bg-black/20 rounded-xl p-4"
-                style={{ minHeight: '400px' }}
-              >
-                <PhotostripPreview
-                  photos={photos}
-                  cssFilter={currentFilter}
-                  backgroundColor={backgroundColor}
-                  caption={caption}
-                  layout={selectedLayout}
-                  captionFontFamily={captionFontFamily}
-                  captionStyle={captionStyle}
-                  fillHeight
-                />
-              </div>
+            <div className="relative flex items-center justify-center bg-black/20 rounded-xl p-4">
+              {/* Fixed-dimension preview container for sticker alignment */}
+              {(() => {
+                const PREVIEW_WIDTH = 350;
+                const layoutConfig = getLayoutById(selectedLayout);
+                const aspectRatioParts = layoutConfig?.aspectRatio.split('/').map((s) => parseFloat(s.trim())) || [1, 3];
+                const previewHeight = Math.round(PREVIEW_WIDTH / (aspectRatioParts[0] / aspectRatioParts[1]));
+
+                return (
+                  <div className="relative" style={{ width: PREVIEW_WIDTH, height: previewHeight }}>
+                    <PhotostripPreview
+                      photos={photos}
+                      cssFilter={currentFilter}
+                      backgroundColor={backgroundColor}
+                      caption={caption}
+                      layout={selectedLayout}
+                      captionFontFamily={captionFontFamily}
+                      captionStyle={captionStyle}
+                      fixedWidth={PREVIEW_WIDTH}
+                    />
+                    <div className="absolute inset-0">
+                      <StickerCanvas
+                        ref={stickerCanvasRef}
+                        width={PREVIEW_WIDTH}
+                        height={previewHeight}
+                        stickers={stickers}
+                        selectedId={selectedId}
+                        onSelect={selectSticker}
+                        onStickerChange={(id, updates) => updateSticker(id, updates)}
+                        onDeleteSticker={removeSticker}
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Expand button */}
               <button
                 type="button"
                 onClick={() => setShowFullPreview(true)}
-                className="absolute top-3 right-3 p-2 rounded-lg bg-black/50 hover:bg-black/70 text-white/80 hover:text-white transition-colors"
+                className="absolute top-3 right-3 p-2 rounded-lg bg-black/50 hover:bg-black/70 text-white/80 hover:text-white transition-colors z-20"
                 aria-label="View full size preview"
                 title="Expand preview"
               >
@@ -274,6 +303,22 @@ function EditorContent() {
                   dark
                 />
               </div>
+
+              {/* Stickers Panel */}
+              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10">
+                <StickerPicker
+                  onStickerSelect={(stickerId) => addSticker(stickerId)}
+                  dark
+                />
+                {selectedId && (
+                  <button
+                    onClick={() => removeSticker(selectedId)}
+                    className="mt-4 w-full px-4 py-2 rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors"
+                  >
+                    Remove Selected
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Continue Button - full width, sticky at bottom of controls */}
@@ -311,6 +356,7 @@ function EditorContent() {
         layout={selectedLayout}
         captionFontFamily={captionFontFamily}
         captionStyle={captionStyle}
+        stickerCanvasRef={stickerCanvasRef}
       />
     </div>
   );
