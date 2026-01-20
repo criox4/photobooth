@@ -25,6 +25,8 @@ interface PhotostripPreviewProps {
   caption?: string;
   /** Layout ID to use for photo arrangement */
   layout?: StripLayoutId;
+  /** CSS font-family for caption text */
+  captionFontFamily?: string;
 }
 
 export function PhotostripPreview({
@@ -33,6 +35,7 @@ export function PhotostripPreview({
   backgroundColor,
   caption,
   layout = 'classic',
+  captionFontFamily = 'var(--font-geist-sans)',
 }: PhotostripPreviewProps) {
   const layoutConfig = getLayoutById(layout);
   const aspectRatio = layoutConfig?.aspectRatio || '1 / 3';
@@ -69,7 +72,7 @@ export function PhotostripPreview({
           className="text-center text-sm pt-2 animate-fly-in"
           style={{
             color: 'var(--color-studio-700)',
-            fontFamily: 'var(--font-sans)',
+            fontFamily: captionFontFamily,
             animationDelay: '400ms',
             animationFillMode: 'backwards',
           }}

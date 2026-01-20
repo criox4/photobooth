@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { PhotostripPreview } from '@/components/editor/photostrip-preview';
@@ -8,16 +8,36 @@ import { FilterCarousel } from '@/components/editor/filter-carousel';
 import { BackgroundPicker, STRIP_BACKGROUNDS } from '@/components/editor/background-picker';
 import { CaptionInput } from '@/components/editor/caption-input';
 import { LayoutPicker } from '@/components/editor/layout-picker';
+import { FontPicker } from '@/components/editor/font-picker';
 import { PHOTO_FILTER_PRESETS } from '@/lib/photo-filter-presets';
 import { type StripLayoutId } from '@/lib/strip-layouts';
+import { getCaptionFontById, type CaptionFontId } from '@/lib/caption-fonts';
 
-export default function EditorPage() {
+/**
+ * Loading fallback for the editor page
+ */
+function EditorLoadingFallback() {
+  return (
+    <div
+      className="min-h-screen flex items-center justify-center p-8"
+      style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
+    >
+      <p className="text-lg text-white/60">Loading photos...</p>
+    </div>
+  );
+}
+
+/**
+ * Main editor content component that uses useSearchParams
+ */
+function EditorContent() {
   // Page state
   const [photos, setPhotos] = useState<string[]>([]);
   const [selectedFilterIndex, setSelectedFilterIndex] = useState(0);
   const [backgroundColor, setBackgroundColor] = useState<string>(STRIP_BACKGROUNDS[0].value);
   const [caption, setCaption] = useState('');
   const [selectedLayout, setSelectedLayout] = useState<StripLayoutId>('classic');
+  const [selectedFont, setSelectedFont] = useState<CaptionFontId>('geist');
   const [isLoading, setIsLoading] = useState(true);
 
   const searchParams = useSearchParams();
@@ -63,19 +83,16 @@ export default function EditorPage() {
       backgroundColor,
       caption,
       layout: selectedLayout,
+      font: selectedFont,
     });
   };
 
+  // Get the font family for the selected font
+  const captionFontFamily = getCaptionFontById(selectedFont)?.fontFamily || 'var(--font-geist-sans)';
+
   // Loading state
   if (isLoading) {
-    return (
-      <div
-        className="min-h-screen flex items-center justify-center p-8"
-        style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
-      >
-        <p className="text-lg text-white/60">Loading photos...</p>
-      </div>
-    );
+    return <EditorLoadingFallback />;
   }
 
   // No photos state
@@ -154,6 +171,7 @@ export default function EditorPage() {
                   backgroundColor={backgroundColor}
                   caption={caption}
                   layout={selectedLayout}
+                  captionFontFamily={captionFontFamily}
                 />
               </div>
             </div>
@@ -200,6 +218,15 @@ export default function EditorPage() {
                 />
               </div>
 
+              {/* Font Picker */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <FontPicker
+                  selectedFont={selectedFont}
+                  onFontChange={setSelectedFont}
+                  dark
+                />
+              </div>
+
               {/* Continue Button */}
               <button
                 onClick={handleContinueToDownload}
@@ -212,5 +239,16 @@ export default function EditorPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+/**
+ * Editor page with Suspense boundary for useSearchParams
+ */
+export default function EditorPage() {
+  return (
+    <Suspense fallback={<EditorLoadingFallback />}>
+      <EditorContent />
+    </Suspense>
   );
 }
