@@ -1,6 +1,6 @@
 'use client';
 
-import { useImperativeHandle, forwardRef, useCallback } from 'react';
+import { useImperativeHandle, forwardRef, useCallback, useEffect } from 'react';
 import { Stage, Layer } from 'react-konva';
 import type Konva from 'konva';
 import { DraggableSticker } from './draggable-sticker';
@@ -21,6 +21,7 @@ interface StickerCanvasProps {
     id: string,
     updates: { x: number; y: number; width: number; rotation: number }
   ) => void;
+  onDeleteSticker: (id: string) => void;
   className?: string;
 }
 
@@ -33,7 +34,7 @@ interface StickerCanvasProps {
  */
 export const StickerCanvas = forwardRef<StickerCanvasRef, StickerCanvasProps>(
   function StickerCanvas(
-    { width, height, stickers, selectedId, onSelect, onStickerChange, className },
+    { width, height, stickers, selectedId, onSelect, onStickerChange, onDeleteSticker, className },
     ref
   ) {
     const stageRef = useCallback((node: Konva.Stage | null) => {
@@ -64,6 +65,20 @@ export const StickerCanvas = forwardRef<StickerCanvasRef, StickerCanvasProps>(
         onSelect(null);
       }
     };
+
+    // Keyboard delete handler
+    useEffect(() => {
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
+          // Prevent browser back navigation on Backspace
+          e.preventDefault();
+          onDeleteSticker(selectedId);
+        }
+      };
+
+      window.addEventListener('keydown', handleKeyDown);
+      return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [selectedId, onDeleteSticker]);
 
     return (
       <div
