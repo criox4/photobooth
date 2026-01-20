@@ -92,6 +92,9 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 /**
  * Calculate photo positions for a given layout
  *
+ * Each layout arranges 4 photos within the canvas content area
+ * (canvas size minus padding on all sides).
+ *
  * @param layout - Layout type identifier
  * @param canvasWidth - Total canvas width in pixels
  * @param canvasHeight - Total canvas height in pixels
@@ -99,11 +102,29 @@ function loadImage(src: string): Promise<HTMLImageElement> {
  * @param gap - Gap between photos
  * @returns Array of 4 PhotoPosition objects
  *
- * Layout positions:
- * - classic: 4 photos stacked vertically, each takes full width
- * - grid: 2x2 arrangement, photos in quadrants
- * - big-small: First photo 2/3 width full height, remaining 3 stacked in 1/3 width
- * - side-by-side: 2 columns with 2 photos each
+ * Layout calculations (all positions relative to padding):
+ *
+ * **classic** (aspect ratio 1:3)
+ * - 4 photos stacked vertically, each full width
+ * - Photo height = (contentHeight - 3*gap) / 4
+ * - No horizontal gaps, vertical gaps between photos
+ * - Photos fill: [0-24.25%], [24.25-49.5%], [49.5-74.75%], [74.75-100%] of height
+ *
+ * **grid** (aspect ratio 3:4)
+ * - 2x2 grid, each photo fills one quadrant
+ * - Photo size = ((contentWidth - gap) / 2) x ((contentHeight - gap) / 2)
+ * - Positions: [top-left, top-right, bottom-left, bottom-right]
+ *
+ * **big-small** (aspect ratio 3:4)
+ * - First photo: 66.6% width, full height (left side)
+ * - Photos 2-4: 33.3% width, stacked vertically on right
+ * - Small photo height = (contentHeight - 2*gap) / 3
+ *
+ * **side-by-side** (aspect ratio 1:2)
+ * - 2 columns, 2 photos each
+ * - Photo size = ((contentWidth - gap) / 2) x ((contentHeight - gap) / 2)
+ * - Left column: photos 1, 2 (top, bottom)
+ * - Right column: photos 3, 4 (top, bottom)
  */
 function calculatePhotoPositions(
   layout: StripLayoutId,
