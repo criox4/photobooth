@@ -60,6 +60,22 @@
   --color-sunny-yellow: oklch(0.9 0.15 90);  /* Sunny yellow */
   --color-mint-green: oklch(0.8 0.15 160);   /* Fresh mint */
 
+  /* Neon Accent Colors - High chroma for glow effects */
+  --color-neon-pink: oklch(0.75 0.25 350);
+  --color-neon-cyan: oklch(0.8 0.2 195);
+  --color-neon-orange: oklch(0.8 0.2 50);
+  --color-neon-yellow: oklch(0.9 0.18 90);
+
+  /* Neon glow variants (for box-shadow) */
+  --color-neon-pink-glow: oklch(0.6 0.25 350 / 0.6);
+  --color-neon-cyan-glow: oklch(0.65 0.2 195 / 0.6);
+  --color-neon-orange-glow: oklch(0.65 0.2 50 / 0.6);
+  --color-neon-yellow-glow: oklch(0.75 0.18 90 / 0.6);
+
+  /* Deep space backgrounds */
+  --color-space-950: oklch(0.08 0.02 280);  /* Near black */
+  --color-space-900: oklch(0.12 0.025 280); /* Current studio bg */
+
   /* Soft Shadows - Layered for realistic depth */
   --shadow-soft: 0 1px 2px oklch(0.2 0 0 / 0.05),
                  0 2px 4px oklch(0.2 0 0 / 0.05);
