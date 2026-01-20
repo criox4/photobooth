@@ -8,7 +8,9 @@ import { PhotostripPreview } from '@/components/editor/photostrip-preview';
 import { FilterCarousel } from '@/components/editor/filter-carousel';
 import { BackgroundPicker, STRIP_BACKGROUNDS } from '@/components/editor/background-picker';
 import { CaptionInput } from '@/components/editor/caption-input';
+import { LayoutPicker } from '@/components/editor/layout-picker';
 import { PHOTO_FILTER_PRESETS } from '@/lib/photo-filter-presets';
+import { type StripLayoutId } from '@/lib/strip-layouts';
 
 export default function EditorPage() {
   // Page state
@@ -16,6 +18,7 @@ export default function EditorPage() {
   const [selectedFilterIndex, setSelectedFilterIndex] = useState(0);
   const [backgroundColor, setBackgroundColor] = useState<string>(STRIP_BACKGROUNDS[0].value);
   const [caption, setCaption] = useState('');
+  const [selectedLayout, setSelectedLayout] = useState<StripLayoutId>('classic');
   const [isLoading, setIsLoading] = useState(true);
 
   const searchParams = useSearchParams();
@@ -60,6 +63,7 @@ export default function EditorPage() {
       filter: PHOTO_FILTER_PRESETS[selectedFilterIndex],
       backgroundColor,
       caption,
+      layout: selectedLayout,
     });
   };
 
@@ -108,7 +112,7 @@ export default function EditorPage() {
             Edit Your Photostrip
           </h1>
           <p className="text-studio-600 mt-1">
-            Apply filters, change background, and add a caption
+            Apply filters, change layout, and add a caption
           </p>
         </div>
 
@@ -122,12 +126,21 @@ export default function EditorPage() {
                 cssFilter={currentFilter}
                 backgroundColor={backgroundColor}
                 caption={caption}
+                layout={selectedLayout}
               />
             </div>
           </div>
 
           {/* Right: Controls Panel */}
           <div className="flex-1 w-full space-y-6">
+            {/* Layout Picker */}
+            <div className="bg-white/50 backdrop-blur-sm p-4 rounded-2xl shadow-soft">
+              <LayoutPicker
+                selectedLayout={selectedLayout}
+                onLayoutChange={setSelectedLayout}
+              />
+            </div>
+
             {/* Filter Carousel */}
             <div className="bg-white/50 backdrop-blur-sm p-4 rounded-2xl shadow-soft">
               <h2 className="text-lg font-semibold text-studio-800 mb-3">
