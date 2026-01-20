@@ -9,9 +9,11 @@ import { BackgroundPicker, STRIP_BACKGROUNDS } from '@/components/editor/backgro
 import { CaptionInput } from '@/components/editor/caption-input';
 import { LayoutPicker } from '@/components/editor/layout-picker';
 import { FontPicker } from '@/components/editor/font-picker';
+import { CaptionStylePicker } from '@/components/editor/caption-style-picker';
 import { PHOTO_FILTER_PRESETS } from '@/lib/photo-filter-presets';
 import { type StripLayoutId } from '@/lib/strip-layouts';
 import { getCaptionFontById, type CaptionFontId } from '@/lib/caption-fonts';
+import { type CaptionStyle, DEFAULT_CAPTION_STYLE } from '@/lib/caption-styles';
 
 /**
  * Loading fallback for the editor page
@@ -38,6 +40,7 @@ function EditorContent() {
   const [caption, setCaption] = useState('');
   const [selectedLayout, setSelectedLayout] = useState<StripLayoutId>('classic');
   const [selectedFont, setSelectedFont] = useState<CaptionFontId>('geist');
+  const [captionStyle, setCaptionStyle] = useState<CaptionStyle>(DEFAULT_CAPTION_STYLE);
   const [isLoading, setIsLoading] = useState(true);
 
   const searchParams = useSearchParams();
@@ -84,6 +87,7 @@ function EditorContent() {
       caption,
       layout: selectedLayout,
       font: selectedFont,
+      captionStyle,
     });
   };
 
@@ -172,6 +176,7 @@ function EditorContent() {
                   caption={caption}
                   layout={selectedLayout}
                   captionFontFamily={captionFontFamily}
+                  captionStyle={captionStyle}
                 />
               </div>
             </div>
@@ -223,6 +228,15 @@ function EditorContent() {
                 <FontPicker
                   selectedFont={selectedFont}
                   onFontChange={setSelectedFont}
+                  dark
+                />
+              </div>
+
+              {/* Caption Style Picker */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <CaptionStylePicker
+                  style={captionStyle}
+                  onStyleChange={setCaptionStyle}
                   dark
                 />
               </div>
