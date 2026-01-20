@@ -27,8 +27,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### UI/UX
 
-- [ ] **UIUX-01**: App works on mobile devices with responsive design
-- [ ] **UIUX-02**: UI follows Pinterest aesthetic (soft pastels, minimalist frames, clean typography)
+- [x] **UIUX-01**: App works on mobile devices with responsive design
+- [x] **UIUX-02**: UI follows Pinterest aesthetic (soft pastels, minimalist frames, clean typography)
 - [x] **UIUX-03**: Smooth animations for countdown, flash effect, and screen transitions
 
 ## v2 Requirements
@@ -79,7 +79,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EDIT-02 | Phase 5 | Complete |
 | EXPO-01 | Phase 6 | Complete |
 | EXPO-02 | Phase 6 | Complete |
-| UIUX-01 | Phase 7 | Pending |
+| UIUX-01 | Phase 7 | Complete |
 | UIUX-02 | Phase 1 | Complete |
 | UIUX-03 | Phase 4 | Complete |
 
