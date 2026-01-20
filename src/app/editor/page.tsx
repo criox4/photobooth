@@ -24,7 +24,7 @@ function EditorLoadingFallback() {
       className="min-h-screen flex items-center justify-center p-8"
       style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
     >
-      <p className="text-lg text-white/60">Loading photos...</p>
+      <p className="text-xl text-white/60">Loading photos...</p>
     </div>
   );
 }
@@ -103,18 +103,18 @@ function EditorContent() {
   if (photos.length === 0) {
     return (
       <div
-        className="min-h-screen flex flex-col items-center justify-center gap-6 p-8"
+        className="min-h-screen flex flex-col items-center justify-center gap-8 p-8"
         style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
       >
-        <div className="text-center space-y-2">
-          <h1 className="text-2xl font-bold text-white">No Photos Found</h1>
-          <p className="text-white/60">
+        <div className="text-center space-y-3">
+          <h1 className="text-3xl font-bold text-white">No Photos Found</h1>
+          <p className="text-lg text-white/60">
             Take some photos first to create your photostrip.
           </p>
         </div>
         <Link
           href="/capture"
-          className="px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
+          className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-lg font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
         >
           Go to Capture
         </Link>
@@ -130,52 +130,59 @@ function EditorContent() {
       className="min-h-screen relative"
       style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
     >
-      {/* Exit button - top left corner */}
-      <Link
-        href="/capture"
-        className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/80 hover:text-white hover:bg-white/20 transition-all duration-200 shadow-lg"
-        aria-label="Exit editor"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-5 h-5"
-        >
-          <polyline points="15 18 9 12 15 6" />
-        </svg>
-        <span className="text-sm font-medium">Back</span>
-      </Link>
+      {/* Centered container layout */}
+      <main className="relative z-10 min-h-screen flex flex-col items-center px-8 py-10">
+        {/* Header */}
+        <header className="w-full max-w-7xl flex items-center justify-between mb-8">
+          <Link
+            href="/capture"
+            className="flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/80 hover:text-white hover:bg-white/20 transition-all duration-200 shadow-lg"
+            aria-label="Exit editor"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-5 h-5"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span className="text-base font-medium">Back</span>
+          </Link>
 
-      {/* Full-width main layout */}
-      <main className="relative z-10 h-screen flex">
-        {/* Left side: Photostrip Preview - takes appropriate space */}
-        <div className="w-[320px] xl:w-[380px] shrink-0 h-full flex items-center justify-center p-6 pl-8">
-          <div className="w-full">
-            <PhotostripPreview
-              photos={photos}
-              cssFilter={currentFilter}
-              backgroundColor={backgroundColor}
-              caption={caption}
-              layout={selectedLayout}
-              captionFontFamily={captionFontFamily}
-              captionStyle={captionStyle}
-            />
+          <h1 className="text-3xl font-bold text-white">Edit Your Photostrip</h1>
+
+          {/* Spacer for centering */}
+          <div className="w-[100px]" />
+        </header>
+
+        {/* Main content: Strip + Controls side by side */}
+        <div className="w-full max-w-7xl flex flex-col lg:flex-row gap-10 flex-1 items-start">
+          {/* Left: Photostrip Preview - larger size */}
+          <div className="lg:w-[420px] xl:w-[480px] shrink-0 flex justify-center lg:sticky lg:top-10">
+            <div className="w-full max-w-[420px]">
+              <PhotostripPreview
+                photos={photos}
+                cssFilter={currentFilter}
+                backgroundColor={backgroundColor}
+                caption={caption}
+                layout={selectedLayout}
+                captionFontFamily={captionFontFamily}
+                captionStyle={captionStyle}
+              />
+            </div>
           </div>
-        </div>
 
-        {/* Right side: Controls Panel - uses remaining space */}
-        <div className="flex-1 h-full overflow-y-auto p-6 pr-8 flex flex-col justify-center">
-          {/* Controls in a 3-column grid on large screens */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 max-w-5xl">
-            {/* Column 1: Layout & Filter */}
-            <div className="flex flex-col gap-4">
+          {/* Right: Controls in 2-column grid */}
+          <div className="flex-1 flex flex-col gap-6">
+            {/* 2-column controls grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Layout Picker */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10">
                 <LayoutPicker
                   selectedLayout={selectedLayout}
                   onLayoutChange={setSelectedLayout}
@@ -184,8 +191,8 @@ function EditorContent() {
               </div>
 
               {/* Filter Carousel */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-                <h2 className="text-sm font-semibold text-white mb-3">
+              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10">
+                <h2 className="text-base font-semibold text-white mb-4">
                   Filter
                 </h2>
                 <FilterCarousel
@@ -195,12 +202,9 @@ function EditorContent() {
                   dark
                 />
               </div>
-            </div>
 
-            {/* Column 2: Caption & Font */}
-            <div className="flex flex-col gap-4">
               {/* Caption Input */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10">
                 <CaptionInput
                   value={caption}
                   onChange={setCaption}
@@ -209,19 +213,16 @@ function EditorContent() {
               </div>
 
               {/* Font Picker */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10">
                 <FontPicker
                   selectedFont={selectedFont}
                   onFontChange={setSelectedFont}
                   dark
                 />
               </div>
-            </div>
 
-            {/* Column 3: Style & Background */}
-            <div className="flex flex-col gap-4 md:col-span-2 xl:col-span-1">
               {/* Caption Style Picker */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10">
                 <CaptionStylePicker
                   style={captionStyle}
                   onStyleChange={setCaptionStyle}
@@ -230,7 +231,7 @@ function EditorContent() {
               </div>
 
               {/* Background Picker */}
-              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10">
                 <BackgroundPicker
                   selectedColor={backgroundColor}
                   onColorChange={setBackgroundColor}
@@ -238,13 +239,11 @@ function EditorContent() {
                 />
               </div>
             </div>
-          </div>
 
-          {/* Continue Button - below controls grid */}
-          <div className="mt-6 max-w-5xl">
+            {/* Continue Button - full width */}
             <button
               onClick={handleContinueToDownload}
-              className="w-full md:w-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-base font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
+              className="w-full px-10 py-5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xl font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-[1.02] transition-all duration-200"
             >
               Continue to Download
             </button>

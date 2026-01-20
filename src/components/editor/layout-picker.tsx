@@ -24,11 +24,11 @@ export function LayoutPicker({
   dark = false,
 }: LayoutPickerProps) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label className={`text-sm font-medium ${dark ? 'text-white/80' : 'text-cream-300'}`}>
+    <div className="flex flex-col gap-3">
+      <label className={`text-base font-semibold ${dark ? 'text-white' : 'text-cream-300'}`}>
         Strip Layout
       </label>
-      <div className="flex gap-2">
+      <div className="flex gap-3">
         {STRIP_LAYOUTS.map((layout) => (
           <button
             key={layout.id}
@@ -36,12 +36,12 @@ export function LayoutPicker({
             title={`${layout.name}: ${layout.description}`}
             onClick={() => onLayoutChange(layout.id as StripLayoutId)}
             className={`
-              flex flex-col items-center p-1.5 border transition-all
+              flex flex-col items-center p-3 border transition-all
               ${
                 selectedLayout === layout.id
                   ? dark
-                    ? 'ring-1 ring-offset-1 ring-offset-transparent ring-pink-400 border-pink-400 bg-white/20'
-                    : 'ring-1 ring-offset-1 ring-blush-300 border-blush-400 bg-white/80'
+                    ? 'ring-2 ring-offset-2 ring-offset-transparent ring-pink-400 border-pink-400 bg-white/20'
+                    : 'ring-2 ring-offset-2 ring-blush-300 border-blush-400 bg-white/80'
                   : dark
                     ? 'border-white/20 hover:border-white/40 bg-white/10'
                     : 'border-cream-200 hover:border-cream-300 bg-white/40'
@@ -52,7 +52,7 @@ export function LayoutPicker({
           >
             {/* Layout thumbnail icon */}
             <LayoutIcon layoutId={layout.id} dark={dark} />
-            <span className={`text-[10px] mt-0.5 ${dark ? 'text-white/70' : 'text-studio-600'}`}>
+            <span className={`text-xs mt-1.5 font-medium ${dark ? 'text-white/70' : 'text-studio-600'}`}>
               {layout.name}
             </span>
           </button>
@@ -67,7 +67,7 @@ export function LayoutPicker({
  */
 function LayoutIcon({ layoutId, dark = false }: { layoutId: string; dark?: boolean }) {
   const boxClass = dark ? 'bg-white/40' : 'bg-studio-300';
-  const containerClass = 'w-9 h-11 flex';
+  const containerClass = 'w-14 h-[72px] flex';
 
   switch (layoutId) {
     case 'classic':

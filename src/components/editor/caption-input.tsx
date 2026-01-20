@@ -28,10 +28,10 @@ export function CaptionInput({
   dark = false,
 }: CaptionInputProps) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-3">
       <label
         htmlFor="caption-input"
-        className={`text-sm font-medium ${dark ? 'text-white/80' : 'text-cream-300'}`}
+        className={`text-base font-semibold ${dark ? 'text-white' : 'text-cream-300'}`}
       >
         Caption
       </label>
@@ -43,7 +43,7 @@ export function CaptionInput({
         placeholder={placeholder}
         maxLength={maxLength}
         className={`
-          w-full px-3 py-2
+          w-full px-4 py-3 text-base
           font-sans
           transition-colors
           ${
@@ -56,7 +56,7 @@ export function CaptionInput({
       />
       <span
         id="caption-count"
-        className={`text-xs text-right ${dark ? 'text-white/50' : 'text-cream-300'}`}
+        className={`text-sm text-right ${dark ? 'text-white/50' : 'text-cream-300'}`}
         aria-live="polite"
       >
         {value.length}/{maxLength}
