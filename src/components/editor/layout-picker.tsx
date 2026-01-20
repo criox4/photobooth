@@ -28,7 +28,7 @@ export function LayoutPicker({
       <label className={`text-base font-semibold ${dark ? 'text-white' : 'text-cream-300'}`}>
         Strip Layout
       </label>
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-2">
         {STRIP_LAYOUTS.map((layout) => (
           <button
             key={layout.id}
@@ -36,7 +36,7 @@ export function LayoutPicker({
             title={`${layout.name}: ${layout.description}`}
             onClick={() => onLayoutChange(layout.id as StripLayoutId)}
             className={`
-              flex flex-col items-center p-3 border transition-all
+              flex flex-col items-center p-2 border transition-all
               ${
                 selectedLayout === layout.id
                   ? dark
@@ -67,7 +67,7 @@ export function LayoutPicker({
  */
 function LayoutIcon({ layoutId, dark = false }: { layoutId: string; dark?: boolean }) {
   const boxClass = dark ? 'bg-white/40' : 'bg-studio-300';
-  const containerClass = 'w-14 h-[72px] flex';
+  const containerClass = 'w-10 h-12 flex';
 
   switch (layoutId) {
     case 'classic':
@@ -96,7 +96,7 @@ function LayoutIcon({ layoutId, dark = false }: { layoutId: string; dark?: boole
       // 1 large on left, 3 small stacked on right
       return (
         <div className={`${containerClass} gap-px`}>
-          <div className={`${boxClass} w-5 h-full`} />
+          <div className={`${boxClass} w-6 h-full`} />
           <div className="flex flex-col gap-px flex-1">
             <div className={`${boxClass} flex-1`} />
             <div className={`${boxClass} flex-1`} />

@@ -14,6 +14,7 @@ import { PHOTO_FILTER_PRESETS } from '@/lib/photo-filter-presets';
 import { type StripLayoutId } from '@/lib/strip-layouts';
 import { getCaptionFontById, type CaptionFontId } from '@/lib/caption-fonts';
 import { type CaptionStyle, DEFAULT_CAPTION_STYLE } from '@/lib/caption-styles';
+import { PreviewModal } from '@/components/editor/preview-modal';
 
 /**
  * Loading fallback for the editor page
@@ -42,6 +43,7 @@ function EditorContent() {
   const [selectedFont, setSelectedFont] = useState<CaptionFontId>('geist');
   const [captionStyle, setCaptionStyle] = useState<CaptionStyle>(DEFAULT_CAPTION_STYLE);
   const [isLoading, setIsLoading] = useState(true);
+  const [showFullPreview, setShowFullPreview] = useState(false);
 
   const searchParams = useSearchParams();
 
@@ -162,18 +164,58 @@ function EditorContent() {
 
         {/* Main content: Strip + Controls side by side */}
         <div className="w-full max-w-7xl flex flex-col lg:flex-row gap-10 flex-1 items-start">
-          {/* Left: Photostrip Preview - larger size */}
+          {/* Left: Photostrip Preview - fixed height container */}
           <div className="lg:w-[420px] xl:w-[480px] shrink-0 flex justify-center lg:sticky lg:top-10">
-            <div className="w-full max-w-[420px]">
-              <PhotostripPreview
-                photos={photos}
-                cssFilter={currentFilter}
-                backgroundColor={backgroundColor}
-                caption={caption}
-                layout={selectedLayout}
-                captionFontFamily={captionFontFamily}
-                captionStyle={captionStyle}
-              />
+            <div className="relative w-full">
+              {/* Fixed-size preview container with scaled strip */}
+              <div
+                className="h-[500px] flex items-center justify-center overflow-hidden bg-black/20 rounded-xl p-4"
+              >
+                {/* Use CSS transform to scale strip to fit container */}
+                <div
+                  className="flex-shrink-0 origin-center"
+                  style={{
+                    // Scale down if needed - 160px width fits well in container
+                    // The strip will maintain aspect ratio
+                  }}
+                >
+                  <PhotostripPreview
+                    photos={photos}
+                    cssFilter={currentFilter}
+                    backgroundColor={backgroundColor}
+                    caption={caption}
+                    layout={selectedLayout}
+                    captionFontFamily={captionFontFamily}
+                    captionStyle={captionStyle}
+                    fixedWidth={160}
+                  />
+                </div>
+              </div>
+
+              {/* Expand button */}
+              <button
+                type="button"
+                onClick={() => setShowFullPreview(true)}
+                className="absolute top-3 right-3 p-2 rounded-lg bg-black/50 hover:bg-black/70 text-white/80 hover:text-white transition-colors"
+                aria-label="View full size preview"
+                title="Expand preview"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-5 h-5"
+                >
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -250,6 +292,19 @@ function EditorContent() {
           </div>
         </div>
       </main>
+
+      {/* Full-size preview modal */}
+      <PreviewModal
+        isOpen={showFullPreview}
+        onClose={() => setShowFullPreview(false)}
+        photos={photos}
+        cssFilter={currentFilter}
+        backgroundColor={backgroundColor}
+        caption={caption}
+        layout={selectedLayout}
+        captionFontFamily={captionFontFamily}
+        captionStyle={captionStyle}
+      />
     </div>
   );
 }
