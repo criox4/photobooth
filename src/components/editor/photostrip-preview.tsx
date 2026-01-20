@@ -1,6 +1,11 @@
 'use client';
 
 import { getLayoutById, type StripLayoutId } from '@/lib/strip-layouts';
+import {
+  type CaptionStyle,
+  getCaptionFontSize,
+  DEFAULT_CAPTION_STYLE,
+} from '@/lib/caption-styles';
 
 /**
  * PhotostripPreview Component
@@ -11,7 +16,7 @@ import { getLayoutById, type StripLayoutId } from '@/lib/strip-layouts';
  * - Background color customization (wraps entire strip)
  * - CSS filter applied to all photos with smooth transition
  * - Staggered slide-in animation
- * - Caption at bottom of entire strip
+ * - Caption with customizable size, alignment, rotation, and position
  */
 
 interface PhotostripPreviewProps {
@@ -27,6 +32,8 @@ interface PhotostripPreviewProps {
   layout?: StripLayoutId;
   /** CSS font-family for caption text */
   captionFontFamily?: string;
+  /** Caption styling options (size, alignment, rotation, position) */
+  captionStyle?: CaptionStyle;
 }
 
 export function PhotostripPreview({
@@ -36,9 +43,36 @@ export function PhotostripPreview({
   caption,
   layout = 'classic',
   captionFontFamily = 'var(--font-geist-sans)',
+  captionStyle = DEFAULT_CAPTION_STYLE,
 }: PhotostripPreviewProps) {
   const layoutConfig = getLayoutById(layout);
   const aspectRatio = layoutConfig?.aspectRatio || '1 / 3';
+
+  // Get computed caption styles
+  const captionFontSize = getCaptionFontSize(captionStyle.size);
+  const captionAlignClass =
+    captionStyle.alignment === 'left'
+      ? 'text-left'
+      : captionStyle.alignment === 'right'
+        ? 'text-right'
+        : 'text-center';
+
+  // Render caption element
+  const captionElement = caption && caption.trim() !== '' && (
+    <div
+      className={`${captionAlignClass} pt-2 animate-fly-in`}
+      style={{
+        color: 'var(--color-studio-700)',
+        fontFamily: captionFontFamily,
+        fontSize: `${captionFontSize}px`,
+        transform: captionStyle.rotation !== 0 ? `rotate(${captionStyle.rotation}deg)` : undefined,
+        animationDelay: '400ms',
+        animationFillMode: 'backwards',
+      }}
+    >
+      {caption}
+    </div>
+  );
 
   return (
     <div
@@ -50,6 +84,9 @@ export function PhotostripPreview({
         padding: '12px',
       }}
     >
+      {/* Caption at top if position is 'top' */}
+      {captionStyle.position === 'top' && captionElement}
+
       {/* Photos container - layout varies based on selected layout */}
       <div className="flex-1">
         {layout === 'classic' && (
@@ -66,20 +103,8 @@ export function PhotostripPreview({
         )}
       </div>
 
-      {/* Caption - at bottom of entire strip */}
-      {caption && caption.trim() !== '' && (
-        <div
-          className="text-center text-sm pt-2 animate-fly-in"
-          style={{
-            color: 'var(--color-studio-700)',
-            fontFamily: captionFontFamily,
-            animationDelay: '400ms',
-            animationFillMode: 'backwards',
-          }}
-        >
-          {caption}
-        </div>
-      )}
+      {/* Caption at bottom if position is 'bottom' */}
+      {captionStyle.position === 'bottom' && captionElement}
     </div>
   );
 }
