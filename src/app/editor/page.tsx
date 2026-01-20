@@ -127,13 +127,13 @@ function EditorContent() {
 
   return (
     <div
-      className="min-h-screen relative flex items-center justify-center p-8"
+      className="min-h-screen relative"
       style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
     >
       {/* Exit button - top left corner */}
       <Link
         href="/capture"
-        className="fixed top-8 left-8 z-50 flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/80 hover:text-white hover:bg-white/20 transition-all duration-200 shadow-lg"
+        className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/80 hover:text-white hover:bg-white/20 transition-all duration-200 shadow-lg"
         aria-label="Exit editor"
       >
         <svg
@@ -148,116 +148,106 @@ function EditorContent() {
         >
           <polyline points="15 18 9 12 15 6" />
         </svg>
-        <span className="text-base font-medium">Back</span>
+        <span className="text-sm font-medium">Back</span>
       </Link>
 
-      {/* Main content */}
-      <main className="relative z-10 w-full max-w-6xl mx-auto">
-        <div className="space-y-6">
-          {/* Header */}
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-white">
-              Edit Your Photostrip
-            </h1>
-            <p className="text-white/50 mt-1">
-              Apply filters, change layout, and add a caption
-            </p>
+      {/* Full-width main layout */}
+      <main className="relative z-10 h-screen flex">
+        {/* Left side: Photostrip Preview - takes appropriate space */}
+        <div className="w-[320px] xl:w-[380px] shrink-0 h-full flex items-center justify-center p-6 pl-8">
+          <div className="w-full">
+            <PhotostripPreview
+              photos={photos}
+              cssFilter={currentFilter}
+              backgroundColor={backgroundColor}
+              caption={caption}
+              layout={selectedLayout}
+              captionFontFamily={captionFontFamily}
+              captionStyle={captionStyle}
+            />
           </div>
+        </div>
 
-          {/* Main content - two columns on desktop */}
-          <div className="flex flex-col lg:flex-row gap-8 items-start">
-            {/* Left: Photostrip Preview */}
-            <div className="flex-1 flex justify-center lg:justify-end w-full">
-              <div className="w-full max-w-xs">
-                <PhotostripPreview
-                  photos={photos}
-                  cssFilter={currentFilter}
-                  backgroundColor={backgroundColor}
-                  caption={caption}
-                  layout={selectedLayout}
-                  captionFontFamily={captionFontFamily}
-                  captionStyle={captionStyle}
+        {/* Right side: Controls Panel - uses remaining space */}
+        <div className="flex-1 h-full overflow-y-auto p-6 pr-8 flex flex-col justify-center">
+          {/* Controls in a 3-column grid on large screens */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 max-w-5xl">
+            {/* Column 1: Layout & Filter */}
+            <div className="flex flex-col gap-4">
+              {/* Layout Picker */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <LayoutPicker
+                  selectedLayout={selectedLayout}
+                  onLayoutChange={setSelectedLayout}
+                  dark
+                />
+              </div>
+
+              {/* Filter Carousel */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <h2 className="text-sm font-semibold text-white mb-3">
+                  Filter
+                </h2>
+                <FilterCarousel
+                  selectedIndex={selectedFilterIndex}
+                  onSelect={setSelectedFilterIndex}
+                  samplePhoto={photos[0]}
+                  dark
                 />
               </div>
             </div>
 
-            {/* Right: Controls Panel - 2 column grid layout */}
-            <div className="flex-1 w-full flex flex-col gap-3">
-              {/* Grid layout for controls */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                {/* Left column */}
-                <div className="flex flex-col gap-3">
-                  {/* Layout Picker */}
-                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
-                    <LayoutPicker
-                      selectedLayout={selectedLayout}
-                      onLayoutChange={setSelectedLayout}
-                      dark
-                    />
-                  </div>
-
-                  {/* Filter Carousel */}
-                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
-                    <h2 className="text-sm font-semibold text-white mb-2">
-                      Filter
-                    </h2>
-                    <FilterCarousel
-                      selectedIndex={selectedFilterIndex}
-                      onSelect={setSelectedFilterIndex}
-                      samplePhoto={photos[0]}
-                      dark
-                    />
-                  </div>
-
-                  {/* Background Picker */}
-                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
-                    <BackgroundPicker
-                      selectedColor={backgroundColor}
-                      onColorChange={setBackgroundColor}
-                      dark
-                    />
-                  </div>
-                </div>
-
-                {/* Right column */}
-                <div className="flex flex-col gap-3">
-                  {/* Caption Input */}
-                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
-                    <CaptionInput
-                      value={caption}
-                      onChange={setCaption}
-                      dark
-                    />
-                  </div>
-
-                  {/* Font Picker */}
-                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
-                    <FontPicker
-                      selectedFont={selectedFont}
-                      onFontChange={setSelectedFont}
-                      dark
-                    />
-                  </div>
-
-                  {/* Caption Style Picker */}
-                  <div className="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
-                    <CaptionStylePicker
-                      style={captionStyle}
-                      onStyleChange={setCaptionStyle}
-                      dark
-                    />
-                  </div>
-                </div>
+            {/* Column 2: Caption & Font */}
+            <div className="flex flex-col gap-4">
+              {/* Caption Input */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <CaptionInput
+                  value={caption}
+                  onChange={setCaption}
+                  dark
+                />
               </div>
 
-              {/* Continue Button - spans full width */}
-              <button
-                onClick={handleContinueToDownload}
-                className="w-full px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-base font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
-              >
-                Continue to Download
-              </button>
+              {/* Font Picker */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <FontPicker
+                  selectedFont={selectedFont}
+                  onFontChange={setSelectedFont}
+                  dark
+                />
+              </div>
             </div>
+
+            {/* Column 3: Style & Background */}
+            <div className="flex flex-col gap-4 md:col-span-2 xl:col-span-1">
+              {/* Caption Style Picker */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <CaptionStylePicker
+                  style={captionStyle}
+                  onStyleChange={setCaptionStyle}
+                  dark
+                />
+              </div>
+
+              {/* Background Picker */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <BackgroundPicker
+                  selectedColor={backgroundColor}
+                  onColorChange={setBackgroundColor}
+                  dark
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Continue Button - below controls grid */}
+          <div className="mt-6 max-w-5xl">
+            <button
+              onClick={handleContinueToDownload}
+              className="w-full md:w-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-base font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
+            >
+              Continue to Download
+            </button>
           </div>
         </div>
       </main>
