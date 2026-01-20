@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import Link from 'next/link';
+import { StarBackground } from '@/components/ui/star-background';
 
 interface StudioLayoutProps {
   children: React.ReactNode;
@@ -87,8 +88,11 @@ export function StudioLayout({
   return (
     <div
       className="min-h-screen relative flex items-center justify-center p-8"
-      style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
+      style={{ backgroundColor: 'oklch(0.08 0.02 280)' }}
     >
+      {/* Star background - lowest layer */}
+      <StarBackground />
+
       {/* Ring light - full viewport with 36px padding */}
       <div
         className={`fixed inset-9 transition-all duration-500 ease-out pointer-events-none ${
@@ -119,7 +123,7 @@ export function StudioLayout({
         <span className="text-base font-medium">Exit</span>
       </Link>
 
-      {/* Main content */}
+      {/* Main content - above stars and ring light */}
       <main className="relative z-10 w-full max-w-6xl mx-auto">{children}</main>
     </div>
   );
