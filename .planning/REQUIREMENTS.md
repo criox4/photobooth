@@ -12,13 +12,13 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **CAPT-01**: User can access webcam with proper permission handling across browsers
 - [x] **CAPT-02**: User sees 3-second countdown before each photo with visual feedback
 - [x] **CAPT-03**: User triggers first photo, remaining 3 fire automatically (hybrid capture)
-- [ ] **CAPT-04**: User can preview captured photos and retake any shot before proceeding
+- [x] **CAPT-04**: User can preview captured photos and retake any shot before proceeding
 - [x] **CAPT-05**: User can adjust virtual ring light with brightness, warmth, and color tint controls
 
 ### Editor
 
-- [ ] **EDIT-01**: User can apply filters to photos (B&W, sepia, vintage, original)
-- [ ] **EDIT-02**: Photos automatically arranged in 2x6" classic vertical strip layout
+- [x] **EDIT-01**: User can apply filters to photos (B&W, sepia, vintage, original)
+- [x] **EDIT-02**: Photos automatically arranged in 2x6" classic vertical strip layout
 
 ### Export
 
@@ -29,7 +29,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **UIUX-01**: App works on mobile devices with responsive design
 - [ ] **UIUX-02**: UI follows Pinterest aesthetic (soft pastels, minimalist frames, clean typography)
-- [ ] **UIUX-03**: Smooth animations for countdown, flash effect, and screen transitions
+- [x] **UIUX-03**: Smooth animations for countdown, flash effect, and screen transitions
 
 ## v2 Requirements
 
@@ -73,15 +73,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CAPT-01 | Phase 2 | Complete |
 | CAPT-02 | Phase 2 | Complete |
 | CAPT-03 | Phase 2 | Complete |
-| CAPT-04 | Phase 4 | Pending |
+| CAPT-04 | Phase 4 | Complete |
 | CAPT-05 | Phase 3 | Complete |
-| EDIT-01 | Phase 5 | Pending |
-| EDIT-02 | Phase 5 | Pending |
+| EDIT-01 | Phase 5 | Complete |
+| EDIT-02 | Phase 5 | Complete |
 | EXPO-01 | Phase 6 | Pending |
 | EXPO-02 | Phase 6 | Pending |
 | UIUX-01 | Phase 7 | Pending |
 | UIUX-02 | Phase 1 | Complete |
-| UIUX-03 | Phase 4 | Pending |
+| UIUX-03 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 12 total
