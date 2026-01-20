@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Virtual Ring Light** - Real-time lighting enhancement on webcam feed
 - [x] **Phase 4: Capture Review** - Preview captured photos, retake any shot, smooth transitions
 - [x] **Phase 5: Photostrip Editor** - Photo filters and classic 2x6" strip layout assembly
-- [ ] **Phase 6: Export System** - Download photostrip as PNG or JPG
+- [x] **Phase 6: Export System** - Download photostrip as PNG or JPG
 - [ ] **Phase 7: Mobile and Polish** - Responsive design and final UI refinements
 
 ## Phase Details
@@ -115,8 +115,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 06-01-PLAN.md — Canvas rendering utilities and download logic for all layouts
-- [ ] 06-02-PLAN.md — Export modal component and editor page integration
+- [x] 06-01-PLAN.md — Canvas rendering utilities and download logic for all layouts
+- [x] 06-02-PLAN.md — Export modal component and editor page integration
 
 ### Phase 7: Mobile and Polish
 **Goal**: Application works beautifully on mobile devices with touch-optimized interactions
@@ -146,7 +146,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 3. Virtual Ring Light | 2/2 | Complete | 2026-01-19 |
 | 4. Capture Review | 3/3 | Complete | 2026-01-20 |
 | 5. Photostrip Editor | 3/3 | Complete | 2026-01-20 |
-| 6. Export System | 0/2 | Planned | - |
+| 6. Export System | 2/2 | Complete | 2026-01-20 |
 | 7. Mobile and Polish | 0/2 | Not started | - |
 
 ---
