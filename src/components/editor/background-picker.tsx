@@ -1,14 +1,11 @@
 'use client';
 
-/**
- * Strip background color options matching design system palette
- */
-export const STRIP_BACKGROUNDS = [
-  { name: 'Cream', value: 'oklch(0.97 0.01 85)' },
-  { name: 'Blush Pink', value: 'oklch(0.95 0.02 350)' },
-  { name: 'Sage Green', value: 'oklch(0.95 0.02 140)' },
-  { name: 'Lavender', value: 'oklch(0.95 0.02 290)' },
-] as const;
+import { useState } from 'react';
+import {
+  STRIP_BACKGROUNDS,
+  BACKGROUND_CATEGORIES,
+  type BackgroundCategory,
+} from '@/lib/strip-backgrounds';
 
 interface BackgroundPickerProps {
   /** Currently selected background color value */
@@ -22,7 +19,8 @@ interface BackgroundPickerProps {
 /**
  * Background color picker for photostrip customization
  *
- * Displays a row of color swatches from the design palette.
+ * Displays backgrounds organized by category (Simple, Space).
+ * Simple backgrounds are solid colors, Space backgrounds include gradients.
  * Selected swatch shows a ring indicator.
  * Uses sharp corners per user decisions (no rounded corners).
  */
@@ -31,15 +29,51 @@ export function BackgroundPicker({
   onColorChange,
   dark = false,
 }: BackgroundPickerProps) {
+  const [activeCategory, setActiveCategory] = useState<BackgroundCategory>('simple');
+
+  // Filter backgrounds by active category
+  const filteredBackgrounds = STRIP_BACKGROUNDS.filter((bg) => bg.category === activeCategory);
+
+  // Check if value is a gradient (for proper CSS property)
+  const isGradient = (value: string) => value.includes('gradient');
+
   return (
     <div className="flex flex-col gap-3">
       <label className={`text-base font-semibold ${dark ? 'text-white' : 'text-cream-300'}`}>
         Background
       </label>
-      <div className="flex gap-3">
-        {STRIP_BACKGROUNDS.map((bg) => (
+
+      {/* Category tabs */}
+      <div className="flex gap-1">
+        {BACKGROUND_CATEGORIES.map((cat) => (
           <button
-            key={bg.name}
+            key={cat.id}
+            type="button"
+            onClick={() => setActiveCategory(cat.id)}
+            className={`
+              px-3 py-1.5 text-sm font-medium transition-all
+              ${
+                activeCategory === cat.id
+                  ? dark
+                    ? 'bg-white/20 text-white border-b-2 border-pink-400'
+                    : 'bg-blush-100 text-blush-400 border-b-2 border-blush-400'
+                  : dark
+                    ? 'bg-transparent text-white/60 hover:bg-white/10 hover:text-white/80'
+                    : 'bg-transparent text-cream-300 hover:bg-cream-100 hover:text-cream-400'
+              }
+            `}
+            aria-pressed={activeCategory === cat.id}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Background swatches grid */}
+      <div className="flex flex-wrap gap-3">
+        {filteredBackgrounds.map((bg) => (
+          <button
+            key={bg.id}
             type="button"
             title={bg.name}
             onClick={() => onColorChange(bg.value)}
@@ -55,7 +89,9 @@ export function BackgroundPicker({
                     : 'border-cream-200 hover:border-cream-300'
               }
             `}
-            style={{ backgroundColor: bg.value }}
+            style={
+              isGradient(bg.value) ? { background: bg.value } : { backgroundColor: bg.value }
+            }
             aria-label={`Select ${bg.name} background`}
             aria-pressed={selectedColor === bg.value}
           />
