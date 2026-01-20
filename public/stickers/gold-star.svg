@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Main star -->
+  <path d="M50 5 L61 35 L95 38 L70 58 L78 92 L50 75 L22 92 L30 58 L5 38 L39 35 Z"
+        fill="#FFD700"/>
+
+  <!-- Inner star shine -->
+  <path d="M50 20 L56 38 L75 40 L62 52 L66 72 L50 62 L34 72 L38 52 L25 40 L44 38 Z"
+        fill="#FFEB3B"/>
+
+  <!-- Highlight -->
+  <path d="M45 28 L48 35 L42 36 Z" fill="white" opacity="0.5"/>
+
+  <!-- Sparkles around -->
+  <circle cx="20" cy="20" r="2" fill="#FFF59D"/>
+  <circle cx="80" cy="15" r="1.5" fill="#FFF59D"/>
+  <circle cx="85" cy="75" r="2" fill="#FFF59D"/>
+  <circle cx="15" cy="70" r="1.5" fill="#FFF59D"/>
+</svg>
