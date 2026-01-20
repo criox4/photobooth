@@ -23,13 +23,13 @@ export function FontPicker({
   dark = false,
 }: FontPickerProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <h2
-        className={`text-lg font-semibold ${dark ? 'text-white' : 'text-cream-400'}`}
+        className={`text-sm font-semibold ${dark ? 'text-white' : 'text-cream-400'}`}
       >
         Caption Font
       </h2>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {CAPTION_FONTS.map((font) => {
           const isSelected = selectedFont === font.id;
           return (
@@ -37,14 +37,14 @@ export function FontPicker({
               key={font.id}
               onClick={() => onFontChange(font.id)}
               className={`
-                px-3 py-3 text-left transition-all duration-200
+                px-2 py-1.5 text-center transition-all duration-200
                 ${
                   dark
                     ? isSelected
-                      ? 'bg-pink-500/30 border-2 border-pink-400 ring-2 ring-pink-400/30'
+                      ? 'bg-pink-500/30 border-2 border-pink-400 ring-1 ring-pink-400/30'
                       : 'bg-white/5 border-2 border-white/10 hover:bg-white/10 hover:border-white/20'
                     : isSelected
-                      ? 'bg-blush-100 border-2 border-blush-300 ring-2 ring-blush-200'
+                      ? 'bg-blush-100 border-2 border-blush-300 ring-1 ring-blush-200'
                       : 'bg-white border-2 border-cream-200 hover:border-cream-300'
                 }
               `}
@@ -52,7 +52,7 @@ export function FontPicker({
               aria-label={`Select ${font.name} font`}
             >
               <span
-                className={`text-base ${dark ? 'text-white' : 'text-gray-900'}`}
+                className={`text-xs ${dark ? 'text-white' : 'text-gray-900'}`}
                 style={{ fontFamily: font.fontFamily }}
               >
                 {font.name}

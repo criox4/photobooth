@@ -32,11 +32,11 @@ export function BackgroundPicker({
   dark = false,
 }: BackgroundPickerProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex items-center gap-3">
       <label className={`text-sm font-medium ${dark ? 'text-white/80' : 'text-cream-300'}`}>
-        Strip Background
+        Background
       </label>
-      <div className="flex gap-2">
+      <div className="flex gap-1.5">
         {STRIP_BACKGROUNDS.map((bg) => (
           <button
             key={bg.name}
@@ -44,12 +44,12 @@ export function BackgroundPicker({
             title={bg.name}
             onClick={() => onColorChange(bg.value)}
             className={`
-              w-8 h-8 border-2 transition-all
+              w-7 h-7 border transition-all
               ${
                 selectedColor === bg.value
                   ? dark
-                    ? 'ring-2 ring-offset-2 ring-offset-transparent ring-pink-400 border-pink-400'
-                    : 'ring-2 ring-offset-2 ring-blush-300 border-blush-400'
+                    ? 'ring-1 ring-offset-1 ring-offset-transparent ring-pink-400 border-pink-400'
+                    : 'ring-1 ring-offset-1 ring-blush-300 border-blush-400'
                   : dark
                     ? 'border-white/30 hover:border-white/50'
                     : 'border-cream-200 hover:border-cream-300'

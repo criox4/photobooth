@@ -56,11 +56,11 @@ export function FilterCarousel({
   });
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-1.5">
       {/* Filter buttons row with swipe handling */}
       <div
         {...swipeHandlers}
-        className="flex items-center justify-center gap-3 py-2 px-4 cursor-grab active:cursor-grabbing"
+        className="flex items-center justify-center gap-2 py-1 px-2 cursor-grab active:cursor-grabbing"
       >
         {PHOTO_FILTER_PRESETS.map((preset, index) => (
           <FilterButton
@@ -70,12 +70,13 @@ export function FilterCarousel({
             onClick={() => onSelect(index)}
             samplePhoto={samplePhoto}
             dark={dark}
+            compact
           />
         ))}
       </div>
 
       {/* Swipe hint */}
-      <p className={`text-xs ${dark ? 'text-white/50' : 'text-studio-600'}`}>
+      <p className={`text-[10px] ${dark ? 'text-white/50' : 'text-studio-600'}`}>
         Swipe to change filter
       </p>
     </div>
