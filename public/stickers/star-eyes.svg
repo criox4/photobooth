@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Round face -->
+  <circle cx="50" cy="50" r="38" stroke="#333" stroke-width="2" fill="none"/>
+
+  <!-- Left star eye -->
+  <path d="M32 45 L35 38 L38 45 L45 45 L40 50 L42 57 L35 53 L28 57 L30 50 L25 45 Z"
+        stroke="#333" stroke-width="1.5" fill="none"/>
+
+  <!-- Right star eye -->
+  <path d="M62 45 L65 38 L68 45 L75 45 L70 50 L72 57 L65 53 L58 57 L60 50 L55 45 Z"
+        stroke="#333" stroke-width="1.5" fill="none"/>
+
+  <!-- Small smile -->
+  <path d="M40 68 Q50 76 60 68" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Left blush -->
+  <ellipse cx="25" cy="58" rx="6" ry="4" fill="#FFB5C5"/>
+
+  <!-- Right blush -->
+  <ellipse cx="75" cy="58" rx="6" ry="4" fill="#FFB5C5"/>
+</svg>

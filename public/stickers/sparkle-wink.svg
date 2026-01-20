@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Round face -->
+  <circle cx="50" cy="50" r="38" stroke="#333" stroke-width="2" fill="none"/>
+
+  <!-- Left winking eye (closed) -->
+  <path d="M30 48 Q35 43 40 48" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Right open eye -->
+  <circle cx="65" cy="45" r="4" stroke="#333" stroke-width="2" fill="#333"/>
+
+  <!-- Smile -->
+  <path d="M40 62 Q50 72 60 62" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Left blush -->
+  <ellipse cx="26" cy="56" rx="5" ry="3" fill="#FFB5C5"/>
+
+  <!-- Right blush -->
+  <ellipse cx="74" cy="56" rx="5" ry="3" fill="#FFB5C5"/>
+
+  <!-- Sparkle top right -->
+  <path d="M82 20 L84 15 L86 20 L91 22 L86 24 L84 29 L82 24 L77 22 Z"
+        stroke="#333" stroke-width="1" fill="none"/>
+
+  <!-- Sparkle top left -->
+  <path d="M18 28 L19 25 L20 28 L23 29 L20 30 L19 33 L18 30 L15 29 Z"
+        stroke="#333" stroke-width="1" fill="none"/>
+
+  <!-- Small sparkle right -->
+  <path d="M90 35 L91 33 L92 35 L94 36 L92 37 L91 39 L90 37 L88 36 Z"
+        stroke="#333" stroke-width="1" fill="none"/>
+</svg>
