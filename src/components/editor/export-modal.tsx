@@ -1,10 +1,15 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, type RefObject } from 'react';
 import { PhotostripPreview } from './photostrip-preview';
 import { type StripLayoutId } from '@/lib/strip-layouts';
 import { type CaptionStyle, DEFAULT_CAPTION_STYLE } from '@/lib/caption-styles';
-import { exportPhotostrip, type ExportFormat } from '@/lib/export-utils';
+import {
+  exportPhotostrip,
+  exportPhotostripWithStickers,
+  type ExportFormat,
+} from '@/lib/export-utils';
+import { type StickerCanvasRef } from './sticker-canvas';
 
 /**
  * Export state discriminated union
@@ -34,6 +39,8 @@ interface ExportModalProps {
   captionFontFamily: string;
   /** Caption style options */
   captionStyle: CaptionStyle;
+  /** Optional ref to sticker canvas for export */
+  stickerCanvasRef?: RefObject<StickerCanvasRef | null>;
 }
 
 /**
@@ -56,6 +63,7 @@ export function ExportModal({
   layout,
   captionFontFamily,
   captionStyle = DEFAULT_CAPTION_STYLE,
+  stickerCanvasRef,
 }: ExportModalProps) {
   const [format, setFormat] = useState<ExportFormat>('png');
   const [exportState, setExportState] = useState<ExportState>({ status: 'idle' });
@@ -94,18 +102,40 @@ export function ExportModal({
   const handleDownload = async () => {
     setExportState({ status: 'exporting' });
 
-    const result = await exportPhotostrip(
-      {
-        photos,
-        cssFilter,
-        backgroundColor,
-        caption,
-        captionFontFamily,
-        captionStyle,
-        layout,
-      },
-      format
-    );
+    // Base export options
+    const baseOptions = {
+      photos,
+      cssFilter,
+      backgroundColor,
+      caption,
+      captionFontFamily,
+      captionStyle,
+      layout,
+    };
+
+    // Check if we have stickers to include
+    let result: { success: true; filename: string } | { success: false; error: string };
+
+    if (stickerCanvasRef?.current) {
+      // Get sticker layer at high resolution (3x for 1200px export from ~400px preview)
+      const stickerDataUrl = stickerCanvasRef.current.toDataURL({ pixelRatio: 3 });
+
+      if (stickerDataUrl) {
+        result = await exportPhotostripWithStickers(
+          {
+            ...baseOptions,
+            stickerLayerDataUrl: stickerDataUrl,
+          },
+          format
+        );
+      } else {
+        // Sticker canvas exists but toDataURL failed, use regular export
+        result = await exportPhotostrip(baseOptions, format);
+      }
+    } else {
+      // No sticker canvas, use regular export
+      result = await exportPhotostrip(baseOptions, format);
+    }
 
     if (result.success) {
       setExportState({ status: 'success', filename: result.filename });
