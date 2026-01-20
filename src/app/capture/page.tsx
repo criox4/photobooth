@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import { StudioLayout } from '@/components/layout/studio-layout';
 import { useCamera } from '@/hooks/use-camera';
 import { useCaptureSequence } from '@/hooks/use-capture-sequence';
@@ -19,6 +20,8 @@ import { PhotoGrid } from '@/components/review/photo-grid';
 import { RetakeComparison } from '@/components/review/retake-comparison';
 
 export default function CapturePage() {
+  const router = useRouter();
+
   // Camera stream management
   const { videoRef, stream, state: cameraState, startCamera } = useCamera();
 
@@ -110,9 +113,10 @@ export default function CapturePage() {
 
   // Handle continue to editor
   const handleContinueToEditor = () => {
-    finishReview();
-    // For now, log to console (editor page doesn't exist yet)
-    console.log('Continuing to editor with photos:', photos);
+    // Store photos in sessionStorage for the editor page
+    sessionStorage.setItem('photobooth-photos', JSON.stringify(photos));
+    // Navigate to editor
+    router.push('/editor');
   };
 
   // Mute toggle button component
@@ -325,6 +329,12 @@ export default function CapturePage() {
                     className="px-6 py-3 rounded-2xl bg-white/10 text-white/80 font-medium shadow-lg hover:bg-white/20 transition-all duration-200 border border-white/10"
                   >
                     Start Over
+                  </button>
+                  <button
+                    onClick={handleContinueToEditor}
+                    className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-lg font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
+                  >
+                    Continue to Editor
                   </button>
                 </div>
               </div>
