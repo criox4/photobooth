@@ -2,7 +2,7 @@ export interface Sticker {
   id: string;
   name: string;
   src: string; // Path to SVG in public/
-  category: 'kawaii' | 'space';
+  category: 'kawaii' | 'space' | 'fun';
   defaultWidth: number; // Default width when placed (in pixels)
 }
 
@@ -49,6 +49,64 @@ export const STICKERS: Sticker[] = [
     src: '/stickers/camera-love.svg',
     category: 'kawaii',
     defaultWidth: 65,
+  },
+  {
+    id: 'cloud-happy',
+    name: 'Happy Cloud',
+    src: '/stickers/cloud-happy.svg',
+    category: 'kawaii',
+    defaultWidth: 70,
+  },
+
+  // Fun stickers
+  {
+    id: 'rainbow',
+    name: 'Rainbow',
+    src: '/stickers/rainbow.svg',
+    category: 'fun',
+    defaultWidth: 90,
+  },
+  {
+    id: 'big-heart',
+    name: 'Big Heart',
+    src: '/stickers/big-heart.svg',
+    category: 'fun',
+    defaultWidth: 60,
+  },
+  {
+    id: 'cool-sunglasses',
+    name: 'Cool Face',
+    src: '/stickers/cool-sunglasses.svg',
+    category: 'fun',
+    defaultWidth: 60,
+  },
+  {
+    id: 'party-popper',
+    name: 'Party Popper',
+    src: '/stickers/party-popper.svg',
+    category: 'fun',
+    defaultWidth: 65,
+  },
+  {
+    id: 'gold-star',
+    name: 'Gold Star',
+    src: '/stickers/gold-star.svg',
+    category: 'fun',
+    defaultWidth: 55,
+  },
+  {
+    id: 'laughing-tears',
+    name: 'Laughing',
+    src: '/stickers/laughing-tears.svg',
+    category: 'fun',
+    defaultWidth: 60,
+  },
+  {
+    id: 'sparkle-burst',
+    name: 'Sparkles',
+    src: '/stickers/sparkle-burst.svg',
+    category: 'fun',
+    defaultWidth: 70,
   },
 
   // Space stickers

@@ -12,6 +12,7 @@ type StickerCategory = Sticker['category'];
 
 const CATEGORIES: { id: StickerCategory; label: string }[] = [
   { id: 'kawaii', label: 'Kawaii' },
+  { id: 'fun', label: 'Fun' },
   { id: 'space', label: 'Space' },
 ];
 
