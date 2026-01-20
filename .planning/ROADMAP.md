@@ -2,7 +2,7 @@
 
 ## Overview
 
-This roadmap transforms a web-based photobooth concept into a fully functional application. The journey progresses from project foundation through camera capture, virtual ring light (the key differentiator), capture review, photostrip editing, export functionality, and finally mobile polish. Each phase delivers a verifiable, coherent capability that builds toward the core value: bringing the playful photobooth experience to anyone with a webcam.
+This roadmap transforms a web-based photobooth concept into a fully functional application. The journey progresses from project foundation through camera capture, virtual ring light (the key differentiator), capture review, photostrip editing, export functionality, and finally visual design overhaul. Each phase delivers a verifiable, coherent capability that builds toward the core value: bringing the playful photobooth experience to anyone with a webcam.
 
 ## Phases
 
@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 4: Capture Review** - Preview captured photos, retake any shot, smooth transitions
 - [x] **Phase 5: Photostrip Editor** - Photo filters and classic 2x6" strip layout assembly
 - [x] **Phase 6: Export System** - Download photostrip as PNG or JPG
-- [ ] **Phase 7: Mobile and Polish** - Responsive design and final UI refinements
+- [ ] **Phase 7: Visual Design Overhaul** - Space theme, neon accents, kawaii characters, and sticker overlays
 
 ## Phase Details
 
@@ -118,21 +118,31 @@ Plans:
 - [x] 06-01-PLAN.md — Canvas rendering utilities and download logic for all layouts
 - [x] 06-02-PLAN.md — Export modal component and editor page integration
 
-### Phase 7: Mobile and Polish
-**Goal**: Application works beautifully on mobile devices with touch-optimized interactions
+### Phase 7: Visual Design Overhaul
+**Goal**: Transform the app from Pinterest pastels to a vibrant space-inspired aesthetic with sticker overlays
 **Depends on**: Phase 6
 **Requirements**: UIUX-01
 **Success Criteria** (what must be TRUE):
-  1. App displays correctly on mobile screens (iPhone, Android)
-  2. Camera capture works on mobile browsers (especially iOS Safari)
-  3. Touch interactions are responsive and intuitive
-  4. All buttons and controls are appropriately sized for touch
-  5. No horizontal scrolling on any screen size
-**Plans**: TBD
+  1. Dark space background with static stars visible on all pages
+  2. Neon accent colors (pink, cyan, orange, yellow) used throughout UI
+  3. Playful display font (DynaPuff) used for headings
+  4. Kawaii characters appear in empty/loading states
+  5. Space-themed photostrip backgrounds available alongside simple options
+  6. Users can add stickers to their photostrips via drag-and-drop
+  7. Stickers export correctly with the final image
+**Plans**: 10 plans
 
 Plans:
-- [ ] 07-01: TBD
-- [ ] 07-02: TBD
+- [ ] 07-01-PLAN.md — Theme foundation: neon colors, DynaPuff font, star background component
+- [ ] 07-02-PLAN.md — Kawaii character component and SVG sticker/illustration assets
+- [ ] 07-03-PLAN.md — Extended strip backgrounds with space themes and category picker
+- [ ] 07-04-PLAN.md — Neon button and empty state components
+- [ ] 07-05-PLAN.md — Sticker system: react-konva setup, useStickers hook, DraggableSticker
+- [ ] 07-06-PLAN.md — StickerCanvas overlay and StickerPicker panel
+- [ ] 07-07-PLAN.md — Export integration with sticker layer compositing
+- [ ] 07-08-PLAN.md — Home page redesign with space theme
+- [ ] 07-09-PLAN.md — Editor page sticker integration and star background
+- [ ] 07-10-PLAN.md — Capture page space theme and neon styling
 
 ## Progress
 
@@ -147,7 +157,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 4. Capture Review | 3/3 | Complete | 2026-01-20 |
 | 5. Photostrip Editor | 3/3 | Complete | 2026-01-20 |
 | 6. Export System | 2/2 | Complete | 2026-01-20 |
-| 7. Mobile and Polish | 0/2 | Not started | - |
+| 7. Visual Design Overhaul | 0/10 | Planned | - |
 
 ---
 *Roadmap created: 2025-01-19*
@@ -157,4 +167,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 *Phase 4 planned: 2026-01-20*
 *Phase 5 planned: 2026-01-20*
 *Phase 6 planned: 2026-01-20*
+*Phase 7 planned: 2026-01-21*
 *Coverage: 12/12 v1 requirements mapped*
