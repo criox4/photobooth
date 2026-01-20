@@ -15,6 +15,7 @@ import { type StripLayoutId } from '@/lib/strip-layouts';
 import { getCaptionFontById, type CaptionFontId } from '@/lib/caption-fonts';
 import { type CaptionStyle, DEFAULT_CAPTION_STYLE } from '@/lib/caption-styles';
 import { PreviewModal } from '@/components/editor/preview-modal';
+import { ExportModal } from '@/components/editor/export-modal';
 
 /**
  * Loading fallback for the editor page
@@ -44,6 +45,7 @@ function EditorContent() {
   const [captionStyle, setCaptionStyle] = useState<CaptionStyle>(DEFAULT_CAPTION_STYLE);
   const [isLoading, setIsLoading] = useState(true);
   const [showFullPreview, setShowFullPreview] = useState(false);
+  const [showExportModal, setShowExportModal] = useState(false);
 
   const searchParams = useSearchParams();
 
@@ -80,17 +82,9 @@ function EditorContent() {
     setIsLoading(false);
   }, [searchParams]);
 
-  // Handle continue to download (placeholder for Phase 6)
+  // Handle continue to download - opens export modal
   const handleContinueToDownload = () => {
-    console.log('Continuing to download with:', {
-      photos,
-      filter: PHOTO_FILTER_PRESETS[selectedFilterIndex],
-      backgroundColor,
-      caption,
-      layout: selectedLayout,
-      font: selectedFont,
-      captionStyle,
-    });
+    setShowExportModal(true);
   };
 
   // Get the font family for the selected font
@@ -289,6 +283,19 @@ function EditorContent() {
       <PreviewModal
         isOpen={showFullPreview}
         onClose={() => setShowFullPreview(false)}
+        photos={photos}
+        cssFilter={currentFilter}
+        backgroundColor={backgroundColor}
+        caption={caption}
+        layout={selectedLayout}
+        captionFontFamily={captionFontFamily}
+        captionStyle={captionStyle}
+      />
+
+      {/* Export modal */}
+      <ExportModal
+        isOpen={showExportModal}
+        onClose={() => setShowExportModal(false)}
         photos={photos}
         cssFilter={currentFilter}
         backgroundColor={backgroundColor}
