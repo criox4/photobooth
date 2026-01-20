@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Popper cone -->
+  <path d="M20 90 L45 50 L55 55 L25 95 Z" fill="#FF9800"/>
+  <path d="M22 88 L43 52 L50 56 L27 92 Z" fill="#FFB74D"/>
+
+  <!-- Confetti burst -->
+  <circle cx="55" cy="35" r="5" fill="#FF1493"/>
+  <circle cx="70" cy="25" r="4" fill="#00BCD4"/>
+  <circle cx="60" cy="15" r="3" fill="#FFEB3B"/>
+  <circle cx="80" cy="40" r="4" fill="#9C27B0"/>
+  <circle cx="45" cy="20" r="3" fill="#4CAF50"/>
+  <circle cx="75" cy="55" r="3" fill="#FF5722"/>
+
+  <!-- Stars -->
+  <path d="M65 45 L67 40 L69 45 L74 45 L70 48 L72 53 L67 50 L62 53 L64 48 L60 45 Z" fill="#FFD700"/>
+  <path d="M50 30 L51 27 L52 30 L55 30 L53 32 L54 35 L51 33 L48 35 L49 32 L47 30 Z" fill="#FFD700"/>
+
+  <!-- Streamers -->
+  <path d="M55 50 Q70 45 85 60" stroke="#FF1493" stroke-width="2" fill="none"/>
+  <path d="M50 45 Q60 30 75 35" stroke="#00BCD4" stroke-width="2" fill="none"/>
+  <path d="M48 40 Q55 25 45 15" stroke="#4CAF50" stroke-width="2" fill="none"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Central sparkle -->
+  <path d="M50 10 L55 40 L85 45 L55 50 L60 80 L50 55 L15 60 L45 50 L40 20 L50 45 Z"
+        fill="#FFD700"/>
+
+  <!-- Small surrounding sparkles -->
+  <path d="M20 20 L23 28 L30 25 L25 30 L28 38 L22 33 L15 35 L18 28 L12 25 L20 25 Z" fill="#FF69B4"/>
+  <path d="M80 15 L82 22 L88 20 L84 25 L87 32 L82 28 L76 30 L78 24 L73 22 L80 22 Z" fill="#00BCD4"/>
+  <path d="M75 70 L77 76 L82 74 L79 78 L81 84 L77 81 L72 83 L74 78 L70 76 L75 76 Z" fill="#9C27B0"/>
+  <path d="M15 75 L17 80 L22 78 L19 82 L21 87 L17 84 L13 86 L15 81 L11 79 L15 79 Z" fill="#4CAF50"/>
+
+  <!-- Extra dots -->
+  <circle cx="35" cy="15" r="3" fill="#FF9800"/>
+  <circle cx="85" cy="50" r="2" fill="#E91E63"/>
+  <circle cx="10" cy="50" r="2" fill="#2196F3"/>
+</svg>

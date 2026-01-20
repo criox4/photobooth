@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Rainbow arcs -->
+  <path d="M10 55 Q10 10 50 10 Q90 10 90 55" fill="none" stroke="#FF6B6B" stroke-width="6"/>
+  <path d="M16 55 Q16 16 50 16 Q84 16 84 55" fill="none" stroke="#FFD93D" stroke-width="6"/>
+  <path d="M22 55 Q22 22 50 22 Q78 22 78 55" fill="none" stroke="#6BCB77" stroke-width="6"/>
+  <path d="M28 55 Q28 28 50 28 Q72 28 72 55" fill="none" stroke="#4D96FF" stroke-width="6"/>
+  <path d="M34 55 Q34 34 50 34 Q66 34 66 55" fill="none" stroke="#9B59B6" stroke-width="6"/>
+
+  <!-- Clouds -->
+  <ellipse cx="15" cy="52" rx="12" ry="8" fill="white"/>
+  <ellipse cx="8" cy="55" rx="8" ry="6" fill="white"/>
+  <ellipse cx="22" cy="55" rx="8" ry="6" fill="white"/>
+
+  <ellipse cx="85" cy="52" rx="12" ry="8" fill="white"/>
+  <ellipse cx="78" cy="55" rx="8" ry="6" fill="white"/>
+  <ellipse cx="92" cy="55" rx="8" ry="6" fill="white"/>
+</svg>

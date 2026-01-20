@@ -1,20 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-  <!-- Hand palm -->
-  <path d="M35 85 Q25 85 22 70 L22 55 Q22 48 28 48 L32 48 L32 35 Q32 30 37 30 Q42 30 42 35 L42 48 L48 48 L48 20 Q48 15 53 15 Q58 15 58 20 L58 48 L64 48 L64 25 Q64 20 69 20 Q74 20 74 25 L74 55 Q74 58 75 60 Q80 55 85 60 Q82 70 75 78 Q68 88 55 88 L35 85 Z"
-        stroke="#333" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hand background -->
+  <ellipse cx="50" cy="55" rx="28" ry="35" fill="#FFCC80"/>
 
-  <!-- Folded ring finger -->
-  <path d="M32 55 L32 62 Q32 67 37 67" stroke="#333" stroke-width="1.5" fill="none"/>
+  <!-- Palm -->
+  <rect x="35" y="60" width="30" height="25" rx="5" fill="#FFCC80"/>
 
-  <!-- Folded pinky -->
-  <path d="M25 55 L25 58 Q25 63 30 65" stroke="#333" stroke-width="1.5" fill="none"/>
+  <!-- Peace fingers (V shape) -->
+  <rect x="38" y="15" width="10" height="50" rx="5" fill="#FFCC80"/>
+  <rect x="52" y="15" width="10" height="50" rx="5" fill="#FFCC80"/>
 
-  <!-- Small kawaii face on palm -->
-  <circle cx="50" cy="60" r="3" stroke="#333" stroke-width="1" fill="#333"/>
-  <circle cx="60" cy="60" r="3" stroke="#333" stroke-width="1" fill="#333"/>
-  <path d="M52 68 Q55 72 58 68" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- Folded fingers -->
+  <ellipse cx="30" cy="55" rx="8" ry="12" fill="#FFB74D"/>
+  <ellipse cx="70" cy="55" rx="8" ry="12" fill="#FFB74D"/>
+
+  <!-- Little kawaii face on palm -->
+  <circle cx="43" cy="72" r="2" fill="#333"/>
+  <circle cx="57" cy="72" r="2" fill="#333"/>
+  <path d="M47 78 Q50 82 53 78" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
 
   <!-- Blush on palm -->
-  <ellipse cx="45" cy="66" rx="3" ry="2" fill="#FFB5C5"/>
-  <ellipse cx="65" cy="66" rx="3" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="38" cy="76" rx="4" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="62" cy="76" rx="4" ry="2" fill="#FFB5C5"/>
 </svg>
