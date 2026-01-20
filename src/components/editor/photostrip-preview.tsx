@@ -3,14 +3,14 @@
 /**
  * PhotostripPreview Component
  *
- * Displays 4 photos in a vertical 2x6" strip layout with Polaroid-style frames.
+ * Displays 4 photos in a classic vertical photobooth strip layout.
  * Features:
- * - Classic vertical stack arrangement
- * - White Polaroid borders (larger at bottom like instant film)
- * - Background color customization
+ * - Photos stacked vertically with minimal gaps
+ * - Thin decorative border around each photo (not thick Polaroid style)
+ * - Background color customization (wraps entire strip)
  * - CSS filter applied to all photos with smooth transition
  * - Staggered slide-in animation
- * - Optional caption at bottom
+ * - Caption at bottom of entire strip only
  */
 
 interface PhotostripPreviewProps {
@@ -32,42 +32,50 @@ export function PhotostripPreview({
 }: PhotostripPreviewProps) {
   return (
     <div
-      className="flex flex-col gap-2 p-2"
+      className="flex flex-col"
       style={{
         backgroundColor,
         aspectRatio: '1 / 3',
         boxShadow: 'var(--shadow-elevated)',
+        // Padding around the entire strip (colored background shows through)
+        padding: '12px',
       }}
     >
-      {/* Photo frames */}
-      {photos.map((photo, index) => (
-        <div
-          key={index}
-          className="flex-1 bg-white animate-fly-in"
-          style={{
-            // Polaroid padding: sides 8px, top 8px, bottom 32px (larger like instant film)
-            padding: '8px 8px 32px 8px',
-            boxShadow: 'var(--shadow-soft)',
-            animationDelay: `${index * 100}ms`,
-            animationFillMode: 'backwards',
-          }}
-        >
-          <img
-            src={photo}
-            alt={`Photo ${index + 1}`}
-            className="h-full w-full object-cover"
+      {/* Photos container - stacked with minimal gap */}
+      <div className="flex flex-col gap-1 flex-1">
+        {photos.map((photo, index) => (
+          <div
+            key={index}
+            className="flex-1 relative animate-fly-in"
             style={{
-              filter: cssFilter,
-              transition: 'filter 300ms ease-out',
+              animationDelay: `${index * 100}ms`,
+              animationFillMode: 'backwards',
             }}
-          />
-        </div>
-      ))}
+          >
+            {/* Thin decorative border around photo */}
+            <div
+              className="absolute inset-0"
+              style={{
+                border: '1px solid rgba(0, 0, 0, 0.1)',
+              }}
+            />
+            <img
+              src={photo}
+              alt={`Photo ${index + 1}`}
+              className="h-full w-full object-cover"
+              style={{
+                filter: cssFilter,
+                transition: 'filter 300ms ease-out',
+              }}
+            />
+          </div>
+        ))}
+      </div>
 
-      {/* Caption */}
+      {/* Caption - only at bottom of entire strip */}
       {caption && caption.trim() !== '' && (
         <div
-          className="text-center text-sm py-2 animate-fly-in"
+          className="text-center text-sm pt-2 animate-fly-in"
           style={{
             color: 'var(--color-studio-700)',
             fontFamily: 'var(--font-sans)',
