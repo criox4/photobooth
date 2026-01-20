@@ -36,6 +36,8 @@ interface PhotostripPreviewProps {
   captionStyle?: CaptionStyle;
   /** Fixed width for the strip - useful for consistent sizing in containers */
   fixedWidth?: number;
+  /** Fill available height - width will be calculated from aspect ratio */
+  fillHeight?: boolean;
 }
 
 export function PhotostripPreview({
@@ -47,6 +49,7 @@ export function PhotostripPreview({
   captionFontFamily = 'var(--font-geist-sans)',
   captionStyle = DEFAULT_CAPTION_STYLE,
   fixedWidth,
+  fillHeight = false,
 }: PhotostripPreviewProps) {
   const layoutConfig = getLayoutById(layout);
   const aspectRatio = layoutConfig?.aspectRatio || '1 / 3';
@@ -79,7 +82,7 @@ export function PhotostripPreview({
 
   return (
     <div
-      className="flex flex-col"
+      className={`flex flex-col ${fillHeight ? 'h-full' : ''}`}
       style={{
         backgroundColor,
         aspectRatio,

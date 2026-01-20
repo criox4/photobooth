@@ -167,29 +167,20 @@ function EditorContent() {
           {/* Left: Photostrip Preview - fixed height container */}
           <div className="lg:w-[420px] xl:w-[480px] shrink-0 flex justify-center lg:sticky lg:top-10">
             <div className="relative w-full">
-              {/* Fixed-size preview container with scaled strip */}
+              {/* Fixed-size preview container - strip fills height */}
               <div
-                className="h-[500px] flex items-center justify-center overflow-hidden bg-black/20 rounded-xl p-4"
+                className="h-[550px] flex items-center justify-center overflow-hidden bg-black/20 rounded-xl p-6"
               >
-                {/* Use CSS transform to scale strip to fit container */}
-                <div
-                  className="flex-shrink-0 origin-center"
-                  style={{
-                    // Scale down if needed - 160px width fits well in container
-                    // The strip will maintain aspect ratio
-                  }}
-                >
-                  <PhotostripPreview
-                    photos={photos}
-                    cssFilter={currentFilter}
-                    backgroundColor={backgroundColor}
-                    caption={caption}
-                    layout={selectedLayout}
-                    captionFontFamily={captionFontFamily}
-                    captionStyle={captionStyle}
-                    fixedWidth={160}
-                  />
-                </div>
+                <PhotostripPreview
+                  photos={photos}
+                  cssFilter={currentFilter}
+                  backgroundColor={backgroundColor}
+                  caption={caption}
+                  layout={selectedLayout}
+                  captionFontFamily={captionFontFamily}
+                  captionStyle={captionStyle}
+                  fillHeight
+                />
               </div>
 
               {/* Expand button */}
