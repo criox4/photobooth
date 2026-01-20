@@ -10,17 +10,17 @@ See: .planning/PROJECT.md (updated 2025-01-19)
 ## Current Position
 
 Phase: 7 of 7 (Visual Design Overhaul)
-Plan: 6 of 10 in current phase
+Plan: 8 of 10 in current phase
 Status: In progress
-Last activity: 2026-01-21 - Completed 07-06-PLAN.md (sticker canvas & picker)
+Last activity: 2026-01-21 - Completed 07-08-PLAN.md (home page redesign)
 
-Progress: [█████████████████░░░] 85% (23/27 total plans)
+Progress: [██████████████████░░] 89% (24/27 total plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 23
-- Average duration: 4.8 min
+- Total plans completed: 24
+- Average duration: 4.6 min
 - Total execution time: 1.9 hours
 
 **By Phase:**
@@ -33,11 +33,11 @@ Progress: [█████████████████░░░] 85% (23
 | 4-Capture Review | 3/3 | 10 min | 3.3 min |
 | 5-Photostrip Editor | 3/3 | 49 min | 16.3 min |
 | 6-Export System | 2/2 | 10 min | 5 min |
-| 7-Visual Design Overhaul | 6/10 | 16 min | 2.7 min |
+| 7-Visual Design Overhaul | 8/10 | 17 min | 2.1 min |
 
 **Recent Trend:**
-- Last 5 plans: 07-02 (3 min), 07-03 (3 min), 07-04 (3 min), 07-05 (2 min), 07-06 (3 min)
-- Trend: Phase 7 progressing well - sticker canvas & picker complete
+- Last 5 plans: 07-04 (3 min), 07-05 (2 min), 07-06 (3 min), 07-08 (1 min)
+- Trend: Phase 7 progressing well - home page redesign complete
 
 *Updated after each plan completion*
 
@@ -121,6 +121,9 @@ Recent decisions affecting current work:
 | Keyboard delete only (no visual button) | Simpler implementation, parent can add delete button if needed | 07-06 |
 | forwardRef with useImperativeHandle | Required for export integration (toDataURL access) | 07-06 |
 | Touch-action none for mobile drag | Prevents scroll interference during sticker drag | 07-06 |
+| Hero-centered layout over feature grid | Focused first impression with single CTA | 07-08 |
+| Excited kawaii expression for mascot | Playful energy matches app personality | 07-08 |
+| Rainbow NeonButton for CTA | Maximum visual impact for primary action | 07-08 |
 
 ### Patterns Established
 
@@ -198,6 +201,8 @@ Recent decisions affecting current work:
 | Konva deselect pattern | Check e.target === e.target.getStage() for background click | 07-06 |
 | Keyboard handler cleanup | useEffect with window.removeEventListener on unmount | 07-06 |
 | StickerPicker grid | 3 columns, 60x60 buttons with hover scale-110 | 07-06 |
+| Neon text glow | text-shadow with multiple oklch layers for glow | 07-08 |
+| Centered hero layout | flex column with min-h-[80vh] for vertical centering | 07-08 |
 
 ### Pending Todos
 
@@ -210,8 +215,8 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-21
-Stopped at: Completed 07-06-PLAN.md (sticker canvas & picker)
+Stopped at: Completed 07-08-PLAN.md (home page redesign)
 Resume file: None
 
 ---
-*Next step: 07-07-PLAN.md - Continue Phase 7 visual design overhaul*
+*Next step: 07-09-PLAN.md - Continue Phase 7 visual design overhaul*
