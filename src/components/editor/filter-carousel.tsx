@@ -25,12 +25,15 @@ interface FilterCarouselProps {
   onSelect: (index: number) => void;
   /** Photo URL for filter thumbnails */
   samplePhoto: string;
+  /** Use dark theme styling */
+  dark?: boolean;
 }
 
 export function FilterCarousel({
   selectedIndex,
   onSelect,
   samplePhoto,
+  dark = false,
 }: FilterCarouselProps) {
   const totalFilters = PHOTO_FILTER_PRESETS.length;
 
@@ -66,15 +69,13 @@ export function FilterCarousel({
             isSelected={index === selectedIndex}
             onClick={() => onSelect(index)}
             samplePhoto={samplePhoto}
+            dark={dark}
           />
         ))}
       </div>
 
       {/* Swipe hint */}
-      <p
-        className="text-xs"
-        style={{ color: 'var(--color-studio-600)' }}
-      >
+      <p className={`text-xs ${dark ? 'text-white/50' : 'text-studio-600'}`}>
         Swipe to change filter
       </p>
     </div>

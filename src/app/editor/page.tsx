@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { BaseLayout } from '@/components/layout/base-layout';
 import { PhotostripPreview } from '@/components/editor/photostrip-preview';
 import { FilterCarousel } from '@/components/editor/filter-carousel';
 import { BackgroundPicker, STRIP_BACKGROUNDS } from '@/components/editor/background-picker';
@@ -70,33 +69,35 @@ export default function EditorPage() {
   // Loading state
   if (isLoading) {
     return (
-      <BaseLayout>
-        <div className="flex items-center justify-center min-h-[60vh]">
-          <p className="text-lg text-studio-600">Loading photos...</p>
-        </div>
-      </BaseLayout>
+      <div
+        className="min-h-screen flex items-center justify-center p-8"
+        style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
+      >
+        <p className="text-lg text-white/60">Loading photos...</p>
+      </div>
     );
   }
 
   // No photos state
   if (photos.length === 0) {
     return (
-      <BaseLayout>
-        <div className="flex flex-col items-center justify-center min-h-[60vh] gap-6">
-          <div className="text-center space-y-2">
-            <h1 className="text-2xl font-bold text-studio-800">No Photos Found</h1>
-            <p className="text-studio-600">
-              Take some photos first to create your photostrip.
-            </p>
-          </div>
-          <Link
-            href="/capture"
-            className="px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
-          >
-            Go to Capture
-          </Link>
+      <div
+        className="min-h-screen flex flex-col items-center justify-center gap-6 p-8"
+        style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
+      >
+        <div className="text-center space-y-2">
+          <h1 className="text-2xl font-bold text-white">No Photos Found</h1>
+          <p className="text-white/60">
+            Take some photos first to create your photostrip.
+          </p>
         </div>
-      </BaseLayout>
+        <Link
+          href="/capture"
+          className="px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
+        >
+          Go to Capture
+        </Link>
+      </div>
     );
   }
 
@@ -104,81 +105,112 @@ export default function EditorPage() {
   const currentFilter = PHOTO_FILTER_PRESETS[selectedFilterIndex].cssFilter;
 
   return (
-    <BaseLayout>
-      <div className="space-y-6">
-        {/* Header */}
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-studio-800">
-            Edit Your Photostrip
-          </h1>
-          <p className="text-studio-600 mt-1">
-            Apply filters, change layout, and add a caption
-          </p>
-        </div>
+    <div
+      className="min-h-screen relative flex items-center justify-center p-8"
+      style={{ backgroundColor: 'oklch(0.12 0.02 280)' }}
+    >
+      {/* Exit button - top left corner */}
+      <Link
+        href="/capture"
+        className="fixed top-8 left-8 z-50 flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/80 hover:text-white hover:bg-white/20 transition-all duration-200 shadow-lg"
+        aria-label="Exit editor"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="w-5 h-5"
+        >
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span className="text-base font-medium">Back</span>
+      </Link>
 
-        {/* Main content - two columns on desktop */}
-        <div className="flex flex-col lg:flex-row gap-8 items-start">
-          {/* Left: Photostrip Preview */}
-          <div className="flex-1 flex justify-center lg:justify-end w-full">
-            <div className="w-full max-w-xs">
-              <PhotostripPreview
-                photos={photos}
-                cssFilter={currentFilter}
-                backgroundColor={backgroundColor}
-                caption={caption}
-                layout={selectedLayout}
-              />
-            </div>
+      {/* Main content */}
+      <main className="relative z-10 w-full max-w-6xl mx-auto">
+        <div className="space-y-6">
+          {/* Header */}
+          <div className="text-center">
+            <h1 className="text-3xl font-bold text-white">
+              Edit Your Photostrip
+            </h1>
+            <p className="text-white/50 mt-1">
+              Apply filters, change layout, and add a caption
+            </p>
           </div>
 
-          {/* Right: Controls Panel */}
-          <div className="flex-1 w-full space-y-6">
-            {/* Layout Picker */}
-            <div className="bg-white/50 backdrop-blur-sm p-4 rounded-2xl shadow-soft">
-              <LayoutPicker
-                selectedLayout={selectedLayout}
-                onLayoutChange={setSelectedLayout}
-              />
+          {/* Main content - two columns on desktop */}
+          <div className="flex flex-col lg:flex-row gap-8 items-start">
+            {/* Left: Photostrip Preview */}
+            <div className="flex-1 flex justify-center lg:justify-end w-full">
+              <div className="w-full max-w-xs">
+                <PhotostripPreview
+                  photos={photos}
+                  cssFilter={currentFilter}
+                  backgroundColor={backgroundColor}
+                  caption={caption}
+                  layout={selectedLayout}
+                />
+              </div>
             </div>
 
-            {/* Filter Carousel */}
-            <div className="bg-white/50 backdrop-blur-sm p-4 rounded-2xl shadow-soft">
-              <h2 className="text-lg font-semibold text-studio-800 mb-3">
-                Filter
-              </h2>
-              <FilterCarousel
-                selectedIndex={selectedFilterIndex}
-                onSelect={setSelectedFilterIndex}
-                samplePhoto={photos[0]}
-              />
-            </div>
+            {/* Right: Controls Panel */}
+            <div className="flex-1 w-full space-y-6">
+              {/* Layout Picker */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <LayoutPicker
+                  selectedLayout={selectedLayout}
+                  onLayoutChange={setSelectedLayout}
+                  dark
+                />
+              </div>
 
-            {/* Background Picker */}
-            <div className="bg-white/50 backdrop-blur-sm p-4 rounded-2xl shadow-soft">
-              <BackgroundPicker
-                selectedColor={backgroundColor}
-                onColorChange={setBackgroundColor}
-              />
-            </div>
+              {/* Filter Carousel */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <h2 className="text-lg font-semibold text-white mb-3">
+                  Filter
+                </h2>
+                <FilterCarousel
+                  selectedIndex={selectedFilterIndex}
+                  onSelect={setSelectedFilterIndex}
+                  samplePhoto={photos[0]}
+                  dark
+                />
+              </div>
 
-            {/* Caption Input */}
-            <div className="bg-white/50 backdrop-blur-sm p-4 rounded-2xl shadow-soft">
-              <CaptionInput
-                value={caption}
-                onChange={setCaption}
-              />
-            </div>
+              {/* Background Picker */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <BackgroundPicker
+                  selectedColor={backgroundColor}
+                  onColorChange={setBackgroundColor}
+                  dark
+                />
+              </div>
 
-            {/* Continue Button */}
-            <button
-              onClick={handleContinueToDownload}
-              className="w-full px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-lg font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
-            >
-              Continue to Download
-            </button>
+              {/* Caption Input */}
+              <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                <CaptionInput
+                  value={caption}
+                  onChange={setCaption}
+                  dark
+                />
+              </div>
+
+              {/* Continue Button */}
+              <button
+                onClick={handleContinueToDownload}
+                className="w-full px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-lg font-semibold shadow-lg hover:shadow-pink-500/25 hover:scale-105 transition-all duration-200"
+              >
+                Continue to Download
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </BaseLayout>
+      </main>
+    </div>
   );
 }

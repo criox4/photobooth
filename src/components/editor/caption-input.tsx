@@ -9,6 +9,8 @@ interface CaptionInputProps {
   placeholder?: string;
   /** Maximum character length */
   maxLength?: number;
+  /** Use dark theme styling */
+  dark?: boolean;
 }
 
 /**
@@ -23,12 +25,13 @@ export function CaptionInput({
   onChange,
   placeholder = 'Add a caption...',
   maxLength = 50,
+  dark = false,
 }: CaptionInputProps) {
   return (
     <div className="flex flex-col gap-1">
       <label
         htmlFor="caption-input"
-        className="text-sm font-medium text-cream-300"
+        className={`text-sm font-medium ${dark ? 'text-white/80' : 'text-cream-300'}`}
       >
         Caption
       </label>
@@ -39,19 +42,21 @@ export function CaptionInput({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         maxLength={maxLength}
-        className="
+        className={`
           w-full px-3 py-2
-          border-2 border-cream-200
-          bg-white text-gray-900
           font-sans
-          focus:outline-none focus:border-blush-300 focus:ring-2 focus:ring-blush-200
           transition-colors
-        "
+          ${
+            dark
+              ? 'bg-white/10 border-2 border-white/20 text-white placeholder:text-white/40 focus:outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30'
+              : 'bg-white border-2 border-cream-200 text-gray-900 focus:outline-none focus:border-blush-300 focus:ring-2 focus:ring-blush-200'
+          }
+        `}
         aria-describedby="caption-count"
       />
       <span
         id="caption-count"
-        className="text-xs text-cream-300 text-right"
+        className={`text-xs text-right ${dark ? 'text-white/50' : 'text-cream-300'}`}
         aria-live="polite"
       >
         {value.length}/{maxLength}
