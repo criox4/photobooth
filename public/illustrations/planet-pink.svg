@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Pink planet gradient -->
+    <linearGradient id="pinkPlanetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B9D"/>
+      <stop offset="50%" style="stop-color:#E75A8D"/>
+      <stop offset="100%" style="stop-color:#C44D7A"/>
+    </linearGradient>
+    <!-- Ring gradient -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFB5C5;stop-opacity:0.3"/>
+      <stop offset="50%" style="stop-color:#FF9AB8;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#FFB5C5;stop-opacity:0.3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Small stars around -->
+  <circle cx="15" cy="20" r="1.5" fill="#FFE566"/>
+  <circle cx="85" cy="15" r="1" fill="#FFE566"/>
+  <circle cx="10" cy="75" r="1.2" fill="#FFE566"/>
+  <circle cx="90" cy="80" r="1.5" fill="#FFE566"/>
+  <circle cx="25" cy="10" r="0.8" fill="#6BE6E6"/>
+
+  <!-- Planet ring (back part) - draw first so it's behind planet -->
+  <ellipse cx="50" cy="50" rx="42" ry="10"
+           fill="none" stroke="url(#ringGrad)" stroke-width="4"
+           stroke-dasharray="0,66,66,0"
+           transform="rotate(-15 50 50)"/>
+
+  <!-- Planet body -->
+  <circle cx="50" cy="50" r="25" fill="url(#pinkPlanetGrad)"/>
+
+  <!-- Planet highlight -->
+  <ellipse cx="42" cy="42" rx="8" ry="6" fill="rgba(255,255,255,0.3)"/>
+
+  <!-- Planet surface detail -->
+  <path d="M35 55 Q50 52 60 58" stroke="rgba(0,0,0,0.15)" stroke-width="2" fill="none"/>
+  <path d="M30 45 Q40 48 45 42" stroke="rgba(0,0,0,0.1)" stroke-width="1.5" fill="none"/>
+
+  <!-- Planet ring (front part) - draw last so it's in front -->
+  <ellipse cx="50" cy="50" rx="42" ry="10"
+           fill="none" stroke="url(#ringGrad)" stroke-width="4"
+           stroke-dasharray="66,66,0,0"
+           transform="rotate(-15 50 50)"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Cyan planet gradient -->
+    <linearGradient id="cyanPlanetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8AEAEA"/>
+      <stop offset="50%" style="stop-color:#6BE6E6"/>
+      <stop offset="100%" style="stop-color:#4DCCCC"/>
+    </linearGradient>
+    <!-- Band gradient -->
+    <linearGradient id="bandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4DCCCC"/>
+      <stop offset="50%" style="stop-color:#3BB8B8"/>
+      <stop offset="100%" style="stop-color:#4DCCCC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Orbit ring -->
+  <ellipse cx="50" cy="50" rx="45" ry="12"
+           fill="none" stroke="rgba(107,230,230,0.3)" stroke-width="1.5"
+           stroke-dasharray="4,4"
+           transform="rotate(-20 50 50)"/>
+
+  <!-- Small orbiting moon -->
+  <circle cx="92" cy="42" r="4" fill="#FFE566"/>
+
+  <!-- Planet body -->
+  <circle cx="50" cy="50" r="28" fill="url(#cyanPlanetGrad)"/>
+
+  <!-- Jupiter-like horizontal bands -->
+  <path d="M23 45 Q50 42 77 45" stroke="url(#bandGrad)" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M24 52 Q50 55 76 52" stroke="url(#bandGrad)" stroke-width="4" fill="none" opacity="0.5"/>
+  <path d="M26 60 Q50 62 74 60" stroke="url(#bandGrad)" stroke-width="2.5" fill="none" opacity="0.4"/>
+  <path d="M28 38 Q50 36 72 38" stroke="url(#bandGrad)" stroke-width="2" fill="none" opacity="0.3"/>
+
+  <!-- Planet highlight -->
+  <ellipse cx="40" cy="38" rx="10" ry="7" fill="rgba(255,255,255,0.25)"/>
+
+  <!-- Small spot (like Jupiter's storm) -->
+  <ellipse cx="58" cy="55" rx="5" ry="3" fill="rgba(255,255,255,0.15)"/>
+</svg>

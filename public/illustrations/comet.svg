@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Comet head gradient -->
+    <radialGradient id="cometHeadGrad" cx="30%" cy="30%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="40%" style="stop-color:#8AEAEA"/>
+      <stop offset="100%" style="stop-color:#6BE6E6"/>
+    </radialGradient>
+    <!-- Tail gradient -->
+    <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6BE6E6"/>
+      <stop offset="30%" style="stop-color:#FFE566"/>
+      <stop offset="70%" style="stop-color:#FFEF99"/>
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0"/>
+    </linearGradient>
+    <!-- Inner tail gradient -->
+    <linearGradient id="innerTailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="50%" style="stop-color:#FFE566"/>
+      <stop offset="100%" style="stop-color:#FFE566;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer tail (wider, more diffuse) -->
+  <path d="M25 50 Q60 35 98 30 Q60 50 98 70 Q60 65 25 50 Z"
+        fill="url(#tailGrad)" opacity="0.6"/>
+
+  <!-- Inner tail (brighter, narrower) -->
+  <path d="M25 50 Q55 42 95 40 Q55 55 95 60 Q55 58 25 50 Z"
+        fill="url(#innerTailGrad)" opacity="0.8"/>
+
+  <!-- Core tail line -->
+  <path d="M25 50 Q60 48 92 50"
+        stroke="#FFE566" stroke-width="2" fill="none" opacity="0.9"/>
+
+  <!-- Comet head glow -->
+  <circle cx="22" cy="50" r="18" fill="#6BE6E6" opacity="0.3"/>
+
+  <!-- Comet head -->
+  <circle cx="22" cy="50" r="12" fill="url(#cometHeadGrad)"/>
+
+  <!-- Head highlight -->
+  <circle cx="18" cy="46" r="4" fill="rgba(255,255,255,0.6)"/>
+
+  <!-- Sparkles around head -->
+  <circle cx="8" cy="40" r="1.5" fill="#FFE566"/>
+  <circle cx="12" cy="62" r="1" fill="#FFE566"/>
+  <circle cx="35" cy="38" r="1.2" fill="#FFFFFF"/>
+</svg>

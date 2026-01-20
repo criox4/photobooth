@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Flame gradient -->
+    <linearGradient id="flameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9A56"/>
+      <stop offset="40%" style="stop-color:#FFE566"/>
+      <stop offset="100%" style="stop-color:#FFEF99"/>
+    </linearGradient>
+    <!-- Rocket body gradient -->
+    <linearGradient id="rocketBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#E8E8E8"/>
+      <stop offset="50%" style="stop-color:#FFFFFF"/>
+      <stop offset="100%" style="stop-color:#D0D0D0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Flames -->
+  <path d="M42 78 Q45 90 50 95 Q55 90 58 78"
+        fill="url(#flameGrad)" opacity="0.9"/>
+  <path d="M45 78 Q48 86 50 88 Q52 86 55 78"
+        fill="#FF9A56"/>
+
+  <!-- Left fin -->
+  <path d="M38 60 L28 75 L38 70 Z" fill="#E75A8D"/>
+
+  <!-- Right fin -->
+  <path d="M62 60 L72 75 L62 70 Z" fill="#E75A8D"/>
+
+  <!-- Rocket body -->
+  <path d="M38 75 L38 35 Q38 20 50 10 Q62 20 62 35 L62 75 Z"
+        fill="url(#rocketBodyGrad)" stroke="#333" stroke-width="1.5"/>
+
+  <!-- Rocket window -->
+  <circle cx="50" cy="40" r="8" fill="#E75A8D" stroke="#333" stroke-width="1.5"/>
+  <circle cx="50" cy="40" r="5" fill="#FF9AB8"/>
+  <ellipse cx="48" cy="38" rx="2" ry="1.5" fill="rgba(255,255,255,0.5)"/>
+
+  <!-- Nose cone stripe -->
+  <path d="M42 28 Q50 22 58 28" stroke="#E75A8D" stroke-width="3" fill="none"/>
+
+  <!-- Body stripe -->
+  <rect x="38" y="55" width="24" height="4" fill="#E75A8D"/>
+
+  <!-- Motion lines -->
+  <path d="M30 85 L35 80" stroke="#6BE6E6" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M25 80 L30 75" stroke="#6BE6E6" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M70 85 L65 80" stroke="#6BE6E6" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M75 80 L70 75" stroke="#6BE6E6" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
