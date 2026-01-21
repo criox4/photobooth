@@ -2,32 +2,49 @@
 
 ## What This Is
 
-A web-based photobooth application that lets anyone recreate the fun, nostalgic photobooth experience at home. Users capture four consecutive photos, customize their photostrip with Pinterest-aesthetic templates and decorations, and export in multiple sizes for social sharing or printing.
+A web-based photobooth application that lets anyone recreate the fun, nostalgic photobooth experience at home. Users capture four consecutive photos with real-time lighting adjustments, customize their photostrip with filters, backgrounds, and stickers, and export in high-quality PNG/JPG formats.
 
 ## Core Value
 
 Bring the playful, memorable photobooth experience to anyone with a webcam — no physical booth required.
 
+## Current State
+
+**Shipped:** v1.0 MVP (2026-01-21)
+
+The application is fully functional with:
+- Webcam capture with 3-second countdown and hybrid 4-photo sequence
+- Virtual ring light with brightness, warmth, and color tint controls
+- Photo review with retake workflow
+- Photostrip editor with 4 filters, 4 layouts, 12 backgrounds
+- Drag-and-drop sticker system with 10 kawaii/space stickers
+- High-quality PNG/JPG export at 1200px width
+- Space-inspired visual design with star background and neon accents
+
+**Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, react-konva
+**LOC:** ~7,491 TypeScript
+
 ## Requirements
 
 ### Validated
 
-(None yet — ship to validate)
+- Webcam capture with 4-photo hybrid trigger — v1.0
+- Virtual ring light with brightness/warmth/tint controls — v1.0
+- 3-second countdown with visual feedback — v1.0
+- Photo preview and retake capability — v1.0
+- Photo filters (B&W, sepia, vintage, original) — v1.0
+- Classic 2x6" vertical strip layout — v1.0
+- PNG export — v1.0
+- JPG export — v1.0
+- Responsive mobile design — v1.0
+- Pinterest aesthetic design system (evolved to space theme) — v1.0
+- Smooth animations (countdown, flash, transitions) — v1.0
+- Customizable backgrounds (12 options) — v1.0 (bonus)
+- Drag-and-drop stickers — v1.0 (bonus)
 
 ### Active
 
-- [ ] Webcam capture with 4-photo sequence (hybrid trigger: user starts, auto-countdown for remaining 3)
-- [ ] Virtual ring light with visible UI ring + real-time lighting correction (warm, cool, natural, vibrant colors)
-- [ ] Customizable photostrips with backgrounds (solid colors, gradients, patterns)
-- [ ] Multiple frame layouts (vertical strip, grid, overlapping arrangements)
-- [ ] Decorative elements (stickers, borders, text overlays, date stamps)
-- [ ] Photo filters (B&W, vintage, etc.)
-- [ ] Export in multiple formats (PNG, JPG, PDF)
-- [ ] Multiple strip sizes (2x6 inch classic, 4x6 inch print, 4x4 square)
-- [ ] Pinterest-aesthetic design throughout (soft pastels, minimalist frames, trendy typography, organic textures)
-- [ ] Smooth transitions between captures
-- [ ] Instant preview capabilities
-- [ ] Deployed and shareable via URL
+(None — define requirements for next milestone via `/gsd:new-milestone`)
 
 ### Out of Scope
 
@@ -36,24 +53,21 @@ Bring the playful, memorable photobooth experience to anyone with a webcam — n
 - Cloud storage of photos — all processing client-side, user exports locally
 - Video recording — photos only
 - Social media direct posting — export files, user shares manually
+- Background removal — requires ML, high complexity
+- Beauty/skin smoothing — requires ML
+- Offline/PWA — added complexity
 
 ## Context
 
-**Project type:** Portfolio/learning project — needs polished code and impressive visual execution.
+**Project type:** Portfolio/learning project — polished code and impressive visual execution.
 
 **Target users:** Anyone who wants the photobooth vibe at home. Works for casual personal use (friends hanging out) and events (parties, weddings with a shared laptop setup).
 
-**Design language — Pinterest aesthetic:**
-- Soft pastel colors (blush pink, sage green, lavender, cream)
-- Minimalist frames (thin borders, generous white space, clean lines)
-- Trendy typography (handwritten fonts, aesthetic quotes, date stamps)
-- Organic textures (paper textures, subtle grain, soft shadows)
-
-**The experience should feel:** Playful yet polished. Smooth and responsive. Intuitive enough that anyone can create a photostrip without instructions.
+**Design evolution:** Started with Pinterest aesthetic (soft pastels, minimalist frames), evolved to space-inspired theme with dark background, neon accents, kawaii characters, and stickers.
 
 ## Constraints
 
-- **Tech stack**: React/Next.js — modern, well-documented, strong portfolio signal
+- **Tech stack**: Next.js 16 / React 19 — modern, well-documented, strong portfolio signal
 - **Browser APIs**: WebRTC for camera access, Canvas for image manipulation
 - **Client-side**: All photo processing happens in browser — no server-side image handling
 - **Browser support**: Modern browsers (Chrome, Firefox, Safari, Edge)
@@ -62,11 +76,13 @@ Bring the playful, memorable photobooth experience to anyone with a webcam — n
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| React/Next.js stack | Portfolio relevance, modern ecosystem, SSR capabilities | — Pending |
-| Client-side only processing | Simpler architecture, no server costs, privacy-friendly | — Pending |
-| Hybrid capture trigger | Gives user control to start, maintains momentum for remaining shots | — Pending |
-| Ring light as UI + real filter | Premium feel, actually improves photo quality | — Pending |
-| Three preset sizes (2x6, 4x6, 4x4) | Covers classic strip, standard print, and social formats | — Pending |
+| React/Next.js stack | Portfolio relevance, modern ecosystem, SSR capabilities | Good |
+| Client-side only processing | Simpler architecture, no server costs, privacy-friendly | Good |
+| Hybrid capture trigger | Gives user control to start, maintains momentum for remaining shots | Good |
+| Ring light as UI + real filter | Premium feel, actually improves photo quality | Good |
+| Konva for stickers | React-friendly canvas library for drag/resize/rotate | Good |
+| Space theme pivot | More distinctive than Pinterest aesthetic, better for portfolio | Good |
 
 ---
-*Last updated: 2025-01-19 after initialization*
+
+*Last updated: 2026-01-21 after v1.0 milestone*
