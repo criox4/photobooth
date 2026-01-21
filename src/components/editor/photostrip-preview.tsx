@@ -63,15 +63,17 @@ export function PhotostripPreview({
         ? 'text-right'
         : 'text-center';
 
-  // Render caption element
+  // Render caption element with position-aware padding
+  const captionPaddingClass = captionStyle.position === 'top' ? 'pb-2' : 'pt-2';
   const captionElement = caption && caption.trim() !== '' && (
     <div
-      className={`${captionAlignClass} pt-2 animate-fly-in`}
+      className={`${captionAlignClass} ${captionPaddingClass} animate-fly-in`}
       style={{
         color: 'var(--color-studio-700)',
         fontFamily: captionFontFamily,
         fontSize: `${captionFontSize}px`,
         transform: captionStyle.rotation !== 0 ? `rotate(${captionStyle.rotation}deg)` : undefined,
+        marginTop: captionStyle.position === 'top' ? '-3px' : undefined,
         animationDelay: '400ms',
         animationFillMode: 'backwards',
       }}
