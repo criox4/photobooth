@@ -357,6 +357,8 @@ function EditorContent() {
         captionFontFamily={captionFontFamily}
         captionStyle={captionStyle}
         stickerCanvasRef={stickerCanvasRef}
+        stickers={stickers}
+        previewWidth={350}
       />
     </div>
   );

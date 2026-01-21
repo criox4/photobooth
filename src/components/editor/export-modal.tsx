@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, type RefObject } from 'react';
 import { PhotostripPreview } from './photostrip-preview';
-import { type StripLayoutId } from '@/lib/strip-layouts';
+import { type StripLayoutId, getLayoutById } from '@/lib/strip-layouts';
 import { type CaptionStyle, DEFAULT_CAPTION_STYLE } from '@/lib/caption-styles';
 import {
   exportPhotostrip,
@@ -10,6 +10,7 @@ import {
   type ExportFormat,
 } from '@/lib/export-utils';
 import { type StickerCanvasRef } from './sticker-canvas';
+import type { PlacedSticker } from '@/hooks/use-stickers';
 
 /**
  * Export state discriminated union
@@ -41,6 +42,10 @@ interface ExportModalProps {
   captionStyle: CaptionStyle;
   /** Optional ref to sticker canvas for export */
   stickerCanvasRef?: RefObject<StickerCanvasRef | null>;
+  /** Stickers placed on the photostrip */
+  stickers?: PlacedSticker[];
+  /** Original preview width for scaling stickers */
+  previewWidth?: number;
 }
 
 /**
@@ -64,6 +69,8 @@ export function ExportModal({
   captionFontFamily,
   captionStyle = DEFAULT_CAPTION_STYLE,
   stickerCanvasRef,
+  stickers = [],
+  previewWidth = 350,
 }: ExportModalProps) {
   const [format, setFormat] = useState<ExportFormat>('png');
   const [exportState, setExportState] = useState<ExportState>({ status: 'idle' });
@@ -303,20 +310,51 @@ export function ExportModal({
         ) : (
           // Idle/Exporting state - show preview and controls
           <div className="flex flex-col gap-6">
-            {/* Preview */}
+            {/* Preview with stickers overlay */}
             <div className="flex justify-center">
-              <div className="w-[280px]">
-                <PhotostripPreview
-                  photos={photos}
-                  cssFilter={cssFilter}
-                  backgroundColor={backgroundColor}
-                  caption={caption}
-                  layout={layout}
-                  captionFontFamily={captionFontFamily}
-                  captionStyle={captionStyle}
-                  fixedWidth={280}
-                />
-              </div>
+              {(() => {
+                const MODAL_PREVIEW_WIDTH = 280;
+                const layoutConfig = getLayoutById(layout);
+                const aspectRatioParts = layoutConfig?.aspectRatio.split('/').map((s) => parseFloat(s.trim())) || [1, 3];
+                const previewHeight = Math.round(MODAL_PREVIEW_WIDTH / (aspectRatioParts[0] / aspectRatioParts[1]));
+                const scale = MODAL_PREVIEW_WIDTH / previewWidth;
+
+                return (
+                  <div className="relative" style={{ width: MODAL_PREVIEW_WIDTH, height: previewHeight }}>
+                    <PhotostripPreview
+                      photos={photos}
+                      cssFilter={cssFilter}
+                      backgroundColor={backgroundColor}
+                      caption={caption}
+                      layout={layout}
+                      captionFontFamily={captionFontFamily}
+                      captionStyle={captionStyle}
+                      fixedWidth={MODAL_PREVIEW_WIDTH}
+                    />
+                    {/* Stickers overlay (scaled from original preview size) */}
+                    {stickers.length > 0 && (
+                      <div className="absolute inset-0 pointer-events-none">
+                        {stickers.map((sticker) => (
+                          <img
+                            key={sticker.id}
+                            src={sticker.src}
+                            alt=""
+                            className="absolute"
+                            style={{
+                              left: sticker.x * scale,
+                              top: sticker.y * scale,
+                              width: sticker.width * scale,
+                              height: 'auto',
+                              transform: `translate(-50%, -50%) rotate(${sticker.rotation}deg)`,
+                              transformOrigin: 'center center',
+                            }}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Format selector */}
