@@ -319,8 +319,10 @@ function drawCaption(
   }
 
   // Calculate y position in the center of caption area
+  // When at top, move up slightly (-3px scaled) to match preview
+  const topOffset = style.position === 'top' ? Math.round(3 * scale) : 0;
   const y = style.position === 'top'
-    ? padding + captionAreaHeight / 2
+    ? padding + captionAreaHeight / 2 - topOffset
     : canvas.height - padding - captionAreaHeight / 2;
 
   // Apply rotation if needed
