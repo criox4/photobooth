@@ -57,6 +57,21 @@ const COUNTER_KEY = 'photobooth-download-counter';
 const PREVIEW_REFERENCE_WIDTH = 400;
 
 /**
+ * Preview padding in pixels (matches CSS in photostrip-preview.tsx)
+ */
+const PREVIEW_PADDING = 12;
+
+/**
+ * Preview gap between photos in pixels (matches gap-1 in Tailwind)
+ */
+const PREVIEW_GAP = 4;
+
+/**
+ * Estimated caption height at preview reference width (pt-2 padding + font size)
+ */
+const CAPTION_HEIGHT_ESTIMATE = 32;
+
+/**
  * Position data for a photo on the canvas
  */
 interface PhotoPosition {
@@ -90,51 +105,81 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 }
 
 /**
+ * Draw an image with object-cover behavior (like CSS object-fit: cover)
+ *
+ * The image will fill the destination rectangle while maintaining aspect ratio.
+ * Overflow is cropped (centered).
+ *
+ * @param ctx - Canvas 2D rendering context
+ * @param img - Image element to draw
+ * @param dx - Destination X position
+ * @param dy - Destination Y position
+ * @param dWidth - Destination width
+ * @param dHeight - Destination height
+ */
+function drawImageCover(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  dx: number,
+  dy: number,
+  dWidth: number,
+  dHeight: number
+): void {
+  const imgAspect = img.naturalWidth / img.naturalHeight;
+  const destAspect = dWidth / dHeight;
+
+  let sourceX = 0;
+  let sourceY = 0;
+  let sourceWidth = img.naturalWidth;
+  let sourceHeight = img.naturalHeight;
+
+  if (imgAspect > destAspect) {
+    // Image is wider than destination - crop sides
+    sourceWidth = img.naturalHeight * destAspect;
+    sourceX = (img.naturalWidth - sourceWidth) / 2;
+  } else {
+    // Image is taller than destination - crop top/bottom
+    sourceHeight = img.naturalWidth / destAspect;
+    sourceY = (img.naturalHeight - sourceHeight) / 2;
+  }
+
+  ctx.drawImage(
+    img,
+    sourceX, sourceY, sourceWidth, sourceHeight, // Source rectangle (cropped)
+    dx, dy, dWidth, dHeight // Destination rectangle
+  );
+}
+
+/**
  * Calculate photo positions for a given layout
  *
  * Each layout arranges 4 photos within the canvas content area
- * (canvas size minus padding on all sides).
+ * (canvas size minus padding on all sides, and minus caption area).
  *
  * @param layout - Layout type identifier
  * @param canvasWidth - Total canvas width in pixels
  * @param canvasHeight - Total canvas height in pixels
  * @param padding - Padding around the strip edges
  * @param gap - Gap between photos
+ * @param captionAreaHeight - Height reserved for caption (0 if no caption)
+ * @param captionPosition - Position of caption ('top' or 'bottom')
  * @returns Array of 4 PhotoPosition objects
- *
- * Layout calculations (all positions relative to padding):
- *
- * **classic** (aspect ratio 1:3)
- * - 4 photos stacked vertically, each full width
- * - Photo height = (contentHeight - 3*gap) / 4
- * - No horizontal gaps, vertical gaps between photos
- * - Photos fill: [0-24.25%], [24.25-49.5%], [49.5-74.75%], [74.75-100%] of height
- *
- * **grid** (aspect ratio 3:4)
- * - 2x2 grid, each photo fills one quadrant
- * - Photo size = ((contentWidth - gap) / 2) x ((contentHeight - gap) / 2)
- * - Positions: [top-left, top-right, bottom-left, bottom-right]
- *
- * **big-small** (aspect ratio 3:4)
- * - First photo: 66.6% width, full height (left side)
- * - Photos 2-4: 33.3% width, stacked vertically on right
- * - Small photo height = (contentHeight - 2*gap) / 3
- *
- * **side-by-side** (aspect ratio 1:2)
- * - 2 columns, 2 photos each
- * - Photo size = ((contentWidth - gap) / 2) x ((contentHeight - gap) / 2)
- * - Left column: photos 1, 2 (top, bottom)
- * - Right column: photos 3, 4 (top, bottom)
  */
 function calculatePhotoPositions(
   layout: StripLayoutId,
   canvasWidth: number,
   canvasHeight: number,
   padding: number,
-  gap: number
+  gap: number,
+  captionAreaHeight: number = 0,
+  captionPosition: 'top' | 'bottom' = 'bottom'
 ): PhotoPosition[] {
   const contentWidth = canvasWidth - padding * 2;
-  const contentHeight = canvasHeight - padding * 2;
+  // Subtract caption area from content height
+  const contentHeight = canvasHeight - padding * 2 - captionAreaHeight;
+
+  // Offset Y position if caption is at top
+  const offsetY = captionPosition === 'top' ? captionAreaHeight : 0;
 
   switch (layout) {
     case 'classic': {
@@ -142,7 +187,7 @@ function calculatePhotoPositions(
       const photoHeight = (contentHeight - gap * 3) / 4;
       return [0, 1, 2, 3].map((i) => ({
         x: padding,
-        y: padding + i * (photoHeight + gap),
+        y: padding + offsetY + i * (photoHeight + gap),
         width: contentWidth,
         height: photoHeight,
       }));
@@ -153,10 +198,10 @@ function calculatePhotoPositions(
       const photoWidth = (contentWidth - gap) / 2;
       const photoHeight = (contentHeight - gap) / 2;
       return [
-        { x: padding, y: padding, width: photoWidth, height: photoHeight },
-        { x: padding + photoWidth + gap, y: padding, width: photoWidth, height: photoHeight },
-        { x: padding, y: padding + photoHeight + gap, width: photoWidth, height: photoHeight },
-        { x: padding + photoWidth + gap, y: padding + photoHeight + gap, width: photoWidth, height: photoHeight },
+        { x: padding, y: padding + offsetY, width: photoWidth, height: photoHeight },
+        { x: padding + photoWidth + gap, y: padding + offsetY, width: photoWidth, height: photoHeight },
+        { x: padding, y: padding + offsetY + photoHeight + gap, width: photoWidth, height: photoHeight },
+        { x: padding + photoWidth + gap, y: padding + offsetY + photoHeight + gap, width: photoWidth, height: photoHeight },
       ];
     }
 
@@ -166,10 +211,10 @@ function calculatePhotoPositions(
       const smallWidth = contentWidth - bigWidth - gap;
       const smallHeight = (contentHeight - gap * 2) / 3;
       return [
-        { x: padding, y: padding, width: bigWidth, height: contentHeight },
-        { x: padding + bigWidth + gap, y: padding, width: smallWidth, height: smallHeight },
-        { x: padding + bigWidth + gap, y: padding + smallHeight + gap, width: smallWidth, height: smallHeight },
-        { x: padding + bigWidth + gap, y: padding + smallHeight * 2 + gap * 2, width: smallWidth, height: smallHeight },
+        { x: padding, y: padding + offsetY, width: bigWidth, height: contentHeight },
+        { x: padding + bigWidth + gap, y: padding + offsetY, width: smallWidth, height: smallHeight },
+        { x: padding + bigWidth + gap, y: padding + offsetY + smallHeight + gap, width: smallWidth, height: smallHeight },
+        { x: padding + bigWidth + gap, y: padding + offsetY + smallHeight * 2 + gap * 2, width: smallWidth, height: smallHeight },
       ];
     }
 
@@ -178,10 +223,10 @@ function calculatePhotoPositions(
       const photoWidth = (contentWidth - gap) / 2;
       const photoHeight = (contentHeight - gap) / 2;
       return [
-        { x: padding, y: padding, width: photoWidth, height: photoHeight },
-        { x: padding, y: padding + photoHeight + gap, width: photoWidth, height: photoHeight },
-        { x: padding + photoWidth + gap, y: padding, width: photoWidth, height: photoHeight },
-        { x: padding + photoWidth + gap, y: padding + photoHeight + gap, width: photoWidth, height: photoHeight },
+        { x: padding, y: padding + offsetY, width: photoWidth, height: photoHeight },
+        { x: padding, y: padding + offsetY + photoHeight + gap, width: photoWidth, height: photoHeight },
+        { x: padding + photoWidth + gap, y: padding + offsetY, width: photoWidth, height: photoHeight },
+        { x: padding + photoWidth + gap, y: padding + offsetY + photoHeight + gap, width: photoWidth, height: photoHeight },
       ];
     }
 
@@ -191,7 +236,7 @@ function calculatePhotoPositions(
       const photoHeight = (contentHeight - gap * 3) / 4;
       return [0, 1, 2, 3].map((i) => ({
         x: padding,
-        y: padding + i * (photoHeight + gap),
+        y: padding + offsetY + i * (photoHeight + gap),
         width: contentWidth,
         height: photoHeight,
       }));
@@ -228,33 +273,37 @@ function resolveFontFamily(cssVar: string): string {
 }
 
 /**
- * Draw caption text on the canvas
+ * Draw caption text on the canvas in the reserved caption area
  *
  * @param ctx - Canvas 2D rendering context
  * @param text - Caption text to render
  * @param fontFamily - CSS font-family value
  * @param style - Caption style configuration
  * @param canvas - Canvas element for dimension reference
+ * @param captionAreaHeight - Height of reserved caption area
+ * @param padding - Scaled padding value
  */
 function drawCaption(
   ctx: CanvasRenderingContext2D,
   text: string,
   fontFamily: string,
   style: CaptionStyle,
-  canvas: HTMLCanvasElement
+  canvas: HTMLCanvasElement,
+  captionAreaHeight: number,
+  padding: number
 ): void {
   const baseFontSize = getCaptionFontSize(style.size);
   const scale = canvas.width / PREVIEW_REFERENCE_WIDTH;
   const scaledFontSize = Math.round(baseFontSize * scale);
-  const padding = Math.round(12 * scale);
 
   // Resolve CSS variable to actual font name
   const resolvedFont = resolveFontFamily(fontFamily);
 
   ctx.font = `${scaledFontSize}px ${resolvedFont}`;
-  ctx.fillStyle = 'oklch(0.98 0.01 280)'; // Light text for dark background
+  // Use dark text color to match preview (var(--color-studio-700))
+  ctx.fillStyle = '#3d3929';
   ctx.textAlign = style.alignment;
-  ctx.textBaseline = style.position === 'top' ? 'top' : 'bottom';
+  ctx.textBaseline = 'middle';
 
   // Calculate x position based on alignment
   let x: number;
@@ -269,8 +318,10 @@ function drawCaption(
       x = canvas.width / 2;
   }
 
-  // Calculate y position based on position (top/bottom)
-  const y = style.position === 'top' ? padding : canvas.height - padding;
+  // Calculate y position in the center of caption area
+  const y = style.position === 'top'
+    ? padding + captionAreaHeight / 2
+    : canvas.height - padding - captionAreaHeight / 2;
 
   // Apply rotation if needed
   if (style.rotation !== 0) {
@@ -392,18 +443,25 @@ async function renderPhotostripToCanvas(
   ctx.fillStyle = options.backgroundColor;
   ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-  // Calculate padding and gap based on scale
+  // Calculate padding and gap based on scale (matching preview values)
   const scale = canvasWidth / PREVIEW_REFERENCE_WIDTH;
-  const padding = Math.round(8 * scale);
-  const gap = Math.round(4 * scale);
+  const padding = Math.round(PREVIEW_PADDING * scale);
+  const gap = Math.round(PREVIEW_GAP * scale);
 
-  // Calculate photo positions
+  // Calculate caption area height (only if caption exists)
+  const hasCaption = options.caption && options.caption.trim();
+  const captionAreaHeight = hasCaption ? Math.round(CAPTION_HEIGHT_ESTIMATE * scale) : 0;
+  const captionPosition = options.captionStyle.position;
+
+  // Calculate photo positions (accounting for caption space)
   const positions = calculatePhotoPositions(
     options.layout,
     canvasWidth,
     canvasHeight,
     padding,
-    gap
+    gap,
+    captionAreaHeight,
+    captionPosition
   );
 
   // Validate positions don't exceed canvas bounds
@@ -414,7 +472,7 @@ async function renderPhotostripToCanvas(
     pos.height = Math.min(pos.height, canvasHeight - pos.y);
   }
 
-  // Load and draw each photo with filter
+  // Load and draw each photo with filter (using object-cover behavior)
   for (let i = 0; i < options.photos.length && i < 4; i++) {
     const photoSrc = options.photos[i];
     const position = positions[i];
@@ -424,7 +482,10 @@ async function renderPhotostripToCanvas(
 
       // Set filter before drawing
       ctx.filter = options.cssFilter || 'none';
-      ctx.drawImage(img, position.x, position.y, position.width, position.height);
+
+      // Draw image with object-cover behavior (cover destination, crop overflow)
+      drawImageCover(ctx, img, position.x, position.y, position.width, position.height);
+
       // Reset filter after drawing
       ctx.filter = 'none';
     } catch (imgError) {
@@ -434,13 +495,15 @@ async function renderPhotostripToCanvas(
   }
 
   // Draw caption if present
-  if (options.caption && options.caption.trim()) {
+  if (hasCaption) {
     drawCaption(
       ctx,
-      options.caption,
+      options.caption!,
       options.captionFontFamily,
       options.captionStyle,
-      canvas
+      canvas,
+      captionAreaHeight,
+      padding
     );
   }
 
