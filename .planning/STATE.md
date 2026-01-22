@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 ## Current Position
 
 Phase: 9 of 12 (Basic Image Controls)
-Plan: 1 of TBD in current phase
-Status: In progress
-Last activity: 2026-01-22 — Completed 09-01-PLAN.md
+Plan: 2 of 2 in current phase
+Status: Phase complete
+Last activity: 2026-01-22 — Completed 09-02-PLAN.md
 
-Progress: [###########---------] 60% (Phase 8 complete, Phase 9 in progress)
+Progress: [############--------] 64% (Phase 9 complete, 28 plans total)
 
 ## Performance Metrics
 
@@ -26,9 +26,9 @@ Progress: [###########---------] 60% (Phase 8 complete, Phase 9 in progress)
 - Timeline: 3 days (2026-01-19 to 2026-01-21)
 
 **v1.1:**
-- Plans completed: 2
-- Average duration: 1 min
-- Total time: 2 min
+- Plans completed: 4
+- Average duration: ~8 min
+- Total time: ~32 min
 
 *Detailed metrics in milestones/v1.0-ROADMAP.md*
 
@@ -46,6 +46,11 @@ v1.1 decisions:
 - **09-01:** Filter order: exposure -> contrast -> saturation -> light settings (fundamental -> tonal -> color)
 - **09-01:** useImageControls hook exposes raw state, parent component combines with light settings
 - **09-01:** Expose isModified and modifiedCount for UI feedback on active adjustments
+- **09-02:** Display values as offset from neutral (e.g., '+20', '-15', '0') for better UX
+- **09-02:** Collapsible panel starts expanded by default for discoverability
+- **09-02:** Selecting Quick Preset resets image controls to defaults (full preset enhancement deferred to Phase 11)
+- **09-02:** Individual reset buttons appear inline only when slider is modified
+- **09-02:** Reset All button permanently visible below sliders for easy access
 
 ### Patterns Established
 
@@ -64,6 +69,10 @@ v1.1 patterns added:
 - **09-01:** Image controls as percentage-based CSS filters (100 = no change)
 - **09-01:** Combined filter string builder maintaining proper filter order
 - **09-01:** State management hooks with modification tracking (isModified, modifiedCount)
+- **09-02:** Collapsible sections show '(N)' modified count in header when collapsed
+- **09-02:** Dot indicators next to labels for at-a-glance modification status
+- **09-02:** Individual reset icons per control plus global Reset All button pattern
+- **09-02:** Combined filter computation in parent component via useMemo
 
 ### Pending Todos
 
@@ -76,10 +85,10 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-22
-Stopped at: Completed 09-01-PLAN.md
+Stopped at: Completed 09-02-PLAN.md (Phase 9 complete)
 Resume file: None
 
-**Next step:** Continue Phase 9 planning and execution
+**Next step:** Begin Phase 10 (Sticker System) planning
 
 ---
 *v1.1 milestone started 2026-01-22*
