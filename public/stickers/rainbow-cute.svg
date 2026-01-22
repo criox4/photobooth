@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Rainbow arcs (outside to inside) -->
+  <path d="M5 55 Q5 10 50 10 Q95 10 95 55" fill="none" stroke="#FF6B6B" stroke-width="6"/>
+  <path d="M12 55 Q12 18 50 18 Q88 18 88 55" fill="none" stroke="#FFB347" stroke-width="6"/>
+  <path d="M19 55 Q19 26 50 26 Q81 26 81 55" fill="none" stroke="#FFD93D" stroke-width="6"/>
+  <path d="M26 55 Q26 34 50 34 Q74 34 74 55" fill="none" stroke="#77DD77" stroke-width="6"/>
+  <path d="M33 55 Q33 42 50 42 Q67 42 67 55" fill="none" stroke="#87CEEB" stroke-width="6"/>
+  <path d="M40 55 Q40 50 50 50 Q60 50 60 55" fill="none" stroke="#9B59B6" stroke-width="6"/>
+
+  <!-- Left cloud -->
+  <ellipse cx="18" cy="55" rx="15" ry="8" fill="white"/>
+  <circle cx="10" cy="52" r="7" fill="white"/>
+  <circle cx="25" cy="50" r="8" fill="white"/>
+
+  <!-- Right cloud -->
+  <ellipse cx="82" cy="55" rx="15" ry="8" fill="white"/>
+  <circle cx="75" cy="50" r="8" fill="white"/>
+  <circle cx="90" cy="52" r="7" fill="white"/>
+
+  <!-- Kawaii face on rainbow -->
+  <circle cx="44" cy="35" r="2" fill="#333"/>
+  <circle cx="56" cy="35" r="2" fill="#333"/>
+  <circle cx="44.5" cy="34" r="0.6" fill="white"/>
+  <circle cx="56.5" cy="34" r="0.6" fill="white"/>
+
+  <!-- Happy smile -->
+  <path d="M46 40 Q50 44 54 40"
+        stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Blush -->
+  <ellipse cx="38" cy="38" rx="3" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="62" cy="38" rx="3" ry="2" fill="#FFB5C5"/>
+</svg>

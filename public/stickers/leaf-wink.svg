@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Leaf gradient -->
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#66BB6A"/>
+      <stop offset="50%" style="stop-color:#4CAF50"/>
+      <stop offset="100%" style="stop-color:#388E3C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Leaf body -->
+  <path d="M50 10 Q85 30 80 60 Q70 90 50 95 Q30 90 20 60 Q15 30 50 10"
+        fill="url(#leafGrad)"/>
+
+  <!-- Center vein -->
+  <path d="M50 18 L50 85" stroke="#388E3C" stroke-width="2" fill="none"/>
+
+  <!-- Side veins -->
+  <path d="M50 30 Q35 35 28 45" stroke="#388E3C" stroke-width="1.5" fill="none"/>
+  <path d="M50 30 Q65 35 72 45" stroke="#388E3C" stroke-width="1.5" fill="none"/>
+  <path d="M50 48 Q38 52 30 60" stroke="#388E3C" stroke-width="1.5" fill="none"/>
+  <path d="M50 48 Q62 52 70 60" stroke="#388E3C" stroke-width="1.5" fill="none"/>
+  <path d="M50 65 Q42 68 35 75" stroke="#388E3C" stroke-width="1.5" fill="none"/>
+  <path d="M50 65 Q58 68 65 75" stroke="#388E3C" stroke-width="1.5" fill="none"/>
+
+  <!-- Kawaii face -->
+  <!-- Open eye -->
+  <circle cx="38" cy="52" r="3" fill="#333"/>
+  <circle cx="39" cy="51" r="1" fill="white"/>
+
+  <!-- Winking eye -->
+  <path d="M58 50 Q62 54 66 50" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Happy smile -->
+  <path d="M42 62 Q50 68 58 62"
+        stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Blush -->
+  <ellipse cx="32" cy="58" rx="4" ry="2.5" fill="#FFB5C5"/>
+  <ellipse cx="68" cy="58" rx="4" ry="2.5" fill="#FFB5C5"/>
+</svg>

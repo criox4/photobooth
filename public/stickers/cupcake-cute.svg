@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Frosting gradient -->
+    <linearGradient id="cupcakeFrostGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="100%" style="stop-color:#FFB5C5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cupcake wrapper -->
+  <path d="M25 55 L30 90 L70 90 L75 55 Z" fill="#FF6B9D"/>
+  <!-- Wrapper lines -->
+  <line x1="33" y1="55" x2="36" y2="90" stroke="#E75A8D" stroke-width="1.5"/>
+  <line x1="43" y1="55" x2="45" y2="90" stroke="#E75A8D" stroke-width="1.5"/>
+  <line x1="53" y1="55" x2="55" y2="90" stroke="#E75A8D" stroke-width="1.5"/>
+  <line x1="63" y1="55" x2="65" y2="90" stroke="#E75A8D" stroke-width="1.5"/>
+
+  <!-- Cake part visible -->
+  <ellipse cx="50" cy="55" rx="27" ry="6" fill="#D2691E"/>
+
+  <!-- Swirl frosting -->
+  <path d="M25 55 Q25 45 35 42 Q30 35 40 32 Q38 22 50 20 Q62 22 60 32 Q70 35 65 42 Q75 45 75 55"
+        fill="url(#cupcakeFrostGrad)" stroke="#FFB5C5" stroke-width="1"/>
+
+  <!-- Cherry on top -->
+  <circle cx="50" cy="15" r="8" fill="#FF6B6B"/>
+  <ellipse cx="48" cy="12" rx="2.5" ry="2" fill="rgba(255,255,255,0.4)"/>
+  <path d="M50 7 Q55 3 58 5" stroke="#4CAF50" stroke-width="2" fill="none"/>
+
+  <!-- Kawaii face -->
+  <circle cx="40" cy="42" r="2.5" fill="#333"/>
+  <circle cx="60" cy="42" r="2.5" fill="#333"/>
+  <circle cx="41" cy="41" r="0.8" fill="white"/>
+  <circle cx="61" cy="41" r="0.8" fill="white"/>
+
+  <!-- Happy smile -->
+  <path d="M44 48 Q50 53 56 48"
+        stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Blush -->
+  <ellipse cx="32" cy="46" rx="4" ry="2.5" fill="#FFB5C5"/>
+  <ellipse cx="68" cy="46" rx="4" ry="2.5" fill="#FFB5C5"/>
+</svg>

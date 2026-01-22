@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Pink heart gradient -->
+    <linearGradient id="pinkHeartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF69B4"/>
+      <stop offset="100%" style="stop-color:#FF1493"/>
+    </linearGradient>
+    <!-- Red heart gradient -->
+    <linearGradient id="redHeartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B6B"/>
+      <stop offset="100%" style="stop-color:#FF0066"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left heart (slightly behind) -->
+  <path d="M35 75 C15 55 8 45 8 35 C8 25 16 20 25 25 C30 28 33 32 35 38 C37 32 40 28 45 25 C54 20 62 25 62 35 C62 45 55 55 35 75"
+        fill="url(#pinkHeartGrad)" transform="rotate(-15 35 50)"/>
+
+  <!-- Left heart shine -->
+  <ellipse cx="22" cy="32" rx="5" ry="4" fill="rgba(255,255,255,0.35)" transform="rotate(-15 35 50)"/>
+
+  <!-- Right heart (slightly in front) -->
+  <path d="M65 75 C45 55 38 45 38 35 C38 25 46 20 55 25 C60 28 63 32 65 38 C67 32 70 28 75 25 C84 20 92 25 92 35 C92 45 85 55 65 75"
+        fill="url(#redHeartGrad)" transform="rotate(15 65 50)"/>
+
+  <!-- Right heart shine -->
+  <ellipse cx="52" cy="32" rx="5" ry="4" fill="rgba(255,255,255,0.35)" transform="rotate(15 65 50)"/>
+
+  <!-- Arms hugging (left heart arm) -->
+  <path d="M55 50 Q65 48 72 55" stroke="#FF1493" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- Arms hugging (right heart arm) -->
+  <path d="M45 50 Q35 48 28 55" stroke="#FF0066" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- Sparkles -->
+  <circle cx="50" cy="15" r="2.5" fill="#FFD700"/>
+  <circle cx="15" cy="55" r="2" fill="#FFD700"/>
+  <circle cx="85" cy="55" r="2" fill="#FFD700"/>
+  <circle cx="50" cy="88" r="1.5" fill="#FFD700"/>
+
+  <!-- Small hearts -->
+  <path d="M48 8 C48 5 51 5 51 8 C51 5 54 5 54 8 C54 11 51 14 51 14 C51 14 48 11 48 8"
+        fill="#FF69B4"/>
+</svg>

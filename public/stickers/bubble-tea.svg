@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Cup gradient -->
+    <linearGradient id="bobaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#DDA0DD"/>
+      <stop offset="100%" style="stop-color:#BA55D3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cup body -->
+  <path d="M28 25 L32 85 Q35 90 50 90 Q65 90 68 85 L72 25 Z" fill="rgba(255,255,255,0.85)" stroke="#DDD" stroke-width="1"/>
+
+  <!-- Tea drink -->
+  <path d="M30 30 L33 82 Q36 86 50 86 Q64 86 67 82 L70 30 Q50 35 30 30" fill="url(#bobaGrad)" opacity="0.8"/>
+
+  <!-- Tapioca pearls -->
+  <circle cx="40" cy="78" r="4" fill="#333"/>
+  <circle cx="52" cy="80" r="4" fill="#333"/>
+  <circle cx="60" cy="76" r="4" fill="#333"/>
+  <circle cx="45" cy="70" r="4" fill="#333"/>
+  <circle cx="58" cy="68" r="4" fill="#333"/>
+  <circle cx="38" cy="65" r="4" fill="#333"/>
+  <circle cx="50" cy="62" r="4" fill="#333"/>
+  <circle cx="62" cy="72" r="4" fill="#333"/>
+
+  <!-- Lid -->
+  <ellipse cx="50" cy="25" rx="24" ry="5" fill="#F0F0F0" stroke="#DDD" stroke-width="1"/>
+
+  <!-- Straw -->
+  <rect x="48" y="5" width="6" height="50" fill="#FF69B4"/>
+  <rect x="48" y="5" width="6" height="5" fill="#FF1493"/>
+
+  <!-- Kawaii face -->
+  <circle cx="40" cy="45" r="2.5" fill="#333"/>
+  <circle cx="55" cy="45" r="2.5" fill="#333"/>
+  <circle cx="41" cy="44" r="0.8" fill="white"/>
+  <circle cx="56" cy="44" r="0.8" fill="white"/>
+
+  <!-- Happy smile -->
+  <path d="M42 52 Q47.5 57 53 52"
+        stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Blush -->
+  <ellipse cx="33" cy="50" rx="3.5" ry="2" fill="#FFB5C5"/>
+  <ellipse cx="62" cy="50" rx="3.5" ry="2" fill="#FFB5C5"/>
+</svg>

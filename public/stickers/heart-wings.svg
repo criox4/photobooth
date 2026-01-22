@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Heart gradient -->
+    <linearGradient id="heartWingsGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF69B4"/>
+      <stop offset="100%" style="stop-color:#FF1493"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left wing -->
+  <ellipse cx="20" cy="45" rx="15" ry="8" fill="white" transform="rotate(-20 20 45)"/>
+  <ellipse cx="12" cy="42" rx="12" ry="6" fill="white" transform="rotate(-35 12 42)"/>
+  <ellipse cx="8" cy="38" rx="8" ry="4" fill="white" transform="rotate(-45 8 38)"/>
+  <!-- Wing details -->
+  <path d="M25 50 Q15 45 8 35" stroke="#E0E0E0" stroke-width="1" fill="none"/>
+  <path d="M22 48 Q14 44 10 38" stroke="#E0E0E0" stroke-width="1" fill="none"/>
+
+  <!-- Right wing -->
+  <ellipse cx="80" cy="45" rx="15" ry="8" fill="white" transform="rotate(20 80 45)"/>
+  <ellipse cx="88" cy="42" rx="12" ry="6" fill="white" transform="rotate(35 88 42)"/>
+  <ellipse cx="92" cy="38" rx="8" ry="4" fill="white" transform="rotate(45 92 38)"/>
+  <!-- Wing details -->
+  <path d="M75 50 Q85 45 92 35" stroke="#E0E0E0" stroke-width="1" fill="none"/>
+  <path d="M78 48 Q86 44 90 38" stroke="#E0E0E0" stroke-width="1" fill="none"/>
+
+  <!-- Main heart -->
+  <path d="M50 85 C28 65 22 52 22 42 C22 30 32 25 42 30 C47 33 49 38 50 44 C51 38 53 33 58 30 C68 25 78 30 78 42 C78 52 72 65 50 85"
+        fill="url(#heartWingsGrad)"/>
+
+  <!-- Heart shine -->
+  <ellipse cx="38" cy="42" rx="6" ry="5" fill="rgba(255,255,255,0.35)"/>
+
+  <!-- Halo -->
+  <ellipse cx="50" cy="22" rx="12" ry="4" fill="none" stroke="#FFD700" stroke-width="2"/>
+
+  <!-- Sparkles -->
+  <circle cx="50" cy="15" r="1.5" fill="#FFD700"/>
+  <circle cx="15" cy="60" r="2" fill="#FFD700"/>
+  <circle cx="85" cy="60" r="2" fill="#FFD700"/>
+</svg>

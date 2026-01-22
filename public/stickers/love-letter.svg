@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Envelope gradient -->
+    <linearGradient id="envelopeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFF5F5"/>
+      <stop offset="100%" style="stop-color:#FFE4E8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Envelope body -->
+  <rect x="12" y="30" width="76" height="55" rx="4" fill="url(#envelopeGrad)" stroke="#FFB5C5" stroke-width="2"/>
+
+  <!-- Envelope flap (open) -->
+  <path d="M12 30 L50 10 L88 30" fill="#FFE4E8" stroke="#FFB5C5" stroke-width="2"/>
+
+  <!-- Inner fold lines -->
+  <path d="M12 30 L50 55 L88 30" fill="none" stroke="#FFB5C5" stroke-width="1" opacity="0.5"/>
+
+  <!-- Letter peeking out -->
+  <rect x="20" y="20" width="60" height="35" rx="2" fill="white" stroke="#E0E0E0" stroke-width="1"/>
+  <!-- Letter lines -->
+  <line x1="28" y1="30" x2="52" y2="30" stroke="#DDD" stroke-width="2"/>
+  <line x1="28" y1="38" x2="62" y2="38" stroke="#DDD" stroke-width="2"/>
+  <line x1="28" y1="46" x2="45" y2="46" stroke="#DDD" stroke-width="2"/>
+
+  <!-- Heart seal -->
+  <circle cx="50" cy="62" r="14" fill="#FF1493"/>
+  <path d="M50 72 C42 65 38 60 38 55 C38 51 41 49 45 51 C47 52 49 54 50 56 C51 54 53 52 55 51 C59 49 62 51 62 55 C62 60 58 65 50 72"
+        fill="#FF69B4"/>
+  <!-- Heart shine -->
+  <ellipse cx="45" cy="55" rx="3" ry="2.5" fill="rgba(255,255,255,0.4)"/>
+
+  <!-- Sparkles -->
+  <circle cx="15" cy="18" r="2" fill="#FFD700"/>
+  <circle cx="85" cy="20" r="2.5" fill="#FFD700"/>
+  <circle cx="10" cy="75" r="1.5" fill="#FFD700"/>
+  <circle cx="90" cy="72" r="2" fill="#FFD700"/>
+
+  <!-- Small floating hearts -->
+  <path d="M20 12 C20 9 23 9 23 12 C23 9 26 9 26 12 C26 15 23 18 23 18 C23 18 20 15 20 12"
+        fill="#FF69B4"/>
+  <path d="M78 8 C78 6 80 6 80 8 C80 6 82 6 82 8 C82 10 80 12 80 12 C80 12 78 10 78 8"
+        fill="#FF69B4"/>
+</svg>
