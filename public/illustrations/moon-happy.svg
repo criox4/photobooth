@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Moon gradient -->
+    <radialGradient id="moonGrad" cx="40%" cy="40%">
+      <stop offset="0%" style="stop-color:#FFFACD"/>
+      <stop offset="50%" style="stop-color:#FFE566"/>
+      <stop offset="100%" style="stop-color:#FFD93D"/>
+    </radialGradient>
+    <!-- Glow gradient -->
+    <radialGradient id="moonGlowGrad" cx="50%" cy="50%">
+      <stop offset="0%" style="stop-color:#FFE566;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#FFE566;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Small stars around -->
+  <circle cx="10" cy="20" r="1.5" fill="#FFE566"/>
+  <circle cx="88" cy="15" r="1" fill="#FFE566"/>
+  <circle cx="15" cy="80" r="1.2" fill="#6BE6E6"/>
+  <circle cx="92" cy="75" r="1.5" fill="#FFE566"/>
+  <circle cx="85" cy="45" r="0.8" fill="#6BE6E6"/>
+
+  <!-- Moon glow -->
+  <circle cx="50" cy="50" r="38" fill="url(#moonGlowGrad)"/>
+
+  <!-- Moon body -->
+  <circle cx="50" cy="50" r="28" fill="url(#moonGrad)"/>
+
+  <!-- Crescent shadow for depth -->
+  <circle cx="60" cy="50" r="24" fill="rgba(0,0,0,0.08)"/>
+
+  <!-- Craters -->
+  <ellipse cx="40" cy="42" rx="4" ry="3.5" fill="rgba(0,0,0,0.1)"/>
+  <ellipse cx="55" cy="60" rx="3" ry="2.5" fill="rgba(0,0,0,0.08)"/>
+  <ellipse cx="38" cy="58" rx="2.5" ry="2" fill="rgba(0,0,0,0.07)"/>
+
+  <!-- Kawaii face -->
+  <circle cx="42" cy="48" r="2.5" fill="#333"/>
+  <circle cx="58" cy="48" r="2.5" fill="#333"/>
+  <circle cx="43" cy="47" r="0.8" fill="white"/>
+  <circle cx="59" cy="47" r="0.8" fill="white"/>
+
+  <!-- Happy smile -->
+  <path d="M44 56 Q50 62 56 56" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Blush -->
+  <ellipse cx="35" cy="54" rx="4" ry="2.5" fill="#FFB5C5"/>
+  <ellipse cx="65" cy="54" rx="4" ry="2.5" fill="#FFB5C5"/>
+</svg>

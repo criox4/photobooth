@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Dome gradient -->
+    <linearGradient id="domeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.9"/>
+      <stop offset="50%" style="stop-color:#8AEAEA"/>
+      <stop offset="100%" style="stop-color:#6BE6E6"/>
+    </linearGradient>
+    <!-- Saucer gradient -->
+    <linearGradient id="saucerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E8E8"/>
+      <stop offset="50%" style="stop-color:#C0C0C0"/>
+      <stop offset="100%" style="stop-color:#A0A0A0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Small stars around -->
+  <circle cx="10" cy="25" r="1.5" fill="#FFE566"/>
+  <circle cx="92" cy="18" r="1" fill="#FFE566"/>
+  <circle cx="85" cy="80" r="1.2" fill="#6BE6E6"/>
+
+  <!-- Light beam -->
+  <path d="M35 70 L50 55 L65 70 L80 95 L20 95 Z" fill="#FFE566" opacity="0.3"/>
+
+  <!-- Glass dome -->
+  <ellipse cx="50" cy="40" rx="18" ry="15" fill="url(#domeGrad)" stroke="#333" stroke-width="1"/>
+  <ellipse cx="45" cy="35" rx="5" ry="4" fill="rgba(255,255,255,0.5)"/>
+
+  <!-- Cute alien inside -->
+  <circle cx="44" cy="42" r="2" fill="#333"/>
+  <circle cx="56" cy="42" r="2" fill="#333"/>
+
+  <!-- Flying saucer body -->
+  <ellipse cx="50" cy="55" rx="35" ry="10" fill="url(#saucerGrad)" stroke="#333" stroke-width="1.5"/>
+
+  <!-- Pink stripe on saucer -->
+  <ellipse cx="50" cy="55" rx="30" ry="6" fill="none" stroke="#FF6B9D" stroke-width="3"/>
+
+  <!-- Lights underneath -->
+  <circle cx="30" cy="60" r="4" fill="#FFE566"/>
+  <circle cx="50" cy="62" r="4" fill="#FF6B9D"/>
+  <circle cx="70" cy="60" r="4" fill="#6BE6E6"/>
+</svg>

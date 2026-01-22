@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Star gradient -->
+    <radialGradient id="shootingStarGrad" cx="30%" cy="30%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="40%" style="stop-color:#FFE566"/>
+      <stop offset="100%" style="stop-color:#FFD93D"/>
+    </radialGradient>
+    <!-- Trail gradient -->
+    <linearGradient id="trailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFE566"/>
+      <stop offset="50%" style="stop-color:#FF6B9D;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#FF6B9D;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Trail (outer, wider) -->
+  <path d="M25 35 Q55 38 95 55" stroke="url(#trailGrad)" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Trail (inner, narrower) -->
+  <path d="M25 35 Q55 38 90 52" stroke="#FFE566" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Star body -->
+  <path d="M25 35 L28 28 L32 35 L40 36 L34 42 L36 50 L28 45 L20 50 L22 42 L16 36 Z"
+        fill="url(#shootingStarGrad)" stroke="#FFD93D" stroke-width="0.5"/>
+
+  <!-- Star highlight -->
+  <circle cx="26" cy="33" r="3" fill="rgba(255,255,255,0.7)"/>
+
+  <!-- Sparkles along trail -->
+  <circle cx="45" cy="38" r="2" fill="#FFE566"/>
+  <circle cx="60" cy="42" r="1.5" fill="#FF6B9D"/>
+  <circle cx="75" cy="47" r="1" fill="#FFE566"/>
+  <circle cx="55" cy="35" r="1" fill="#FFFFFF"/>
+
+  <!-- Extra sparkles around star -->
+  <circle cx="15" cy="25" r="1.5" fill="#6BE6E6"/>
+  <circle cx="38" cy="25" r="1" fill="#FFE566"/>
+  <circle cx="12" cy="45" r="1.2" fill="#FFE566"/>
+</svg>
