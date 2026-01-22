@@ -286,9 +286,9 @@ export default function CapturePage() {
           <>
             {/* IDLE or CAPTURING states - show full capture UI */}
             {(sequenceState.status === 'idle' || isCapturing) && (
-              <div className="flex flex-col lg:flex-row gap-8 items-start">
-                {/* Light panel on left - fixed width */}
-                <div className="hidden lg:block w-[420px] shrink-0">
+              <div className="flex flex-col lg:flex-row gap-8 items-center">
+                {/* Light panel on left - fixed width, self-start so it doesn't stretch */}
+                <div className="hidden lg:block w-[420px] shrink-0 self-start">
                   <LightPanel
                     settings={lightSettings}
                     presets={presets}
