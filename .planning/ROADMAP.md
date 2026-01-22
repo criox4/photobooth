@@ -38,10 +38,10 @@ See milestones/v1.0-ROADMAP.md for detailed phase history.
   1. Preset tooltips appear above all other UI elements when hovering
   2. Exported images do not show sticker selection handles or transform controls
   3. Caption Style panel shows full "Slant" label without cutoff
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 08-01: TBD
+- [ ] 08-01-PLAN.md - Fix tooltip z-index, sticker export handles, Slant label cutoff
 
 ---
 
@@ -118,7 +118,7 @@ Plans:
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 1-7 | v1.0 | 25/25 | Complete | 2026-01-21 |
-| 8. Bug Fixes | v1.1 | 0/TBD | Not started | - |
+| 8. Bug Fixes | v1.1 | 0/1 | Planned | - |
 | 9. Basic Image Controls | v1.1 | 0/TBD | Not started | - |
 | 10. Advanced Image Controls | v1.1 | 0/TBD | Not started | - |
 | 11. Preset & Visual Polish | v1.1 | 0/TBD | Not started | - |
