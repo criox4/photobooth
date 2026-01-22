@@ -55,10 +55,11 @@ Plans:
   2. User can adjust Saturation slider and see real-time preview on photos
   3. User can adjust Exposure slider and see real-time preview on photos
   4. Adjusted settings are preserved in exported image
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 09-01: TBD
+- [ ] 09-01-PLAN.md — Core utilities (ImageControls type, buildCombinedFilterString, useImageControls hook)
+- [ ] 09-02-PLAN.md — UI panel and capture page integration
 
 ---
 
@@ -119,7 +120,7 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 1-7 | v1.0 | 25/25 | Complete | 2026-01-21 |
 | 8. Bug Fixes | v1.1 | 1/1 | Complete | 2026-01-22 |
-| 9. Basic Image Controls | v1.1 | 0/TBD | Not started | - |
+| 9. Basic Image Controls | v1.1 | 0/2 | Not started | - |
 | 10. Advanced Image Controls | v1.1 | 0/TBD | Not started | - |
 | 11. Preset & Visual Polish | v1.1 | 0/TBD | Not started | - |
 | 12. Sticker Expansion | v1.1 | 0/TBD | Not started | - |
