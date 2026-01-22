@@ -1,258 +1,405 @@
-# Technology Stack
+# Stack Research: v1.1 Image Controls & Animations
 
-**Project:** Web-based Photobooth
-**Researched:** 2026-01-19
+**Project:** Web-based Photobooth - v1.1 Polish Features
+**Researched:** 2026-01-22
 **Overall Confidence:** HIGH
 
 ---
 
-## Recommended Stack
+## Summary
 
-### Core Framework
-
-| Technology | Version | Purpose | Why | Confidence |
-|------------|---------|---------|-----|------------|
-| Next.js | 15.5.x | React framework | User requirement. App Router provides excellent DX with React 19 features. Client components work well for canvas-heavy apps. | HIGH |
-| React | 19.x | UI library | Required by Next.js 15.5+. Concurrent rendering improves canvas performance. | HIGH |
-| TypeScript | 5.x | Type safety | Essential for complex state management in photo editing. Fabric.js v6 has full TypeScript support. | HIGH |
-
-**Rationale:** Next.js 15.5 is production-ready with stable Node.js middleware and full Turbopack support. The App Router's client component model (`"use client"`) works perfectly for canvas-heavy applications that require browser APIs like `navigator.mediaDevices.getUserMedia()`.
-
-### Styling
-
-| Technology | Version | Purpose | Why | Confidence |
-|------------|---------|---------|-----|------------|
-| Tailwind CSS | 4.x | Utility-first CSS | Zero-config with Next.js. CSS-first configuration perfect for Pinterest aesthetic (soft pastels, custom colors via oklch). 5x faster builds with Oxide engine. | HIGH |
-
-**Rationale:** Tailwind v4 (released January 2025) is the clear choice for modern React projects. Native cascade layers, color-mix() for opacity adjustments, and P3 color support make it ideal for the Pinterest aesthetic. CSS-first configuration means custom pastel palettes can be defined directly in CSS without JavaScript config files.
-
-### Canvas & Image Manipulation
-
-| Technology | Version | Purpose | Why | Confidence |
-|------------|---------|---------|-----|------------|
-| Fabric.js | 6.9.x | Canvas manipulation | Best-in-class for interactive canvas editing. Built-in filters, text editing, object manipulation. Full ES6/TypeScript rewrite. | HIGH |
-| glfx.js | 2.x | WebGL effects | GPU-accelerated real-time filters (brightness, contrast, saturation) for virtual ring light effect on video feed. | MEDIUM |
-
-**Rationale:**
-
-**Fabric.js over Konva.js because:**
-1. Built-in image filters (blur, brightness, contrast, saturation, sepia) - Konva lacks this
-2. Native text editing (click to edit) - Konva requires custom implementation
-3. SVG export support - useful for high-quality outputs
-4. Object-oriented API perfect for sticker/element manipulation
-5. Larger community (237K weekly downloads, 31K GitHub stars)
-
-**Trade-off:** Konva has better raw performance for animations, but Fabric's filter system and text handling are critical for a photo editor.
-
-**glfx.js for real-time video effects** because it provides GPU-accelerated brightness/contrast/saturation adjustments that can run at 60fps on webcam feeds. The API is simple:
-```javascript
-canvas.brightnessContrast(brightness, contrast); // -1 to 1
-canvas.hueSaturation(hue, saturation); // -1 to 1
-canvas.vibrance(amount); // intelligent saturation
-```
-
-### Webcam Access
-
-| Technology | Version | Purpose | Why | Confidence |
-|------------|---------|---------|-----|------------|
-| react-webcam | 7.2.x | Webcam component | De facto standard (307K weekly downloads). Simple API, supports constraints, screenshot capture. | HIGH |
-| Native getUserMedia | - | Fallback/custom | For advanced control if react-webcam is insufficient | HIGH |
-
-**Rationale:** react-webcam wraps `navigator.mediaDevices.getUserMedia()` with a clean React component API. It handles permissions, constraints, and provides `getScreenshot()` for capturing frames. For the virtual ring light effect, you'll need to pipe the video element through glfx.js for real-time WebGL processing.
-
-### Export & File Generation
-
-| Technology | Version | Purpose | Why | Confidence |
-|------------|---------|---------|-----|------------|
-| html-to-image | 1.11.x | DOM to PNG/JPG | Cleaner output than html2canvas for styled elements. Fork of dom-to-image with better maintenance. | HIGH |
-| jsPDF | 4.0.x | PDF generation | Industry standard (4.9M weekly downloads). Client-side PDF creation. Works with html-to-image output. | HIGH |
-
-**Rationale:**
-
-**html-to-image over html2canvas because:**
-1. Uses SVG serialization for sharper edges (especially text)
-2. Better performance on complex DOM structures
-3. Modern, maintained fork (543 dependent projects)
-4. Multiple output formats: `toPng`, `toJpeg`, `toBlob`, `toSvg`
-
-**jsPDF v4.0** released 2 weeks ago with critical security fixes. Combined with html-to-image, you can create photostrips at exact pixel dimensions (2x6", 4x6", 4x4" at 300 DPI).
-
-### State Management
-
-| Technology | Version | Purpose | Why | Confidence |
-|------------|---------|---------|-----|------------|
-| Zustand | 5.x | Global state | Minimal boilerplate, 1KB size. Perfect for editor state (selected photo, current filter, stickers). | HIGH |
-
-**Rationale:**
-
-**Zustand over Jotai because:**
-1. Single store model matches the editor paradigm (one photostrip, multiple states)
-2. Simpler mental model for team collaboration
-3. DevTools support for debugging complex state
-4. Computed/derived state via selectors
-
-**When to add Jotai:** If individual sticker positions need independent reactivity, Jotai atoms could supplement Zustand for per-element state.
-
-### Animation
-
-| Technology | Version | Purpose | Why | Confidence |
-|------------|---------|---------|-----|------------|
-| Motion (Framer Motion) | 12.x | UI animations | Declarative animations, AnimatePresence for enter/exit, spring physics for natural feel. | HIGH |
-
-**Rationale:** Motion (formerly Framer Motion) is the industry standard with 12M+ monthly downloads. Essential for:
-- Camera countdown animations
-- Photo capture flash effect
-- Sticker drag feedback
-- Panel transitions
-- Loading states
-
-The spring-based physics create the polished, Pinterest-aesthetic feel you're targeting.
-
-### File Handling
-
-| Technology | Version | Purpose | Why | Confidence |
-|------------|---------|---------|-----|------------|
-| react-dropzone | 14.3.x | Drag & drop upload | Standard for file uploads (4.4K dependent projects). Custom sticker/background uploads. | HIGH |
-
-**Rationale:** react-dropzone handles drag-and-drop file uploads with file type validation, preview generation, and accessibility. Use for custom sticker uploads and background image imports.
+**No new libraries needed.** The expanded image controls (contrast, saturation, exposure, shadows, highlights, black point) can all be implemented using native CSS filter functions that are already supported by the existing `context-filter-polyfill` for canvas export. The starfield animation should use pure CSS with `box-shadow` for star generation and `@keyframes` for twinkle/drift effects - no JavaScript animation library required. Tooltip z-index issues are solved with a centralized z-index scale in the existing Tailwind v4 theme.
 
 ---
 
-## Supporting Libraries
+## Image Controls
 
-| Library | Version | Purpose | When to Use |
-|---------|---------|---------|-------------|
-| clsx | 2.x | Conditional classes | Combining Tailwind classes conditionally |
-| tailwind-merge | 2.x | Class merging | Resolving Tailwind class conflicts |
-| @tanstack/react-query | 5.x | Server state | Only if adding backend features later |
-| lucide-react | latest | Icons | Consistent icon set for UI controls |
-| file-saver | 2.x | File downloads | Triggering browser downloads for exports |
+### CSS Filter Approach
 
----
+The existing codebase uses CSS filters via `buildFilterString()` in `/src/lib/filter-utils.ts`. The current implementation handles brightness and warmth (via sepia + saturate + hue-rotate). The new controls map directly to CSS filter functions:
 
-## Alternatives Considered
+| Control | CSS Filter | Value Range | Notes |
+|---------|-----------|-------------|-------|
+| **Contrast** | `contrast()` | 0% (grey) to 200%+ | 100% = no change |
+| **Saturation** | `saturate()` | 0% (desaturated) to 200%+ | 100% = no change |
+| **Exposure** | `brightness()` | 0% (black) to 200%+ | Simulates exposure; 100% = no change |
+| **Shadows** | `brightness()` + `contrast()` combo | Custom math | See implementation notes |
+| **Highlights** | `brightness()` limited to midtones | Custom math | See implementation notes |
+| **Black Point** | `contrast()` + offset | Custom math | Lifts/crushes blacks |
 
-| Category | Recommended | Alternative | Why Not Alternative |
-|----------|-------------|-------------|---------------------|
-| Canvas library | Fabric.js | Konva.js | No built-in filters, requires custom text editing implementation |
-| Canvas library | Fabric.js | Paper.js | Less suited for image manipulation, more for vector graphics |
-| DOM to image | html-to-image | html2canvas | html2canvas has rendering inconsistencies, especially with fonts |
-| PDF generation | jsPDF | pdf-lib | jsPDF has simpler API for image-to-PDF use case |
-| State management | Zustand | Redux Toolkit | Overkill for this project size, more boilerplate |
-| State management | Zustand | React Context | Not optimized for frequent updates (filters, drag positions) |
-| Video effects | glfx.js | Seriously.js | glfx.js is smaller, simpler API for adjustment filters |
-| Video effects | glfx.js | CSS filters | CSS filters don't work on video elements in real-time with same performance |
-| Webcam | react-webcam | react-camera-pro | react-webcam has larger community, more examples |
-| Animation | Motion | React Spring | Motion has better DX, AnimatePresence is essential for this UI |
+### Implementation Strategy
 
----
+**Direct CSS Filters (Simple):**
+- Contrast: `contrast(${value}%)`
+- Saturation: `saturate(${value}%)`
+- Exposure: Already implemented as `brightness()` - can extend range or rename
 
-## What NOT to Use
+**Simulated Controls (Compound Filters):**
 
-| Technology | Why Avoid |
-|------------|-----------|
-| **jQuery-based libraries** (jquery.photobooth, webcamjs with Flash fallback) | Legacy, unnecessary in modern React |
-| **html2canvas** | Rendering inconsistencies, especially with custom fonts and shadows |
-| **dom-to-image** (original) | Unmaintained, use html-to-image fork instead |
-| **Pixi.js** | Overkill for this use case, designed for games/complex graphics |
-| **Three.js** | 3D library, unnecessary complexity for 2D photo editing |
-| **Redux** | Too much boilerplate for a client-side-only photo editor |
-| **Recoil** | Facebook deprecated, use Jotai or Zustand instead |
-| **CSS filters on video** | Performance issues, not real-time enough for smooth preview |
-| **Server-side image processing** | User requirement specifies client-side only |
-
----
-
-## Installation
-
-```bash
-# Create Next.js project
-npx create-next-app@latest photobooth --typescript --tailwind --app --src-dir
-
-# Core dependencies
-npm install fabric@^6.9.0 react-webcam@^7.2.0 html-to-image@^1.11.0 jspdf@^4.0.0
-
-# State & animation
-npm install zustand@^5.0.0 motion@^12.0.0
-
-# Utilities
-npm install react-dropzone@^14.3.0 clsx tailwind-merge lucide-react file-saver
-
-# Types (dev)
-npm install -D @types/file-saver
-```
-
----
-
-## Next.js Configuration Notes
-
-### Client Components for Canvas
-
-All canvas-related code must use `"use client"` directive:
+CSS lacks native shadows/highlights/black point controls like Lightroom. These must be approximated:
 
 ```typescript
-// app/components/PhotoEditor.tsx
-"use client";
+// Shadows approximation: brightens without blowing highlights
+// Combines slight brightness boost with contrast reduction
+function buildShadowsFilter(shadowAmount: number): string {
+  // shadowAmount: -1 (darken shadows) to 1 (lift shadows)
+  if (shadowAmount === 0) return '';
 
-import { useEffect, useRef } from 'react';
-import * as fabric from 'fabric'; // v6 ES module import
+  const brightnessBoost = 100 + shadowAmount * 15; // +-15%
+  const contrastReduction = 100 - Math.abs(shadowAmount) * 10; // reduce contrast to preserve highlights
+  return `brightness(${brightnessBoost}%) contrast(${contrastReduction}%)`;
+}
+
+// Highlights approximation: affects bright areas via saturation/brightness curve
+// Less effective than true curves, but serviceable
+function buildHighlightsFilter(highlightAmount: number): string {
+  // highlightAmount: -1 (darken highlights) to 1 (brighten highlights)
+  if (highlightAmount === 0) return '';
+
+  // Negative values desaturate bright areas slightly
+  const saturateAdjust = highlightAmount < 0 ? 100 + highlightAmount * 20 : 100;
+  const brightnessAdjust = 100 + highlightAmount * 20;
+  return `saturate(${saturateAdjust}%) brightness(${brightnessAdjust}%)`;
+}
+
+// Black point: crushes or lifts the darkest tones
+function buildBlackPointFilter(blackPoint: number): string {
+  // blackPoint: -1 (lift blacks/fade) to 1 (crush blacks/more contrast)
+  if (blackPoint === 0) return '';
+
+  const contrastValue = 100 + blackPoint * 30; // +-30%
+  return `contrast(${contrastValue}%)`;
+}
 ```
 
-### Webpack Configuration
-
-For Fabric.js with Next.js, add to `next.config.js`:
-
-```javascript
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  webpack: (config) => {
-    config.externals = [...(config.externals || []), { canvas: 'canvas' }];
-    return config;
-  },
-};
-
-module.exports = nextConfig;
+**Important:** Filter order matters. The recommended chain is:
+```
+brightness(exposure) -> contrast -> saturate -> sepia(warmth) -> hue-rotate
 ```
 
-### Strict Mode Consideration
+### Library Recommendations
 
-Fabric.js canvas disposal can conflict with React Strict Mode (double-mount in development). Either:
-1. Properly implement cleanup in useEffect
-2. Or disable `reactStrictMode` in `next.config.js` (not recommended)
+**No additional libraries needed.** The existing stack handles everything:
+
+| Requirement | Solution | Already Have |
+|-------------|----------|--------------|
+| CSS filter on preview | Native CSS `filter` property | Yes |
+| CSS filter on capture | `context-filter-polyfill` | Yes (v0.3.23) |
+| CSS filter on export | Canvas `ctx.filter` with polyfill | Yes |
+
+**Why NOT add a library:**
+- Native CSS filters are GPU-accelerated and run at 60fps
+- `context-filter-polyfill` already provides Safari canvas support
+- Adding glfx.js or similar would require WebGL pipeline changes
+- Current architecture applies filters at CSS level, not pixel level
+
+### Limitations to Document
+
+CSS filters cannot do:
+- True curves adjustment (S-curve, RGB curves)
+- Per-channel manipulation (R, G, B separate)
+- True shadows/highlights separation (like Lightroom)
+- Vignette (would need gradient overlay)
+
+**If these are needed later:** Use SVG filters with `<feComponentTransfer>` for curves, or WebGL shaders. But for v1.1, CSS filter approximations provide 80% of the value with 0% additional complexity.
 
 ---
 
-## Architecture Implications
+## Star Animation
 
-This stack supports:
+### Recommended Approach: Pure CSS
 
-1. **Client-side only processing** - All libraries work in browser, no server needed for image manipulation
-2. **Real-time video effects** - glfx.js WebGL processing at 60fps for virtual ring light
-3. **Interactive canvas editing** - Fabric.js for stickers, text, filters on captured photos
-4. **High-quality export** - html-to-image + jsPDF for print-ready outputs at various DPI
-5. **Polished UX** - Motion animations + Tailwind v4 for Pinterest aesthetic
+Use CSS `box-shadow` to generate stars and `@keyframes` for twinkling/drifting. This approach:
+- Zero JavaScript overhead
+- GPU-accelerated via `transform` and `opacity`
+- Works with existing Tailwind v4 theme system
+- No runtime calculations
+
+### Implementation Pattern
+
+**Star generation via SCSS-like box-shadow (or CSS-in-JS):**
+
+```css
+/* Define in globals.css @theme section */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100vh); }
+}
+
+.starfield {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.starfield-layer {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: transparent;
+  /* Generate stars via box-shadow - example with 3 stars */
+  box-shadow:
+    120px 50px #fff,
+    340px 180px #fff,
+    560px 90px #fff;
+  animation: drift 60s linear infinite;
+}
+
+.starfield-layer--twinkle {
+  animation: twinkle 3s ease-in-out infinite, drift 60s linear infinite;
+}
+```
+
+**Multi-layer parallax:**
+```css
+.starfield-layer--far {
+  animation-duration: 120s; /* Slower = further away */
+  opacity: 0.4;
+}
+
+.starfield-layer--mid {
+  animation-duration: 80s;
+  opacity: 0.6;
+}
+
+.starfield-layer--near {
+  animation-duration: 40s;
+  opacity: 1;
+}
+```
+
+### Star Position Generation
+
+Generate star positions at build time or use a small utility:
+
+```typescript
+// utils/generate-stars.ts
+function generateStarShadows(count: number, width: number, height: number): string {
+  const shadows: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const x = Math.floor(Math.random() * width);
+    const y = Math.floor(Math.random() * height * 2); // 2x height for seamless loop
+    const opacity = 0.3 + Math.random() * 0.7;
+    shadows.push(`${x}px ${y}px rgba(255,255,255,${opacity})`);
+  }
+  return shadows.join(',');
+}
+```
+
+Alternatively, use a deterministic approach (seeded random) and store the result in CSS custom properties.
+
+### Performance Considerations
+
+**DO:**
+- Use `transform` and `opacity` only (GPU composited)
+- Limit to 3 layers with ~100-200 stars each
+- Use `will-change: transform` sparingly (only on animated layers)
+- Use `pointer-events: none` on starfield container
+
+**DO NOT:**
+- Animate `box-shadow` values directly (triggers repaints)
+- Use JavaScript requestAnimationFrame for star movement
+- Create hundreds of individual DOM elements for stars
+- Use Canvas API for simple decorative animation
+
+### Tailwind v4 Integration
+
+Add custom animation to globals.css @theme:
+
+```css
+@theme {
+  /* Existing animations... */
+
+  /* Star animations */
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-drift-slow: drift 120s linear infinite;
+  --animate-drift-mid: drift 80s linear infinite;
+  --animate-drift-fast: drift 40s linear infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100vh); }
+}
+```
+
+Then use: `className="animate-twinkle"` or `className="animate-drift-slow"`
+
+---
+
+## Tooltip Z-Index
+
+### The Problem
+
+Tooltips may appear behind other UI elements when stacking contexts conflict. Common causes:
+- Parent elements with `transform`, `opacity < 1`, or `position: relative/absolute` create new stacking contexts
+- Random z-index values lead to "arms race" (z-index: 9999, then 99999...)
+
+### Recommended Pattern: Centralized Z-Index Scale
+
+Add to globals.css @theme:
+
+```css
+@theme {
+  /* Z-Index Scale - centralized layer management */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-notification: 800;
+  --z-max: 9999;
+}
+```
+
+### Usage in Components
+
+```tsx
+// Tooltip component
+<div
+  className="absolute"
+  style={{ zIndex: 'var(--z-tooltip)' }}
+>
+  {tooltipContent}
+</div>
+
+// Or with Tailwind arbitrary value
+<div className="absolute z-[var(--z-tooltip)]">
+  {tooltipContent}
+</div>
+```
+
+### Escaping Stacking Contexts
+
+For tooltips that must escape parent stacking contexts, use portal rendering:
+
+```tsx
+// Render tooltip at document.body level
+import { createPortal } from 'react-dom';
+
+function Tooltip({ children, content, position }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <div onMouseEnter={() => setIsOpen(true)} onMouseLeave={() => setIsOpen(false)}>
+        {children}
+      </div>
+      {isOpen && createPortal(
+        <div
+          className="fixed"
+          style={{
+            zIndex: 'var(--z-tooltip)',
+            top: position.y,
+            left: position.x
+          }}
+        >
+          {content}
+        </div>,
+        document.body
+      )}
+    </>
+  );
+}
+```
+
+### Existing Codebase Audit
+
+Check current z-index usage to ensure consistency:
+- Modal overlays should use `--z-modal-backdrop` and `--z-modal`
+- Dropdown menus should use `--z-dropdown`
+- Tooltips should use `--z-tooltip`
+
+---
+
+## Integration Notes
+
+### How New Controls Integrate with Existing System
+
+**Current architecture (no changes needed):**
+
+1. **User adjusts slider** -> `useLightSettings` hook updates state
+2. **State change** -> `buildFilterString()` generates CSS filter string
+3. **Preview** -> CSS filter applied to video element and photo previews
+4. **Capture** -> `captureFrameWithFilter()` reads computed CSS filter, applies to canvas via polyfill
+5. **Export** -> `exportPhotostrip()` applies CSS filter to canvas context
+
+**Extension for new controls:**
+
+1. Add new state to `LightSettings` interface in `/src/lib/filter-utils.ts`:
+   ```typescript
+   interface LightSettings {
+     brightness: number;      // existing
+     warmth: number;          // existing
+     contrast: number;        // NEW: 0.5 to 1.5, 1 = no change
+     saturation: number;      // NEW: 0.5 to 1.5, 1 = no change
+     shadows: number;         // NEW: -1 to 1, 0 = no change
+     highlights: number;      // NEW: -1 to 1, 0 = no change
+     blackPoint: number;      // NEW: -1 to 1, 0 = no change
+     tintColor: string | null;
+     tintIntensity: number;
+   }
+   ```
+
+2. Update `buildFilterString()` to include new filters in correct order
+
+3. Add sliders to light panel UI
+
+4. **No changes to capture or export** - they already read computed CSS filter
+
+### Starfield Integration
+
+- Create new component: `/src/components/landing/starfield.tsx`
+- Add to landing page layout (page.tsx or layout wrapper)
+- Use `position: fixed` with `pointer-events: none` to avoid interfering with UI
+- Ensure it's below main content in z-index (`--z-base` or negative)
+
+### What NOT to Add
+
+| Dont Add | Why |
+|----------|-----|
+| glfx.js | Current CSS filter approach works; WebGL adds complexity |
+| GSAP | Overkill for simple CSS animations |
+| Framer Motion for starfield | Pure CSS is more performant for this use case |
+| SVG filters for basic controls | CSS filters sufficient for v1.1 scope |
+| react-tooltip library | Native implementation with portal is simpler |
 
 ---
 
 ## Sources
 
 ### Official Documentation (HIGH confidence)
-- [Next.js 15.5 Release Notes](https://nextjs.org/blog/next-15-5)
-- [Tailwind CSS v4.0 Announcement](https://tailwindcss.com/blog/tailwindcss-v4)
-- [Fabric.js v6 Migration Guide](https://fabricjs.com/docs/old-docs/upgrade-guide/)
-- [glfx.js Documentation](https://evanw.github.io/glfx.js/docs/)
-- [Motion (Framer Motion) Documentation](https://motion.dev/)
+- [MDN CSS filter](https://developer.mozilla.org/en-US/docs/Web/CSS/filter) - Complete filter function reference
+- [MDN CSS filter contrast()](https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/contrast) - Contrast function syntax
+- [MDN backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter) - Related filter property
+- [Tailwind CSS Animation](https://tailwindcss.com/docs/animation) - v4 animation utilities
+- [web.dev Animation Performance](https://web.dev/animations-guide/) - GPU acceleration best practices
 
-### NPM Package Pages (HIGH confidence)
-- [react-webcam](https://www.npmjs.com/package/react-webcam) - v7.2.0, 307K weekly downloads
-- [fabric](https://www.npmjs.com/package/fabric) - v6.9.0, 237K weekly downloads
-- [html-to-image](https://www.npmjs.com/package/html-to-image) - v1.11.13, 1.6M monthly downloads
-- [jspdf](https://www.npmjs.com/package/jspdf) - v4.0.0, 4.9M weekly downloads
-- [zustand](https://zustand.docs.pmnd.rs/getting-started/comparison) - Official comparison docs
-- [react-dropzone](https://www.npmjs.com/package/react-dropzone) - v14.3.8
+### Community Resources (MEDIUM confidence)
+- [CSS-Tricks filter](https://css-tricks.com/almanac/properties/f/filter/) - Practical examples
+- [Smashing Magazine GPU Animation](https://www.smashingmagazine.com/2016/12/gpu-animation-doing-it-right/) - Composite layer optimization
+- [Keith Clark Pure CSS Starfield](https://codepen.io/keithclark/pen/DQdKbg) - Implementation pattern
+- [Josh Comeau Stacking Contexts](https://www.joshwcomeau.com/css/stacking-contexts/) - Z-index best practices
+- [CSS GPU Acceleration Guide](https://www.lexo.ch/blog/2025/01/boost-css-performance-with-will-change-and-transform-translate3d-why-gpu-acceleration-matters/) - will-change usage
 
-### Community Research (MEDIUM confidence)
-- [Fabric.js vs Konva.js Comparison](https://dev.to/lico/react-comparison-of-js-canvas-libraries-konvajs-vs-fabricjs-1dan)
-- [State Management in 2025](https://dev.to/hijazi313/state-management-in-2025-when-to-use-context-redux-zustand-or-jotai-2d2k)
-- [HTML-to-Image Solutions 2025](https://portalzine.de/best-html-to-canvas-solutions-in-2025/)
-- [WebGL Real-Time Effects](https://web.dev/articles/manipulating-live-effects)
+### Verified in Codebase (HIGH confidence)
+- `/src/lib/filter-utils.ts` - Current filter implementation
+- `/src/lib/export-utils.ts` - Canvas export with ctx.filter
+- `/src/lib/capture-utils.ts` - Frame capture with CSS filter
+- `/src/app/globals.css` - Existing @keyframes and @theme structure
+- `package.json` - context-filter-polyfill v0.3.23 already installed

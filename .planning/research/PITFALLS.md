@@ -1,7 +1,7 @@
 # Domain Pitfalls
 
 **Domain:** Web-based photobooth with webcam capture, real-time effects, and photostrip generation
-**Researched:** 2026-01-19
+**Researched:** 2026-01-19 (v1.0), 2026-01-22 (v1.1 additions)
 **Confidence:** HIGH (multiple authoritative sources cross-referenced)
 
 ---
@@ -497,6 +497,476 @@ Mistakes that cause annoyance but are relatively easy to fix.
 
 ---
 
+## v1.1 Feature Pitfalls
+
+Specific pitfalls for v1.1 polish features: CSS filters, star animation, Konva export, z-index, and sticker assets.
+
+**Added:** 2026-01-22
+
+---
+
+### Pitfall 14: CSS Filter Order Matters (v1.1)
+
+**What goes wrong:** Adding a new filter to an existing chain produces unexpected color results. For example, adding `grayscale()` after `sepia()` results in completely gray output instead of a toned monochrome effect.
+
+**Why it happens:** CSS filters are applied sequentially from left to right. Each filter operates on the output of the previous one, not the original image.
+
+**Current code example from `filter-utils.ts`:**
+```typescript
+// Filter order matters (per MDN): brightness -> sepia -> saturate -> hue-rotate
+filters.push(`brightness(${brightnessPercent}%)`);
+if (settings.warmth > 0) {
+  filters.push(`sepia(${sepiaPercent}%)`);
+  filters.push(`saturate(${saturatePercent}%)`);
+  filters.push(`hue-rotate(${hueShift}deg)`);
+}
+```
+
+**Warning signs:**
+- New filter produces gray/washed-out output unexpectedly
+- Color tones look different between preview and export
+- Warmth/coolness adjustments stop working after adding filters
+
+**Prevention:**
+1. Document the canonical filter order for this app: `brightness -> contrast -> sepia -> saturate -> hue-rotate -> grayscale -> blur`
+2. When adding new filters, insert them at the correct position in the chain, not just appended
+3. Create a test matrix with before/after screenshots for each filter combination
+4. Test both CSS preview and canvas export paths (they can behave differently in edge cases)
+
+**Phase recommendation:** Address in Filter Enhancement phase. Create a filter ordering utility function.
+
+**Sources:**
+- [MDN: CSS filter](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)
+- [CSS-Tricks: Filter](https://css-tricks.com/almanac/properties/f/filter/)
+
+---
+
+### Pitfall 15: CSS Filter Performance with Many Filters (v1.1)
+
+**What goes wrong:** Stacking 5+ filters causes visible lag during filter preview transitions, especially on mobile devices. Blur filters are the worst offenders.
+
+**Why it happens:** Most filters run on GPU, but blur and drop-shadow require multiple rendering passes. Complex filter chains force the browser to recalculate and repaint on every frame.
+
+**Warning signs:**
+- Preview transitions feel choppy (below 60fps)
+- Mobile devices get warm during filter browsing
+- Scrolling becomes janky when filter preview is visible
+
+**Prevention:**
+1. Limit filter chain to 4-5 operations maximum
+2. Avoid `blur()` in the main filter chain; use it sparingly for effects
+3. Apply `will-change: filter` only during active transitions, remove after
+4. For filter carousel, use static pre-rendered thumbnails instead of live CSS filters
+5. Consider `contain: strict` on the preview container to limit repaint scope
+
+**Detection code:**
+```typescript
+// Monitor filter performance
+const start = performance.now();
+element.style.filter = newFilterString;
+requestAnimationFrame(() => {
+  const duration = performance.now() - start;
+  if (duration > 16) console.warn('Filter application took', duration, 'ms');
+});
+```
+
+**Phase recommendation:** Monitor during Filter Enhancement phase. Add performance budget tests.
+
+**Sources:**
+- [web.dev: Understanding CSS filter effects](https://web.dev/articles/understanding-css)
+
+---
+
+### Pitfall 16: Star Animation Performance Issues (v1.1)
+
+**What goes wrong:** Converting the static star background to an animated starfield causes dropped frames and high CPU usage.
+
+**Why it happens:** The current implementation uses CSS `box-shadow` with 350 stars. Animating box-shadow is expensive because it triggers paint on every frame rather than running on the compositor.
+
+**Current implementation in `star-background.tsx`:**
+```typescript
+// 350 total stars across 3 layers using box-shadow
+const starLayers = useMemo(() => ({
+  small: generateStarShadow(200, 2000, 2000, 12345),
+  medium: generateStarShadow(100, 2000, 2000, 67890),
+  large: generateStarShadow(50, 2000, 2000, 11111, 'oklch(0.95 0.05 200 / 0.8)'),
+}), []);
+```
+
+**Warning signs:**
+- CPU usage spikes to 30%+ when animation starts
+- Fans spin up on laptops
+- Other UI interactions become sluggish
+- Animation stutters on page scroll
+
+**Prevention:**
+1. **Do not animate box-shadow directly.** Instead:
+   - Use `transform: translate()` to move the entire star layer (compositor-friendly)
+   - Or use Canvas API for particle-based animation
+2. For CSS approach, create a pseudo-element with the stars and animate its `transform` property only
+3. Use `will-change: transform` on animated layers
+4. Limit animation to 30fps instead of 60fps for subtle effects
+5. Consider using CSS `@keyframes` with `transform` only:
+
+```css
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-50px, -20px); }
+}
+.star-layer {
+  animation: drift 60s linear infinite;
+}
+```
+
+**Phase recommendation:** If adding animation, use transform-only approach. Test on low-end mobile before shipping.
+
+**Sources:**
+- [Tobias Ahlin: How to animate box-shadow with silky smooth performance](https://tobiasahlin.com/blog/how-to-animate-box-shadow/)
+- [CSS-Tricks: Animate box-shadow with silky smooth performance](https://css-tricks.com/animate-box-shadow-silky-smooth-performance/)
+
+---
+
+### Pitfall 17: Star Animation Battery Drain on Mobile (v1.1)
+
+**What goes wrong:** Animated starfield drains mobile battery quickly, even when the user isn't actively looking at the screen.
+
+**Why it happens:** `requestAnimationFrame` and CSS animations continue running even when the tab is in foreground but the device screen is off, or when the animation is scrolled out of view.
+
+**Warning signs:**
+- Users report battery drain
+- Mobile devices get warm in pocket after using app
+- Background tabs still consuming CPU
+
+**Prevention:**
+1. Use `requestAnimationFrame` which auto-pauses when tab is backgrounded
+2. Add Intersection Observer to pause when starfield is not visible:
+
+```typescript
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    ([entry]) => setIsVisible(entry.isIntersecting),
+    { threshold: 0 }
+  );
+  if (containerRef.current) observer.observe(containerRef.current);
+  return () => observer.disconnect();
+}, []);
+
+// Only animate when visible
+useEffect(() => {
+  if (!isVisible) return;
+  const animate = () => { /* ... */ };
+  const id = requestAnimationFrame(animate);
+  return () => cancelAnimationFrame(id);
+}, [isVisible]);
+```
+
+3. Add Page Visibility API check:
+```typescript
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseAnimation();
+  else resumeAnimation();
+});
+```
+
+4. Respect `prefers-reduced-motion` media query:
+```typescript
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (prefersReducedMotion) return; // Skip animation entirely
+```
+
+**Phase recommendation:** If adding canvas animation, implement visibility-based pausing from the start.
+
+**Sources:**
+- [MDN: requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
+- [MDN: Optimizing canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas)
+
+---
+
+### Pitfall 18: Konva Selection Handles in Export (v1.1 - KNOWN BUG)
+
+**What goes wrong:** When exporting the photostrip with stickers, the blue selection handles and rotation anchor from Konva's Transformer appear in the final image.
+
+**Root cause:** The current `export-modal.tsx` calls `stickerCanvasRef.current.toDataURL()` directly, which captures the entire stage including the visible Transformer component.
+
+**Current problematic code:**
+```typescript
+// In export-modal.tsx, line 127-128
+if (stickerCanvasRef?.current) {
+  const stickerDataUrl = stickerCanvasRef.current.toDataURL({ pixelRatio: 3 });
+  // ...
+}
+```
+
+The `StickerCanvas` component renders the Transformer when a sticker is selected:
+```typescript
+// In draggable-sticker.tsx, line 100-115
+{isSelected && (
+  <Transformer
+    ref={transformerRef}
+    enabledAnchors={['top-left', 'top-right', 'bottom-left', 'bottom-right']}
+    rotateEnabled={true}
+    keepRatio={true}
+  />
+)}
+```
+
+**Prevention strategies (choose one):**
+
+**Option A: Deselect before export**
+```typescript
+// In export-modal.tsx handleDownload()
+const handleDownload = async () => {
+  // Clear selection before export
+  onDeselectAll?.(); // Need to pass this callback from parent
+
+  // Wait for React to re-render without Transformer
+  await new Promise(resolve => setTimeout(resolve, 50));
+
+  const stickerDataUrl = stickerCanvasRef.current?.toDataURL({ pixelRatio: 3 });
+  // ... rest of export
+};
+```
+
+**Option B: Hide Transformer programmatically (RECOMMENDED)**
+```typescript
+// In sticker-canvas.tsx, modify toDataURL method
+toDataURL: (options?: { pixelRatio?: number }) => {
+  const stage = stageRef.current;
+  if (!stage) return null;
+
+  // Find and hide all Transformers
+  const transformers = stage.find('Transformer');
+  transformers.forEach(t => t.visible(false));
+
+  const dataUrl = stage.toDataURL(options);
+
+  // Restore Transformer visibility
+  transformers.forEach(t => t.visible(true));
+
+  return dataUrl;
+},
+```
+
+**Option C: Use Layer filtering**
+```typescript
+// Export only the sticker layer, not the transformer layer
+// Requires restructuring to put Transformer on separate layer
+```
+
+**Recommended approach:** Option B - hide Transformer in the `toDataURL` method. This encapsulates the fix in one place and doesn't require UI state changes.
+
+**Phase recommendation:** Fix this in the Export Bug Fix phase before any new features.
+
+**Sources:**
+- [Konva: Basic Transformer Demo](https://konvajs.org/docs/select_and_transform/Basic_demo.html)
+- [Konva: Canvas Export](https://konvajs.org/docs/react/Canvas_Export.html)
+
+---
+
+### Pitfall 19: Konva Export Image Quality Loss (v1.1)
+
+**What goes wrong:** Exported images look blurry or pixelated compared to the preview, especially stickers.
+
+**Why it happens:**
+1. `pixelRatio` too low for high-DPI displays
+2. Sticker canvas size doesn't match export canvas size
+3. SVG stickers rasterized at preview resolution, then upscaled
+
+**Current implementation:**
+```typescript
+// Export at 3x preview size (350px -> 1050px, but export canvas is 1200px)
+const stickerDataUrl = stickerCanvasRef.current.toDataURL({ pixelRatio: 3 });
+
+// Then drawn to fit 1200px export canvas
+ctx.drawImage(stickerImg, 0, 0, canvas.width, canvas.height);
+```
+
+**Warning signs:**
+- Stickers look soft/blurry in exported image
+- Fine details in stickers are lost
+- Different quality between desktop and mobile exports
+
+**Prevention:**
+1. Calculate pixelRatio based on actual export dimensions:
+```typescript
+const EXPORT_WIDTH = 1200;
+const PREVIEW_WIDTH = 350;
+const pixelRatio = EXPORT_WIDTH / PREVIEW_WIDTH; // ~3.43
+```
+
+2. Use `toDataURL({ pixelRatio })` with calculated ratio
+3. For SVG stickers, consider re-rendering at export time rather than scaling raster
+4. Test exports on high-DPI mobile devices (3x, 4x screens)
+
+**Phase recommendation:** Address alongside Transformer fix in Export Bug Fix phase.
+
+---
+
+### Pitfall 20: Z-Index Stacking Context Issues (v1.1)
+
+**What goes wrong:** New UI elements (modals, tooltips, dropdown menus) appear behind the photostrip preview or sticker canvas instead of on top.
+
+**Why it happens:** CSS properties like `transform`, `opacity < 1`, `filter`, and `backdrop-filter` create new stacking contexts. Elements inside a stacking context cannot escape above elements in a sibling stacking context, regardless of z-index value.
+
+**Current code creating stacking contexts:**
+```tsx
+// In editor/page.tsx - backdrop-filter creates stacking context
+<div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10">
+
+// Modals use z-50 but may still layer incorrectly
+<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+```
+
+**Warning signs:**
+- Modal backdrop appears but content is hidden
+- Dropdown menus clip at container boundaries
+- Tooltips render behind other elements
+- z-index values keep escalating (z-9999)
+
+**Prevention:**
+1. **Use `isolation: isolate`** on containers that need their own stacking context without side effects:
+```css
+.preview-container {
+  isolation: isolate;
+}
+```
+
+2. Keep modals and overlays at the root level, not nested inside transformed containers:
+```tsx
+// Good: Modal portal renders at body level
+createPortal(<Modal />, document.body)
+
+// Bad: Modal nested inside transformed container
+<div style={{ transform: 'scale(1)' }}>
+  <Modal /> {/* Will be trapped in stacking context */}
+</div>
+```
+
+3. Establish z-index scale in design system:
+```css
+:root {
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+```
+
+4. Document which components create stacking contexts (search for: transform, filter, opacity, backdrop-filter, will-change)
+
+**Phase recommendation:** Audit z-index usage before adding any new overlay components.
+
+**Sources:**
+- [Josh W. Comeau: What The Heck, z-index??](https://www.joshwcomeau.com/css/stacking-contexts/)
+- [Philip Walton: What No One Told You About Z-Index](https://philipwalton.com/articles/what-no-one-told-you-about-z-index/)
+- [web.dev: Z-index and stacking contexts](https://web.dev/learn/css/z-index)
+
+---
+
+### Pitfall 21: Sticker Asset Bundle Size Bloat (v1.1)
+
+**What goes wrong:** Adding 20+ new sticker SVGs significantly increases initial page load time and JavaScript bundle size.
+
+**Why it happens:** If SVGs are imported as React components (via SVGR or similar), each SVG is inlined into the JavaScript bundle. 40 stickers at 5KB each = 200KB added to bundle.
+
+**Current implementation:**
+```typescript
+// In sticker-assets.ts - SVGs loaded from public/ folder
+export const STICKERS: Sticker[] = [
+  { id: 'star-eyes', src: '/stickers/star-eyes.svg', /* ... */ },
+  // 40+ stickers
+];
+```
+
+The current approach using `/public/stickers/` paths is good - SVGs are loaded on-demand as images, not bundled. But risks emerge if:
+- Someone refactors to use `import StarEyes from './stickers/star-eyes.svg'`
+- SVG optimization is skipped
+- Large/complex SVGs are added
+
+**Warning signs:**
+- Bundle analyzer shows stickers in main chunk
+- Initial page load > 3 seconds on 3G
+- Sticker picker feels slow to open
+
+**Prevention:**
+1. Keep SVGs in `/public/` folder, load as `<img src>` or Konva Image
+2. Run SVGO on all new stickers before adding:
+```bash
+npx svgo --multipass stickers/*.svg
+```
+
+3. Set size budget: max 10KB per sticker, max 500KB total sticker folder
+4. Add build-time check:
+```javascript
+// In CI or build script
+const stickerSize = getDirectorySize('./public/stickers');
+if (stickerSize > 500 * 1024) throw new Error('Sticker folder exceeds 500KB');
+```
+
+5. Consider sprite sheets for related sticker sets to reduce HTTP requests
+
+**Phase recommendation:** Establish asset budget before adding new stickers in Sticker Enhancement phase.
+
+**Sources:**
+- [LogRocket: How to import SVGs into your Next.js apps](https://blog.logrocket.com/import-svgs-next-js-apps/)
+- [FrontendTools: 7 Ways to Optimize SVGs](https://www.frontendtools.tech/blog/optimizing-svgs-web-performance-scalability)
+
+---
+
+### Pitfall 22: Sticker Loading Performance (v1.1)
+
+**What goes wrong:** Sticker picker shows blank squares while images load, or stickers appear slowly one-by-one when picker opens.
+
+**Why it happens:** Each sticker is a separate HTTP request. Browser limits concurrent requests per domain (typically 6). 40 stickers = queueing.
+
+**Warning signs:**
+- Visible loading jank when opening sticker picker
+- Network waterfall shows sequential sticker loads
+- CLS (Cumulative Layout Shift) from images popping in
+
+**Prevention:**
+1. Preload visible stickers on page load:
+```tsx
+// In _app.tsx or layout
+STICKERS.slice(0, 12).forEach(s => {
+  const link = document.createElement('link');
+  link.rel = 'preload';
+  link.as = 'image';
+  link.href = s.src;
+  document.head.appendChild(link);
+});
+```
+
+2. Add explicit dimensions to prevent CLS:
+```tsx
+<img
+  src={sticker.src}
+  width={sticker.defaultWidth}
+  height={sticker.defaultWidth} // or calculate from aspect
+  loading="lazy"
+/>
+```
+
+3. Implement virtualized list for 40+ stickers (only render visible)
+4. Use `loading="lazy"` for below-fold stickers
+5. Add skeleton/placeholder while loading:
+```tsx
+const [loaded, setLoaded] = useState(false);
+<div className="relative">
+  {!loaded && <div className="skeleton w-12 h-12" />}
+  <img
+    onLoad={() => setLoaded(true)}
+    className={loaded ? '' : 'invisible'}
+  />
+</div>
+```
+
+**Phase recommendation:** Implement preloading and skeleton states in Sticker Enhancement phase.
+
+---
+
 ## Phase-Specific Warnings
 
 | Phase | Topic | Likely Pitfall | Mitigation |
@@ -511,6 +981,56 @@ Mistakes that cause annoyance but are relatively easy to fix.
 | 3 | External Assets | CORS/tainted canvas | Host assets or use proper CORS headers |
 | 4 | Export Quality | Blurry output | Use scale:3, toBlob, test DPI |
 | 4 | PDF Generation | Quality loss | html2canvas scale option |
+
+### v1.1 Phase-Specific Warnings
+
+| Phase Topic | Likely Pitfall | Mitigation |
+|-------------|---------------|------------|
+| Export bug fix | Transformer still visible in edge cases | Test: select sticker, click export immediately |
+| New CSS filters | Filter order breaks warmth adjustment | Insert new filters at documented position |
+| Star animation | Battery drain complaints | Default to static, opt-in to animated |
+| Z-index layers | New tooltip/dropdown trapped behind preview | Use portal pattern, audit stacking contexts |
+| New stickers | Slow picker, bundle bloat | Asset budget + lazy loading + preload first row |
+
+---
+
+## v1.1 Prevention Summary
+
+Quick checklist before implementing v1.1 features:
+
+### Before Adding New CSS Filters
+- [ ] Document canonical filter order
+- [ ] Test filter order combinations (screenshot matrix)
+- [ ] Verify both CSS preview and canvas export produce same result
+- [ ] Test performance on mobile (watch for jank)
+- [ ] Limit chain to 4-5 filters max
+
+### Before Adding Star Animation
+- [ ] Use `transform` only, not box-shadow animation
+- [ ] Add Intersection Observer to pause when off-screen
+- [ ] Respect `prefers-reduced-motion`
+- [ ] Test battery usage on mobile (run for 5 minutes, measure drain)
+- [ ] Consider keeping static version as option
+
+### Before Fixing Konva Export Bug
+- [ ] Implement Transformer hiding in `toDataURL` method
+- [ ] Test with multiple stickers selected
+- [ ] Test with no stickers (should not break)
+- [ ] Verify pixelRatio calculation matches export dimensions
+- [ ] Test on high-DPI devices
+
+### Before Adding Z-Index Layers
+- [ ] Audit existing stacking contexts (`transform`, `filter`, `opacity`, `backdrop-filter`)
+- [ ] Establish z-index scale in CSS variables
+- [ ] Keep modals/overlays at DOM root level
+- [ ] Test with all modal combinations open
+
+### Before Adding New Stickers
+- [ ] Run SVGO on all new SVGs
+- [ ] Verify each SVG < 10KB
+- [ ] Verify total stickers folder < 500KB
+- [ ] Add skeleton loading states
+- [ ] Test sticker picker open time (< 200ms to first paint)
 
 ---
 
@@ -572,3 +1092,27 @@ Before each phase is complete, verify:
 ### Next.js/React
 - [Next.js - Hydration Error](https://nextjs.org/docs/messages/react-hydration-error)
 - [Memory Leaks in React](https://medium.com/@90mandalchandan/understanding-and-managing-memory-leaks-in-react-applications-bcfcc353e7a5)
+
+### v1.1 Feature Sources
+
+#### Konva/React-Konva
+- [Konva: Canvas Export](https://konvajs.org/docs/react/Canvas_Export.html)
+- [Konva: Transformer Basic Demo](https://konvajs.org/docs/select_and_transform/Basic_demo.html)
+- [Konva: High Quality Export](https://konvajs.org/docs/data_and_serialization/High-Quality-Export.html)
+
+#### CSS Performance
+- [MDN: CSS filter](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)
+- [web.dev: Understanding CSS filter effects](https://web.dev/articles/understanding-css)
+- [Tobias Ahlin: How to animate box-shadow](https://tobiasahlin.com/blog/how-to-animate-box-shadow/)
+
+#### Animation & Battery
+- [MDN: requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
+- [MDN: Optimizing canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas)
+
+#### Z-Index
+- [Josh W. Comeau: What The Heck, z-index??](https://www.joshwcomeau.com/css/stacking-contexts/)
+- [Philip Walton: What No One Told You About Z-Index](https://philipwalton.com/articles/what-no-one-told-you-about-z-index/)
+
+#### SVG Optimization
+- [LogRocket: How to import SVGs into your Next.js apps](https://blog.logrocket.com/import-svgs-next-js-apps/)
+- [FrontendTools: 7 Ways to Optimize SVGs](https://www.frontendtools.tech/blog/optimizing-svgs-web-performance-scalability)

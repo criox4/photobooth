@@ -1,8 +1,8 @@
 # Architecture Patterns
 
 **Domain:** Web-based photobooth with photostrip creation
-**Researched:** 2026-01-19
-**Confidence:** HIGH (verified with multiple sources)
+**Researched:** 2026-01-19 (updated 2026-01-22 for v1.1 integration)
+**Confidence:** HIGH (verified with multiple sources + direct codebase analysis)
 
 ## Recommended Architecture
 
@@ -95,6 +95,331 @@
    -> For PDF: jsPDF.addImage(canvasDataURL)
    -> Browser download triggered
 ```
+
+---
+
+## v1.1 Integration Analysis
+
+**Context:** Adding polish features to existing v1.0 photobooth application.
+**Features:** Image controls, star animation, sticker export bug fix, tooltip z-index
+
+### Current Architecture (v1.0)
+
+The implemented architecture matches the recommended pattern with these specifics:
+
+```
+src/
+  app/
+    page.tsx              # Landing page with StarBackground
+    capture/page.tsx      # Webcam + filter pipeline
+    editor/page.tsx       # Composition canvas + toolbox
+  components/
+    camera/               # WebcamCapture, FilterPipeline, Countdown
+    editor/               # StickerCanvas, PhotostripPreview, Pickers
+    ui/                   # StarBackground, NeonButton, etc.
+    layout/               # BaseLayout (contains StarBackground)
+  hooks/
+    use-camera.ts         # Webcam access
+    use-light-settings.ts # Filter state management
+    use-stickers.ts       # Sticker placement state
+  lib/
+    filter-utils.ts       # CSS filter string composition
+    export-utils.ts       # Canvas-based export
+    photo-filter-presets.ts # Preset filter definitions
+```
+
+---
+
+## Image Controls Integration
+
+### Current Implementation
+
+CSS filters are managed at two levels:
+
+1. **Capture-time lighting** (`/src/lib/filter-utils.ts`):
+   - `buildFilterString()` constructs CSS filter chain from `LightSettings`
+   - Supports: `brightness()`, `sepia()`, `saturate()`, `hue-rotate()`
+   - Applied to video element via `style.filter`
+   - Order follows MDN recommendation: brightness -> sepia -> saturate -> hue-rotate
+
+2. **Editor-time filters** (`/src/lib/photo-filter-presets.ts`):
+   - Static presets with pre-composed `cssFilter` strings
+   - Applied to `<img>` elements in `PhotostripPreview`
+   - Same filter applied during canvas export via `ctx.filter`
+
+### Extension Approach
+
+**Recommended: Extend `LightSettings` interface**
+
+The existing `LightSettings` interface in `filter-utils.ts` can be extended for new image controls:
+
+```typescript
+export interface LightSettings {
+  brightness: number;      // existing: 0.5-1.5
+  warmth: number;          // existing: -1 to 1
+  tintColor: string | null; // existing
+  tintIntensity: number;   // existing
+  // NEW CONTROLS:
+  contrast: number;        // 0.5-1.5, default 1
+  saturation: number;      // 0-2, default 1
+  exposure: number;        // -1 to 1, default 0 (maps to brightness boost)
+}
+```
+
+The `buildFilterString()` function already handles composing multiple filters in the correct order. Extend it to include:
+- `contrast()` after brightness
+- `saturate()` - already implemented for warmth, generalize it
+
+### State Management
+
+State lives in `use-light-settings.ts` hook. The pattern is already established:
+- Discriminated union not needed here (simple value updates)
+- `DEFAULT_LIGHT_SETTINGS` provides reset target
+- Presets (`LIGHT_PRESETS[]`) bundle related values
+
+**No new state management patterns needed** - extend existing hook.
+
+### Components to Modify
+
+| File | Change |
+|------|--------|
+| `/src/lib/filter-utils.ts` | Add new properties to `LightSettings`, extend `buildFilterString()` |
+| `/src/hooks/use-light-settings.ts` | Add state and handlers for new controls |
+| `/src/components/camera/light-panel.tsx` | Add new sliders to "Image" tab |
+
+---
+
+## Star Animation Integration
+
+### Landing Page Component
+
+The star background already exists at `/src/components/ui/star-background.tsx`:
+- Uses CSS box-shadow technique (350 stars across 3 size layers)
+- Position: `fixed inset-0` with `pointer-events-none`
+- Stars generated deterministically via seeded random (consistent across renders)
+- Used in: `BaseLayout`, `EditorContent`, `EditorLoadingFallback`
+
+### Performance Considerations
+
+**Current state: Static (no animation)**
+
+The box-shadow technique is GPU-friendly but animating 350 individual shadows would be expensive.
+
+**Recommended approach: CSS transform animation on container**
+
+Animate the entire star layer with a slow translate/scale cycle rather than individual stars:
+
+```css
+@keyframes star-drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-20px, 10px) scale(1.02);
+  }
+}
+```
+
+This creates subtle parallax motion without repainting shadows.
+
+**Alternative: Add twinkle via opacity**
+
+Create a second small set of "twinkle" stars with opacity animation:
+
+```css
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+```
+
+Apply different animation-delay values to create staggered effect.
+
+### Components to Modify
+
+| File | Change |
+|------|--------|
+| `/src/app/globals.css` | Add `star-drift` and/or `twinkle` keyframes |
+| `/src/components/ui/star-background.tsx` | Apply animation class to star layers |
+
+**Optional enhancement:** Make animation prop-controlled (`animate?: boolean`) so editor pages can disable for performance.
+
+---
+
+## Export Bug Analysis
+
+### Root Cause
+
+The bug occurs when a sticker is selected at export time.
+
+**Code path:**
+1. `ExportModal` calls `stickerCanvasRef.current.toDataURL({ pixelRatio: 3 })`
+2. `StickerCanvas.toDataURL()` calls `stage.toDataURL(options)`
+3. Konva's `Stage.toDataURL()` renders ALL visible elements, including `Transformer`
+
+**Location of issue:** `/src/components/editor/draggable-sticker.tsx` lines 100-116:
+
+```tsx
+{isSelected && (
+  <Transformer
+    ref={transformerRef}
+    // ... Transformer is rendered and therefore exported
+  />
+)}
+```
+
+The `Transformer` component renders visible resize handles and rotation controls. When `isSelected === true` at export time, these handles appear in the exported image.
+
+### Fix Approach
+
+**Option A: Deselect before export (simplest)**
+
+In `ExportModal.handleDownload()`, deselect stickers before capturing:
+
+```typescript
+// Before calling toDataURL
+selectSticker(null); // or pass a deselector callback to ExportModal
+await new Promise(r => setTimeout(r, 50)); // Allow React to re-render
+const stickerDataUrl = stickerCanvasRef.current.toDataURL({ pixelRatio: 3 });
+```
+
+This requires passing `selectSticker` to `ExportModal` or exposing a `deselectAll()` method.
+
+**Option B: Exclude Transformer from export (Konva-native)**
+
+Konva nodes can be excluded from export by setting `listening: false` and using a custom export function. However, the cleaner approach is to use Konva's export filtering:
+
+```typescript
+// In StickerCanvas, create export-specific method:
+toDataURL: (options?: { pixelRatio?: number }) => {
+  const stage = stageRef.current;
+  if (!stage) return null;
+
+  // Temporarily hide all Transformers
+  stage.find('Transformer').forEach(t => t.visible(false));
+  const dataUrl = stage.toDataURL(options);
+  stage.find('Transformer').forEach(t => t.visible(true));
+
+  return dataUrl;
+}
+```
+
+**Recommended: Option A** - deselect before export. It's simpler, requires fewer changes, and matches user expectation (export should reflect "final" state without editing UI).
+
+### Components to Modify
+
+| File | Change |
+|------|--------|
+| `/src/app/editor/page.tsx` | Pass `selectSticker` to `ExportModal` |
+| `/src/components/editor/export-modal.tsx` | Call `selectSticker(null)` before `toDataURL()` |
+
+**Alternative location (Option B):**
+
+| File | Change |
+|------|--------|
+| `/src/components/editor/sticker-canvas.tsx` | Modify `toDataURL()` to hide Transformers |
+
+---
+
+## Tooltip Z-Index Fix
+
+### Issue
+
+Current tooltips use native HTML `title` attribute (found in):
+- `/src/app/editor/page.tsx` line 224: `title="Expand preview"`
+- `/src/components/camera/light-panel.tsx` lines 158, 302: preset/tint buttons
+- `/src/components/editor/layout-picker.tsx` line 36
+- `/src/components/editor/sticker-picker.tsx` line 71
+- `/src/components/editor/background-picker.tsx` line 78
+
+**Native `title` attributes cannot be styled with CSS.** The browser controls their rendering, z-index, and timing. If tooltips are appearing behind other elements, this is browser behavior that cannot be fixed with CSS z-index.
+
+### Solution
+
+**Observation needed:** The milestone mentions "tooltip z-index" but native titles don't have z-index issues - they render in browser chrome layer above all page content.
+
+If the issue is something else (e.g., custom hover labels like the `<span>` elements in `light-panel.tsx` lines 160-162), those use:
+```tsx
+<span className="absolute -bottom-7 ... opacity-0 group-hover:opacity-100 pointer-events-none">
+```
+
+These ARE styled elements and could have z-index issues if:
+1. They overflow a container with `overflow: hidden`
+2. A parent has a lower stacking context
+
+**Fix for styled hover labels:**
+```css
+.group:hover .tooltip-label {
+  z-index: 50; /* Above other UI but below modals */
+}
+```
+
+### Components to Investigate
+
+| File | Check |
+|------|-------|
+| `/src/components/camera/light-panel.tsx` | Hover labels on preset/tint buttons (lines 160-162, 316-318) |
+| Parent containers | Look for `overflow: hidden` or stacking context issues |
+
+---
+
+## v1.1 Build Order
+
+Based on dependencies and isolation:
+
+1. **Star Animation** (isolated)
+   - No dependencies on other features
+   - Only touches CSS and star-background component
+   - Can be developed and tested independently
+
+2. **Image Controls** (independent)
+   - Extends existing filter system
+   - Self-contained in light-settings hooks
+   - No interaction with sticker system
+
+3. **Tooltip Z-Index** (investigation first)
+   - Needs verification of actual issue (native vs styled)
+   - Quick CSS fix once identified
+
+4. **Sticker Export Bug** (last)
+   - Requires understanding export flow
+   - Simple fix once approach chosen
+   - Test thoroughly with different sticker states
+
+**Rationale for order:**
+- Star and Image controls are independent, can parallelize
+- Tooltip needs investigation to understand scope
+- Export bug is clearly scoped, save for last as it touches export flow
+
+---
+
+## v1.1 Components to Modify
+
+### Full Change Summary
+
+| Component | Feature | Change Type |
+|-----------|---------|-------------|
+| `/src/app/globals.css` | Star Animation | Add keyframes |
+| `/src/components/ui/star-background.tsx` | Star Animation | Apply animation class |
+| `/src/lib/filter-utils.ts` | Image Controls | Extend interface + function |
+| `/src/hooks/use-light-settings.ts` | Image Controls | Add state for new controls |
+| `/src/components/camera/light-panel.tsx` | Image Controls | Add slider UI |
+| `/src/app/editor/page.tsx` | Export Bug | Pass selectSticker prop |
+| `/src/components/editor/export-modal.tsx` | Export Bug | Deselect before export |
+| TBD | Tooltip | Depends on investigation |
+
+### No New Components Needed
+
+All features integrate into existing components. No new files required.
+
+### Architecture Patterns Preserved
+
+- CSS filter composition pattern (extend, don't replace)
+- Hook-based state management (extend existing hooks)
+- Component props for configuration (animation toggle)
+- Canvas export via refs (maintain existing pattern)
+
+---
 
 ## Patterns to Follow
 
@@ -366,79 +691,19 @@ npm install jspdf
 | **State** | React Context + useReducer | Consider Zustand if state grows |
 | **Export Size** | Single photostrip | Web Workers for batch exports |
 
-## Build Order Implications
+## v1.1 Risk Assessment
 
-Based on component dependencies, recommended build order:
-
-### Phase 1: Capture Foundation
-Build order within phase:
-1. **Basic webcam display** - Must work first
-2. **CSS filter pipeline** - Adds virtual ring light
-3. **Countdown + capture** - Completes capture flow
-4. **Photo storage** - State management basics
-
-Dependencies: None (foundation layer)
-
-### Phase 2: Editor Core
-Build order within phase:
-1. **Composition canvas** - Needs photos from Phase 1
-2. **Layout system** - Photo slot positioning
-3. **Background selection** - First customization
-4. **Sticker system** - Drag/drop decorations
-5. **History (undo/redo)** - Needs editor actions to track
-
-Dependencies: Phase 1 (needs captured photos)
-
-### Phase 3: Export & Polish
-Build order within phase:
-1. **PNG/JPG export** - Core deliverable
-2. **Size presets** - Multiple output dimensions
-3. **PDF export** - Additional format
-4. **Download UX** - Progress indicators
-
-Dependencies: Phase 2 (needs completed composition)
-
-## File Structure Recommendation
-
-```
-src/
-  components/
-    capture/
-      WebcamCapture.tsx
-      FilterPipeline.tsx
-      CountdownOverlay.tsx
-      CaptureButton.tsx
-    editor/
-      CompositionCanvas.tsx
-      ToolboxPanel.tsx
-      BackgroundPicker.tsx
-      StickerPicker.tsx
-      LayoutPicker.tsx
-    export/
-      ExportDialog.tsx
-      FormatSelector.tsx
-      SizeSelector.tsx
-  hooks/
-    useWebcam.ts
-    usePhotoSession.ts
-    useEditorHistory.ts
-    useExport.ts
-  lib/
-    filters.ts          # CSS filter string builders
-    layouts.ts          # Photostrip layout definitions
-    export.ts           # Export utilities
-  stores/
-    sessionStore.ts     # Photo session state
-    editorStore.ts      # Editor state
-  assets/
-    backgrounds/
-    stickers/
-    frames/
-```
+| Feature | Risk | Mitigation |
+|---------|------|------------|
+| Image Controls | LOW | Extends proven pattern |
+| Star Animation | LOW | CSS-only, easy rollback |
+| Export Bug | LOW | Clear root cause identified |
+| Tooltip | MEDIUM | Needs investigation to scope |
 
 ## Sources
 
 **Primary sources (HIGH confidence):**
+- Direct codebase analysis (v1.1 integration)
 - [react-konva documentation](https://konvajs.org/docs/react/index.html)
 - [Konva undo/redo](https://konvajs.org/docs/react/Undo-Redo.html)
 - [react-webcam npm](https://www.npmjs.com/package/react-webcam)
