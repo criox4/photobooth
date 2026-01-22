@@ -84,9 +84,6 @@ export function LightPanel({
   const [activeTab, setActiveTab] = useState<Tab>('image');
   const [imageSubTab, setImageSubTab] = useState<ImageSubTab>('basic');
 
-  // Total modified count for reset button
-  const totalModifiedCount = imageControlsModifiedCount + advancedToneModifiedCount;
-
   // Combined reset handler - resets image controls, tone controls, and light settings
   const handleResetAllControls = () => {
     onResetAllImageControls();
@@ -370,8 +367,7 @@ export function LightPanel({
               {/* Global Reset All button */}
               <button
                 onClick={handleResetAllControls}
-                disabled={totalModifiedCount === 0}
-                className="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-sm font-medium text-white/70 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white/5"
+                className="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-sm font-medium text-white/70"
               >
                 Reset All
               </button>
