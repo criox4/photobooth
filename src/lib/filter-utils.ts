@@ -117,6 +117,27 @@ export const LIGHT_PRESETS: LightPreset[] = [
 ];
 
 /**
+ * Image controls for basic adjustments (contrast, saturation, exposure)
+ */
+export interface ImageControls {
+  /** Contrast: 50-150 (100 = no change), maps to CSS contrast() */
+  contrast: number;
+  /** Saturation: 0-200 (100 = no change), maps to CSS saturate() */
+  saturation: number;
+  /** Exposure: 50-150 (100 = no change), maps to CSS brightness() */
+  exposure: number;
+}
+
+/**
+ * Default image controls (no adjustment)
+ */
+export const DEFAULT_IMAGE_CONTROLS: ImageControls = {
+  contrast: 100,
+  saturation: 100,
+  exposure: 100,
+};
+
+/**
  * Build a CSS filter string from light settings
  *
  * Filter order matters (per MDN): brightness -> sepia -> saturate -> hue-rotate
@@ -159,4 +180,44 @@ export function buildFilterString(settings: LightSettings): string {
   }
 
   return filters.join(' ');
+}
+
+/**
+ * Build a combined CSS filter string from light settings and image controls
+ *
+ * Filter order (per RESEARCH.md): exposure (brightness) -> contrast -> saturation -> light settings
+ * This order applies fundamental adjustments first, then tonal, then color, then warmth/tint.
+ *
+ * @param lightSettings - The light settings to apply
+ * @param imageControls - The image controls to apply
+ * @returns Combined CSS filter string or 'none' if all defaults
+ */
+export function buildCombinedFilterString(
+  lightSettings: LightSettings,
+  imageControls: ImageControls
+): string {
+  const filters: string[] = [];
+
+  // Image controls first: exposure -> contrast -> saturation
+  // Only add if value differs from default (100)
+  if (imageControls.exposure !== 100) {
+    filters.push(`brightness(${imageControls.exposure}%)`);
+  }
+
+  if (imageControls.contrast !== 100) {
+    filters.push(`contrast(${imageControls.contrast}%)`);
+  }
+
+  if (imageControls.saturation !== 100) {
+    filters.push(`saturate(${imageControls.saturation}%)`);
+  }
+
+  // Then add light settings filters
+  const lightFilters = buildFilterString(lightSettings);
+  if (lightFilters !== 'none') {
+    filters.push(lightFilters);
+  }
+
+  // Return 'none' if no filters applied
+  return filters.length === 0 ? 'none' : filters.join(' ');
 }
