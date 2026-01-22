@@ -87,10 +87,11 @@ export function LightPanel({
   // Total modified count for reset button
   const totalModifiedCount = imageControlsModifiedCount + advancedToneModifiedCount;
 
-  // Combined reset handler
+  // Combined reset handler - resets image controls, tone controls, and light settings
   const handleResetAllControls = () => {
     onResetAllImageControls();
     onResetAllAdvancedTone();
+    onReset(); // Also reset light settings (brightness, temperature, etc.)
   };
 
   const getPresetGradient = (preset: LightPreset) => {
@@ -535,13 +536,6 @@ export function LightPanel({
         </div>
       </div>
 
-      {/* Reset button */}
-      <button
-        onClick={onReset}
-        className="text-base text-white/40 hover:text-white/70 transition-colors py-3 text-center"
-      >
-        Reset to defaults
-      </button>
     </div>
   );
 }
