@@ -2,7 +2,7 @@ export interface Sticker {
   id: string;
   name: string;
   src: string; // Path to SVG in public/
-  category: 'kawaii' | 'space' | 'fun' | 'cursed' | 'flork';
+  category: 'kawaii' | 'space' | 'fun' | 'moods' | 'flork';
   defaultWidth: number; // Default width when placed (in pixels)
 }
 
@@ -114,84 +114,84 @@ export const STICKERS: Sticker[] = [
     id: 'cursed-pleading',
     name: 'Pleading',
     src: '/stickers/cursed-pleading.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-smug',
     name: 'Smug',
     src: '/stickers/cursed-smug.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-flushed',
     name: 'Flushed',
     src: '/stickers/cursed-flushed.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-heart-eyes',
     name: 'Heart Eyes',
     src: '/stickers/cursed-heart-eyes.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-crying',
     name: 'Crying',
     src: '/stickers/cursed-crying.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-sunglasses',
     name: 'Sunglasses',
     src: '/stickers/cursed-sunglasses.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-uwu',
     name: 'UwU',
     src: '/stickers/cursed-uwu.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-angry',
     name: 'Angry',
     src: '/stickers/cursed-angry.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-think',
     name: 'Think',
     src: '/stickers/cursed-think.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-sleepy',
     name: 'Sleepy',
     src: '/stickers/cursed-sleepy.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-shocked',
     name: 'Shocked',
     src: '/stickers/cursed-shocked.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
   {
     id: 'cursed-party',
     name: 'Party',
     src: '/stickers/cursed-party.svg',
-    category: 'cursed',
+    category: 'moods',
     defaultWidth: 60,
   },
 
