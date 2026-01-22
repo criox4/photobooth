@@ -15,9 +15,9 @@ Requirements for v1.1 Polish & Enhancement release. Each maps to roadmap phases.
 
 ### Image Controls
 
-- [ ] **IMG-01**: User can adjust Contrast via slider (-50 to +50 range)
-- [ ] **IMG-02**: User can adjust Saturation via slider (-100 to +100 range)
-- [ ] **IMG-03**: User can adjust Exposure via slider
+- [x] **IMG-01**: User can adjust Contrast via slider (-50 to +50 range)
+- [x] **IMG-02**: User can adjust Saturation via slider (-100 to +100 range)
+- [x] **IMG-03**: User can adjust Exposure via slider
 - [ ] **IMG-04**: User can adjust Shadows via slider
 - [ ] **IMG-05**: User can adjust Highlights via slider
 - [ ] **IMG-06**: User can adjust Black Point via slider
@@ -60,9 +60,9 @@ Deferred to future releases.
 | FIX-01 | Phase 8 | Complete |
 | FIX-02 | Phase 8 | Complete |
 | FIX-03 | Phase 8 | Complete |
-| IMG-01 | Phase 9 | Pending |
-| IMG-02 | Phase 9 | Pending |
-| IMG-03 | Phase 9 | Pending |
+| IMG-01 | Phase 9 | Complete |
+| IMG-02 | Phase 9 | Complete |
+| IMG-03 | Phase 9 | Complete |
 | IMG-04 | Phase 10 | Pending |
 | IMG-05 | Phase 10 | Pending |
 | IMG-06 | Phase 10 | Pending |

@@ -88,7 +88,7 @@ Last session: 2026-01-22
 Stopped at: Completed 09-02-PLAN.md (Phase 9 complete)
 Resume file: None
 
-**Next step:** Begin Phase 10 (Sticker System) planning
+**Next step:** `/gsd:discuss-phase 10` to plan Advanced Image Controls
 
 ---
 *v1.1 milestone started 2026-01-22*
