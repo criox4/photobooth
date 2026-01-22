@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 ## Current Position
 
 Phase: 8 of 12 (Bug Fixes)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-01-22 — Roadmap created for v1.1
+Plan: 1 of TBD in current phase
+Status: In progress
+Last activity: 2026-01-22 — Completed 08-01-PLAN.md (UI/Export Bug Fixes)
 
 Progress: [##########----------] 58% (v1.0 complete, v1.1 starting)
 
@@ -25,7 +25,10 @@ Progress: [##########----------] 58% (v1.0 complete, v1.1 starting)
 - Total execution time: ~2.0 hours
 - Timeline: 3 days (2026-01-19 to 2026-01-21)
 
-**v1.1:** Not started
+**v1.1:**
+- Plans completed: 1
+- Average duration: 1 min
+- Total time: 1 min
 
 *Detailed metrics in milestones/v1.0-ROADMAP.md*
 
@@ -36,7 +39,9 @@ Progress: [##########----------] 58% (v1.0 complete, v1.1 starting)
 Key decisions for v1.0 documented in PROJECT.md Key Decisions table.
 
 v1.1 decisions:
-- (none yet)
+- **08-01:** Use CSS custom properties for z-index scale rather than Tailwind config
+- **08-01:** Hide Transformers via visibility toggle rather than conditional rendering
+- **08-01:** Apply z-index via inline styles for tooltip spans to avoid Tailwind arbitrary value issues
 
 ### Patterns Established
 
@@ -48,6 +53,11 @@ Patterns from v1.0 carry forward:
 - Konva for sticker drag/resize/rotate
 - CSS filters via buildFilterString() for preview and export
 
+v1.1 patterns added:
+- **08-01:** CSS custom properties for z-index scale (--z-tooltip, --z-modal, etc.)
+- **08-01:** Konva stage.find() for element visibility control during export
+- **08-01:** min-w-0 pattern for flexbox text overflow prevention
+
 ### Pending Todos
 
 None.
@@ -58,11 +68,11 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-01-22
-Stopped at: v1.1 roadmap created
+Last session: 2026-01-22 11:31
+Stopped at: Completed 08-01-PLAN.md
 Resume file: None
 
-**Next step:** `/gsd:plan-phase 8` to plan Bug Fixes phase
+**Next step:** Continue with additional bug fixes or proceed to next phase
 
 ---
 *v1.1 milestone started 2026-01-22*
