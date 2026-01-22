@@ -157,7 +157,10 @@ export function LightPanel({
                       }}
                       title={preset.name}
                     >
-                      <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 text-xs text-white/70 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                      <span
+                        className="absolute -bottom-7 left-1/2 -translate-x-1/2 text-xs text-white/70 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none"
+                        style={{ zIndex: 'var(--z-tooltip)' }}
+                      >
                         {preset.name}
                       </span>
                     </button>
@@ -313,7 +316,10 @@ export function LightPanel({
                         <line x1="6" y1="6" x2="18" y2="18" />
                       </svg>
                     )}
-                    <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 text-xs text-white/70 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                    <span
+                      className="absolute -bottom-7 left-1/2 -translate-x-1/2 text-xs text-white/70 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none"
+                      style={{ zIndex: 'var(--z-tooltip)' }}
+                    >
                       {tint.name}
                     </span>
                   </button>
