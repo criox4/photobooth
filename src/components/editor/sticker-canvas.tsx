@@ -52,7 +52,18 @@ export const StickerCanvas = forwardRef<StickerCanvasRef, StickerCanvasProps>(
         toDataURL: (options?: { pixelRatio?: number }) => {
           const stage = stageRef.current;
           if (!stage) return null;
-          return stage.toDataURL(options);
+
+          // Find and hide all Transformers before export
+          const transformers = stage.find('Transformer');
+          transformers.forEach((t) => t.visible(false));
+
+          // Export the stage without UI elements
+          const dataUrl = stage.toDataURL(options);
+
+          // Restore Transformer visibility
+          transformers.forEach((t) => t.visible(true));
+
+          return dataUrl;
         },
       }),
       []
