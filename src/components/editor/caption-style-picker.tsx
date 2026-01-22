@@ -165,7 +165,7 @@ export function CaptionStylePicker({
         </div>
 
         {/* Rotation/Slant */}
-        <div className="flex-1 flex flex-col gap-2">
+        <div className="flex-1 flex flex-col gap-2 min-w-0">
           <div className="flex items-center justify-between">
             <label
               className={`text-sm font-medium ${dark ? 'text-white/70' : 'text-cream-300'}`}
