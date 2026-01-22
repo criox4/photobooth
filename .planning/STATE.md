@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-01-22)
 
 **Core value:** Bring the playful, memorable photobooth experience to anyone with a webcam — no physical booth required.
-**Current focus:** v1.1 Polish & Enhancement — Phase 9: Basic Image Controls
+**Current focus:** v1.1 Polish & Enhancement — Phase 10: Advanced Image Controls
 
 ## Current Position
 
-Phase: 9 of 12 (Basic Image Controls)
-Plan: 2 of 2 in current phase
+Phase: 10 of 12 (Advanced Image Controls)
+Plan: 1 of 1 in current phase
 Status: Phase complete
-Last activity: 2026-01-22 — Completed 09-02-PLAN.md
+Last activity: 2026-01-22 — Completed 10-01-PLAN.md
 
-Progress: [############--------] 64% (Phase 9 complete, 28 plans total)
+Progress: [#############-------] 68% (Phase 10 complete, 29 plans total)
 
 ## Performance Metrics
 
@@ -26,9 +26,9 @@ Progress: [############--------] 64% (Phase 9 complete, 28 plans total)
 - Timeline: 3 days (2026-01-19 to 2026-01-21)
 
 **v1.1:**
-- Plans completed: 4
-- Average duration: ~8 min
-- Total time: ~32 min
+- Plans completed: 5
+- Average duration: ~6.4 min
+- Total time: ~35 min
 
 *Detailed metrics in milestones/v1.0-ROADMAP.md*
 
@@ -51,6 +51,11 @@ v1.1 decisions:
 - **09-02:** Selecting Quick Preset resets image controls to defaults (full preset enhancement deferred to Phase 11)
 - **09-02:** Individual reset buttons appear inline only when slider is modified
 - **09-02:** Reset All button permanently visible below sliders for easy access
+- **10-01:** Advanced tone controls use -50 to +50 range (smaller than basic controls)
+- **10-01:** Tone section collapsed by default for progressive disclosure
+- **10-01:** Quick Preset selection resets both basic and advanced tone controls
+- **10-01:** Advanced tone controls added to combined filter pipeline after saturation
+- **10-01:** Shadows/Highlights/Black Point implemented as CSS filter approximations
 
 ### Patterns Established
 
@@ -73,6 +78,8 @@ v1.1 patterns added:
 - **09-02:** Dot indicators next to labels for at-a-glance modification status
 - **09-02:** Individual reset icons per control plus global Reset All button pattern
 - **09-02:** Combined filter computation in parent component via useMemo
+- **10-01:** Advanced controls follow same state management pattern as basic controls
+- **10-01:** Progressive disclosure: advanced features hidden by default (collapsed sections)
 
 ### Pending Todos
 
@@ -85,10 +92,10 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-22
-Stopped at: Completed 09-02-PLAN.md (Phase 9 complete)
+Stopped at: Completed 10-01-PLAN.md (Phase 10 complete)
 Resume file: None
 
-**Next step:** `/gsd:discuss-phase 10` to plan Advanced Image Controls
+**Next step:** `/gsd:discuss-phase 11` to plan Preset Enhancements
 
 ---
 *v1.1 milestone started 2026-01-22*
