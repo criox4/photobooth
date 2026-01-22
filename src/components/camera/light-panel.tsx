@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { LightSettings, LightPreset } from '@/lib/filter-utils';
+import { LightSettings, LightPreset, ImageControls } from '@/lib/filter-utils';
+import { ImageControlsPanel } from './image-controls-panel';
 
 interface LightPanelProps {
   settings: LightSettings;
@@ -14,6 +15,13 @@ interface LightPanelProps {
   onReset: () => void;
   isComparing: boolean;
   onCompareToggle: (comparing: boolean) => void;
+  imageControls: ImageControls;
+  onContrastChange: (value: number) => void;
+  onSaturationChange: (value: number) => void;
+  onExposureChange: (value: number) => void;
+  onResetImageControl: (control: keyof ImageControls) => void;
+  onResetAllImageControls: () => void;
+  imageControlsModifiedCount: number;
 }
 
 // Extended tint color options for ring light
@@ -49,6 +57,13 @@ export function LightPanel({
   onReset,
   isComparing,
   onCompareToggle,
+  imageControls,
+  onContrastChange,
+  onSaturationChange,
+  onExposureChange,
+  onResetImageControl,
+  onResetAllImageControls,
+  imageControlsModifiedCount,
 }: LightPanelProps) {
   const [activeTab, setActiveTab] = useState<Tab>('image');
 
@@ -276,6 +291,20 @@ export function LightPanel({
                 </div>
                 <span className="text-base text-white/80">Compare with original</span>
               </button>
+
+              {/* Divider */}
+              <div className="h-px bg-white/10" />
+
+              {/* Image Controls Panel */}
+              <ImageControlsPanel
+                controls={imageControls}
+                onContrastChange={onContrastChange}
+                onSaturationChange={onSaturationChange}
+                onExposureChange={onExposureChange}
+                onResetControl={onResetImageControl}
+                onResetAll={onResetAllImageControls}
+                modifiedCount={imageControlsModifiedCount}
+              />
             </div>
           )}
 

@@ -1,14 +1,16 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { StudioLayout } from '@/components/layout/studio-layout';
 import { useCamera } from '@/hooks/use-camera';
 import { useCaptureSequence } from '@/hooks/use-capture-sequence';
 import { useKeyboardTrigger } from '@/hooks/use-keyboard-trigger';
 import { useLightSettings } from '@/hooks/use-light-settings';
+import { useImageControls } from '@/hooks/use-image-controls';
 import { useCaptureSound } from '@/hooks/use-capture-sound';
 import { captureFrameWithFilter } from '@/lib/capture-utils';
+import { buildCombinedFilterString } from '@/lib/filter-utils';
 import { CameraPermission } from '@/components/camera/camera-permission';
 import { CameraViewfinder } from '@/components/camera/camera-viewfinder';
 import { CountdownOverlay } from '@/components/camera/countdown-overlay';
@@ -41,12 +43,30 @@ export default function CapturePage() {
     setIsComparing,
   } = useLightSettings();
 
+  // Image controls management
+  const imageControls = useImageControls();
+
+  // Combined filter string for preview (image controls + light settings)
+  const combinedFilterString = useMemo(
+    () => buildCombinedFilterString(lightSettings, imageControls.controls),
+    [lightSettings, imageControls.controls]
+  );
+
   // Sound management
   const { playShutter, isMuted, toggleMute } = useCaptureSound();
 
   // Flash state for capture feedback
   const [showFlash, setShowFlash] = useState(false);
   const [flashKey, setFlashKey] = useState(0);
+
+  // Handle preset selection - also resets image controls
+  const handlePresetSelect = useCallback(
+    (preset: any) => {
+      applyPreset(preset);
+      imageControls.resetAll();
+    },
+    [applyPreset, imageControls]
+  );
 
   // Capture callback - wraps captureFrameWithFilter and triggers flash + sound
   const handleCapture = useCallback(() => {
@@ -169,7 +189,7 @@ export default function CapturePage() {
         <CameraViewfinder
           videoRef={videoRef}
           stream={stream}
-          filterStyle={isComparing ? 'none' : filterString}
+          filterStyle={isComparing ? 'none' : combinedFilterString}
           className="w-full h-full"
         />
 
@@ -262,10 +282,17 @@ export default function CapturePage() {
                     onWarmthChange={setWarmth}
                     onTintColorChange={setTintColor}
                     onTintIntensityChange={setTintIntensity}
-                    onPresetSelect={applyPreset}
+                    onPresetSelect={handlePresetSelect}
                     onReset={resetLight}
                     isComparing={isComparing}
                     onCompareToggle={setIsComparing}
+                    imageControls={imageControls.controls}
+                    onContrastChange={imageControls.setContrast}
+                    onSaturationChange={imageControls.setSaturation}
+                    onExposureChange={imageControls.setExposure}
+                    onResetImageControl={imageControls.resetControl}
+                    onResetAllImageControls={imageControls.resetAll}
+                    imageControlsModifiedCount={imageControls.modifiedCount}
                   />
                 </div>
 
