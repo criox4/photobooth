@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 ## Current Position
 
 Phase: 9 of 12 (Basic Image Controls)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-01-22 — Phase 8 complete (Bug Fixes)
+Plan: 1 of TBD in current phase
+Status: In progress
+Last activity: 2026-01-22 — Completed 09-01-PLAN.md
 
-Progress: [###########---------] 60% (Phase 8 complete)
+Progress: [###########---------] 60% (Phase 8 complete, Phase 9 in progress)
 
 ## Performance Metrics
 
@@ -26,9 +26,9 @@ Progress: [###########---------] 60% (Phase 8 complete)
 - Timeline: 3 days (2026-01-19 to 2026-01-21)
 
 **v1.1:**
-- Plans completed: 1
+- Plans completed: 2
 - Average duration: 1 min
-- Total time: 1 min
+- Total time: 2 min
 
 *Detailed metrics in milestones/v1.0-ROADMAP.md*
 
@@ -42,6 +42,10 @@ v1.1 decisions:
 - **08-01:** Use CSS custom properties for z-index scale rather than Tailwind config
 - **08-01:** Hide Transformers via visibility toggle rather than conditional rendering
 - **08-01:** Apply z-index via inline styles for tooltip spans to avoid Tailwind arbitrary value issues
+- **09-01:** Image controls use percentage-based values (100 = neutral) for 1:1 CSS filter mapping
+- **09-01:** Filter order: exposure -> contrast -> saturation -> light settings (fundamental -> tonal -> color)
+- **09-01:** useImageControls hook exposes raw state, parent component combines with light settings
+- **09-01:** Expose isModified and modifiedCount for UI feedback on active adjustments
 
 ### Patterns Established
 
@@ -57,6 +61,9 @@ v1.1 patterns added:
 - **08-01:** CSS custom properties for z-index scale (--z-tooltip, --z-modal, etc.)
 - **08-01:** Konva stage.find() for element visibility control during export
 - **08-01:** min-w-0 pattern for flexbox text overflow prevention
+- **09-01:** Image controls as percentage-based CSS filters (100 = no change)
+- **09-01:** Combined filter string builder maintaining proper filter order
+- **09-01:** State management hooks with modification tracking (isModified, modifiedCount)
 
 ### Pending Todos
 
@@ -69,10 +76,10 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-22
-Stopped at: Phase 8 complete
+Stopped at: Completed 09-01-PLAN.md
 Resume file: None
 
-**Next step:** `/gsd:plan-phase 9` to plan Basic Image Controls phase
+**Next step:** Continue Phase 9 planning and execution
 
 ---
 *v1.1 milestone started 2026-01-22*
