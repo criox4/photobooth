@@ -9,9 +9,9 @@ Requirements for v1.1 Polish & Enhancement release. Each maps to roadmap phases.
 
 ### Bug Fixes
 
-- [ ] **FIX-01**: Preset tooltip appears above preset elements (z-index fix)
-- [ ] **FIX-02**: Sticker selection handles do not appear in exported image
-- [ ] **FIX-03**: Caption Style panel Slant label is fully visible (no overflow)
+- [x] **FIX-01**: Preset tooltip appears above preset elements (z-index fix)
+- [x] **FIX-02**: Sticker selection handles do not appear in exported image
+- [x] **FIX-03**: Caption Style panel Slant label is fully visible (no overflow)
 
 ### Image Controls
 
@@ -57,9 +57,9 @@ Deferred to future releases.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FIX-01 | Phase 8 | Pending |
-| FIX-02 | Phase 8 | Pending |
-| FIX-03 | Phase 8 | Pending |
+| FIX-01 | Phase 8 | Complete |
+| FIX-02 | Phase 8 | Complete |
+| FIX-03 | Phase 8 | Complete |
 | IMG-01 | Phase 9 | Pending |
 | IMG-02 | Phase 9 | Pending |
 | IMG-03 | Phase 9 | Pending |
