@@ -105,10 +105,10 @@ Plans:
   1. Space sticker category contains additional stickers beyond v1.0 set
   2. At least one new sticker category is available in the sticker picker
   3. New stickers export correctly without visual artifacts
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 12-01: TBD
+- [ ] 12-01-PLAN.md — Create 21 new stickers (6 Space, 5 Food, 5 Nature, 5 Love) + register metadata
 
 ---
 
@@ -123,7 +123,7 @@ Plans:
 | 9. Basic Image Controls | v1.1 | 2/2 | Complete | 2026-01-22 |
 | 10. Advanced Image Controls | v1.1 | 1/1 | Complete | 2026-01-22 |
 | 11. Preset & Visual Polish | v1.1 | 1/1 | Complete | 2026-01-23 |
-| 12. Sticker Expansion | v1.1 | 0/TBD | Not started | - |
+| 12. Sticker Expansion | v1.1 | 0/1 | Not started | - |
 
 ---
 *v1.1 roadmap created: 2026-01-22*
