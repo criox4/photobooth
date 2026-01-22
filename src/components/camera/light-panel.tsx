@@ -317,7 +317,10 @@ export function LightPanel({
                 onSaturationChange={onSaturationChange}
                 onExposureChange={onExposureChange}
                 onResetControl={onResetImageControl}
-                onResetAll={onResetAllImageControls}
+                onResetAll={() => {
+                  onResetAllImageControls();
+                  onResetAllAdvancedTone();
+                }}
                 modifiedCount={imageControlsModifiedCount}
               />
 
