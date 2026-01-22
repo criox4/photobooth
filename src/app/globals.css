@@ -113,6 +113,11 @@
 
   /* Rainbow shift for neon buttons */
   --animate-rainbow: rainbow-shift 3s ease infinite;
+
+  /* Star Twinkle Animation */
+  --animate-twinkle-slow: twinkle 4s ease-in-out infinite;
+  --animate-twinkle-medium: twinkle 5s ease-in-out infinite 1s;
+  --animate-twinkle-fast: twinkle 3s ease-in-out infinite 0.5s;
 }
 
 @keyframes countdown {
@@ -168,5 +173,23 @@
   }
   50% {
     background-position: 100% 50%;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Accessibility: Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle-slow,
+  .animate-twinkle-medium,
+  .animate-twinkle-fast {
+    animation: none !important;
   }
 }

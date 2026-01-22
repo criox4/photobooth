@@ -63,25 +63,25 @@ export function StarBackground({ className = '' }: StarBackgroundProps) {
       className={`fixed inset-0 overflow-hidden pointer-events-none ${className}`}
       aria-hidden="true"
     >
-      {/* Small stars - 1px */}
+      {/* Small stars - 1px with slow twinkle */}
       <div
-        className="absolute w-[1px] h-[1px]"
+        className="absolute w-[1px] h-[1px] animate-twinkle-slow"
         style={{
           boxShadow: starLayers.small,
           backgroundColor: 'transparent',
         }}
       />
-      {/* Medium stars - 2px */}
+      {/* Medium stars - 2px with medium twinkle */}
       <div
-        className="absolute w-[2px] h-[2px] rounded-full"
+        className="absolute w-[2px] h-[2px] rounded-full animate-twinkle-medium"
         style={{
           boxShadow: starLayers.medium,
           backgroundColor: 'transparent',
         }}
       />
-      {/* Large stars - 3px with blue tint */}
+      {/* Large stars - 3px with blue tint and fast twinkle */}
       <div
-        className="absolute w-[3px] h-[3px] rounded-full"
+        className="absolute w-[3px] h-[3px] rounded-full animate-twinkle-fast"
         style={{
           boxShadow: starLayers.large,
           backgroundColor: 'transparent',
