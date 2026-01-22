@@ -11,10 +11,13 @@ interface StickerPickerProps {
 type StickerCategory = Sticker['category'];
 
 const CATEGORIES: { id: StickerCategory; label: string }[] = [
-  { id: 'kawaii', label: 'Kawaii' },
-  { id: 'moods', label: 'Moods' },
   { id: 'flork', label: 'Flork' },
+  { id: 'food', label: 'Food & Drinks' },
   { id: 'fun', label: 'Fun' },
+  { id: 'kawaii', label: 'Kawaii' },
+  { id: 'love', label: 'Love & Hearts' },
+  { id: 'moods', label: 'Moods' },
+  { id: 'nature', label: 'Nature' },
   { id: 'space', label: 'Space' },
 ];
 

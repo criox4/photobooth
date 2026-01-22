@@ -2,7 +2,7 @@ export interface Sticker {
   id: string;
   name: string;
   src: string; // Path to SVG in public/
-  category: 'kawaii' | 'space' | 'fun' | 'moods' | 'flork';
+  category: 'kawaii' | 'space' | 'fun' | 'moods' | 'flork' | 'food' | 'nature' | 'love';
   defaultWidth: number; // Default width when placed (in pixels)
 }
 
@@ -288,6 +288,159 @@ export const STICKERS: Sticker[] = [
     src: '/illustrations/comet.svg',
     category: 'space',
     defaultWidth: 90,
+  },
+  {
+    id: 'astronaut',
+    name: 'Astronaut',
+    src: '/illustrations/astronaut.svg',
+    category: 'space',
+    defaultWidth: 75,
+  },
+  {
+    id: 'ufo',
+    name: 'UFO',
+    src: '/illustrations/ufo.svg',
+    category: 'space',
+    defaultWidth: 80,
+  },
+  {
+    id: 'planet-saturn',
+    name: 'Saturn',
+    src: '/illustrations/planet-saturn.svg',
+    category: 'space',
+    defaultWidth: 85,
+  },
+  {
+    id: 'planet-purple',
+    name: 'Purple Planet',
+    src: '/illustrations/planet-purple.svg',
+    category: 'space',
+    defaultWidth: 80,
+  },
+  {
+    id: 'shooting-star',
+    name: 'Shooting Star',
+    src: '/illustrations/shooting-star.svg',
+    category: 'space',
+    defaultWidth: 70,
+  },
+  {
+    id: 'moon-happy',
+    name: 'Happy Moon',
+    src: '/illustrations/moon-happy.svg',
+    category: 'space',
+    defaultWidth: 70,
+  },
+
+  // Food & Drinks stickers
+  {
+    id: 'coffee-happy',
+    name: 'Happy Coffee',
+    src: '/stickers/coffee-happy.svg',
+    category: 'food',
+    defaultWidth: 60,
+  },
+  {
+    id: 'donut-smile',
+    name: 'Smiling Donut',
+    src: '/stickers/donut-smile.svg',
+    category: 'food',
+    defaultWidth: 65,
+  },
+  {
+    id: 'cupcake-cute',
+    name: 'Cute Cupcake',
+    src: '/stickers/cupcake-cute.svg',
+    category: 'food',
+    defaultWidth: 60,
+  },
+  {
+    id: 'ice-cream-cone',
+    name: 'Ice Cream',
+    src: '/stickers/ice-cream-cone.svg',
+    category: 'food',
+    defaultWidth: 55,
+  },
+  {
+    id: 'bubble-tea',
+    name: 'Bubble Tea',
+    src: '/stickers/bubble-tea.svg',
+    category: 'food',
+    defaultWidth: 55,
+  },
+
+  // Nature stickers
+  {
+    id: 'cloud-cute',
+    name: 'Cute Cloud',
+    src: '/stickers/cloud-cute.svg',
+    category: 'nature',
+    defaultWidth: 70,
+  },
+  {
+    id: 'flower-happy',
+    name: 'Happy Flower',
+    src: '/stickers/flower-happy.svg',
+    category: 'nature',
+    defaultWidth: 60,
+  },
+  {
+    id: 'sun-smile',
+    name: 'Smiling Sun',
+    src: '/stickers/sun-smile.svg',
+    category: 'nature',
+    defaultWidth: 70,
+  },
+  {
+    id: 'rainbow-cute',
+    name: 'Cute Rainbow',
+    src: '/stickers/rainbow-cute.svg',
+    category: 'nature',
+    defaultWidth: 90,
+  },
+  {
+    id: 'leaf-wink',
+    name: 'Winking Leaf',
+    src: '/stickers/leaf-wink.svg',
+    category: 'nature',
+    defaultWidth: 55,
+  },
+
+  // Love & Hearts stickers
+  {
+    id: 'heart-sparkle',
+    name: 'Sparkle Heart',
+    src: '/stickers/heart-sparkle.svg',
+    category: 'love',
+    defaultWidth: 60,
+  },
+  {
+    id: 'kiss-mark',
+    name: 'Kiss Mark',
+    src: '/stickers/kiss-mark.svg',
+    category: 'love',
+    defaultWidth: 55,
+  },
+  {
+    id: 'heart-wings',
+    name: 'Heart Wings',
+    src: '/stickers/heart-wings.svg',
+    category: 'love',
+    defaultWidth: 65,
+  },
+  {
+    id: 'hug-hearts',
+    name: 'Hugging Hearts',
+    src: '/stickers/hug-hearts.svg',
+    category: 'love',
+    defaultWidth: 70,
+  },
+  {
+    id: 'love-letter',
+    name: 'Love Letter',
+    src: '/stickers/love-letter.svg',
+    category: 'love',
+    defaultWidth: 60,
   },
 ];
 
