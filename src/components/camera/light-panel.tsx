@@ -50,6 +50,7 @@ const TINT_COLORS = [
 ];
 
 type Tab = 'image' | 'glow' | 'tips';
+type ImageSubTab = 'basic' | 'tone';
 
 /**
  * Tabbed control panel for studio capture - LARGER UI elements
@@ -81,6 +82,16 @@ export function LightPanel({
   onResetAllAdvancedTone,
 }: LightPanelProps) {
   const [activeTab, setActiveTab] = useState<Tab>('image');
+  const [imageSubTab, setImageSubTab] = useState<ImageSubTab>('basic');
+
+  // Total modified count for reset button
+  const totalModifiedCount = imageControlsModifiedCount + advancedToneModifiedCount;
+
+  // Combined reset handler
+  const handleResetAllControls = () => {
+    onResetAllImageControls();
+    onResetAllAdvancedTone();
+  };
 
   const getPresetGradient = (preset: LightPreset) => {
     if (preset.warmth > 0) {
@@ -310,32 +321,59 @@ export function LightPanel({
               {/* Divider */}
               <div className="h-px bg-white/10" />
 
-              {/* Image Controls Panel */}
-              <ImageControlsPanel
-                controls={imageControls}
-                onContrastChange={onContrastChange}
-                onSaturationChange={onSaturationChange}
-                onExposureChange={onExposureChange}
-                onResetControl={onResetImageControl}
-                onResetAll={() => {
-                  onResetAllImageControls();
-                  onResetAllAdvancedTone();
-                }}
-                modifiedCount={imageControlsModifiedCount}
-              />
+              {/* Basic/Tone Sub-tabs */}
+              <div className="flex rounded-xl bg-white/5 p-1">
+                <button
+                  onClick={() => setImageSubTab('basic')}
+                  className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all ${
+                    imageSubTab === 'basic'
+                      ? 'bg-white/10 text-white'
+                      : 'text-white/60 hover:text-white/80'
+                  }`}
+                >
+                  Basic {imageControlsModifiedCount > 0 && `(${imageControlsModifiedCount})`}
+                </button>
+                <button
+                  onClick={() => setImageSubTab('tone')}
+                  className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all ${
+                    imageSubTab === 'tone'
+                      ? 'bg-white/10 text-white'
+                      : 'text-white/60 hover:text-white/80'
+                  }`}
+                >
+                  Tone {advancedToneModifiedCount > 0 && `(${advancedToneModifiedCount})`}
+                </button>
+              </div>
 
-              {/* Divider */}
-              <div className="h-px bg-white/10" />
+              {/* Sub-tab content */}
+              {imageSubTab === 'basic' && (
+                <ImageControlsPanel
+                  controls={imageControls}
+                  onContrastChange={onContrastChange}
+                  onSaturationChange={onSaturationChange}
+                  onExposureChange={onExposureChange}
+                  onResetControl={onResetImageControl}
+                />
+              )}
 
-              {/* Advanced Tone Controls Panel */}
-              <AdvancedToneControlsPanel
-                controls={advancedToneControls}
-                onShadowsChange={onShadowsChange}
-                onHighlightsChange={onHighlightsChange}
-                onBlackPointChange={onBlackPointChange}
-                onResetControl={onResetAdvancedToneControl}
-                modifiedCount={advancedToneModifiedCount}
-              />
+              {imageSubTab === 'tone' && (
+                <AdvancedToneControlsPanel
+                  controls={advancedToneControls}
+                  onShadowsChange={onShadowsChange}
+                  onHighlightsChange={onHighlightsChange}
+                  onBlackPointChange={onBlackPointChange}
+                  onResetControl={onResetAdvancedToneControl}
+                />
+              )}
+
+              {/* Global Reset All button */}
+              <button
+                onClick={handleResetAllControls}
+                disabled={totalModifiedCount === 0}
+                className="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors text-sm font-medium text-white/70 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white/5"
+              >
+                Reset All
+              </button>
             </div>
           )}
 
