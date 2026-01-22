@@ -286,9 +286,9 @@ export default function CapturePage() {
           <>
             {/* IDLE or CAPTURING states - show full capture UI */}
             {(sequenceState.status === 'idle' || isCapturing) && (
-              <div className="relative w-full">
-                {/* Light panel on left - absolute positioned, doesn't affect camera centering */}
-                <div className="hidden lg:block absolute left-0 top-0 z-10">
+              <>
+                {/* Light panel on left - fixed positioned, doesn't affect camera centering */}
+                <div className="hidden lg:block fixed left-8 top-1/2 -translate-y-1/2 z-10">
                   <LightPanel
                     settings={lightSettings}
                     presets={presets}
@@ -318,8 +318,8 @@ export default function CapturePage() {
                 </div>
 
                 {/* Viewfinder area - always centered in the viewport */}
-                <div className="flex justify-center">{renderViewfinder(true)}</div>
-              </div>
+                <div className="w-full flex justify-center">{renderViewfinder(true)}</div>
+              </>
             )}
 
             {/* REVIEWING state - show PhotoGrid */}
