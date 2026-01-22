@@ -68,6 +68,26 @@ const dynapuff = DynaPuff({
 export const metadata: Metadata = {
   title: "Photobooth",
   description: "Capture four photos, customize your photostrip with filters and stickers, and export as high-quality images.",
+  openGraph: {
+    title: "Photobooth",
+    description: "Capture four photos, customize your photostrip with filters and stickers, and export as high-quality images.",
+    type: "website",
+    siteName: "Photobooth",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1456,
+        height: 838,
+        alt: "Photobooth - Capture cosmic moments with playful filters and stickers",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Photobooth",
+    description: "Capture four photos, customize your photostrip with filters and stickers, and export as high-quality images.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
