@@ -28,6 +28,14 @@ export interface LightPreset {
   warmth: number;
   tintColor: string | null;
   tintIntensity: number;
+  // Image controls (optional - defaults to 100 if not specified)
+  contrast?: number;      // 50-150 (100 = default)
+  saturation?: number;    // 0-200 (100 = default)
+  exposure?: number;      // 50-150 (100 = default)
+  // Advanced tone controls (optional - defaults to 0 if not specified)
+  shadows?: number;       // -50 to +50 (0 = default)
+  highlights?: number;    // -50 to +50 (0 = default)
+  blackPoint?: number;    // -50 to +50 (0 = default)
 }
 
 /**
@@ -50,6 +58,7 @@ export const LIGHT_PRESETS: LightPreset[] = [
     warmth: 0,
     tintColor: null,
     tintIntensity: 0,
+    // No image controls - clean baseline
   },
   {
     name: 'Warm',
@@ -57,6 +66,10 @@ export const LIGHT_PRESETS: LightPreset[] = [
     warmth: 0.4,
     tintColor: null,
     tintIntensity: 0,
+    contrast: 105,
+    saturation: 115,
+    exposure: 103,
+    shadows: 5,
   },
   {
     name: 'Cool',
@@ -64,6 +77,10 @@ export const LIGHT_PRESETS: LightPreset[] = [
     warmth: -0.4,
     tintColor: null,
     tintIntensity: 0,
+    contrast: 110,
+    saturation: 90,
+    exposure: 100,
+    highlights: 10,
   },
   {
     name: 'Golden Hour',
@@ -71,6 +88,11 @@ export const LIGHT_PRESETS: LightPreset[] = [
     warmth: 0.6,
     tintColor: null,
     tintIntensity: 0,
+    contrast: 108,
+    saturation: 130,
+    exposure: 108,
+    shadows: -10,
+    highlights: 15,
   },
   {
     name: 'Studio',
@@ -78,6 +100,11 @@ export const LIGHT_PRESETS: LightPreset[] = [
     warmth: 0.1,
     tintColor: null,
     tintIntensity: 0,
+    contrast: 115,
+    saturation: 105,
+    exposure: 110,
+    shadows: -15,
+    blackPoint: -10,
   },
   {
     name: 'Soft',
@@ -85,6 +112,11 @@ export const LIGHT_PRESETS: LightPreset[] = [
     warmth: 0.15,
     tintColor: null,
     tintIntensity: 0,
+    contrast: 95,
+    saturation: 105,
+    exposure: 102,
+    shadows: 15,
+    highlights: -10,
   },
   {
     name: 'Bright',
@@ -92,6 +124,10 @@ export const LIGHT_PRESETS: LightPreset[] = [
     warmth: 0.1,
     tintColor: null,
     tintIntensity: 0,
+    contrast: 105,
+    saturation: 120,
+    exposure: 115,
+    highlights: 20,
   },
   {
     name: 'Moody',
@@ -99,6 +135,11 @@ export const LIGHT_PRESETS: LightPreset[] = [
     warmth: 0.2,
     tintColor: null,
     tintIntensity: 0,
+    contrast: 130,
+    saturation: 85,
+    exposure: 92,
+    shadows: -30,
+    blackPoint: -20,
   },
   {
     name: 'Sunset',
@@ -106,6 +147,11 @@ export const LIGHT_PRESETS: LightPreset[] = [
     warmth: 0.8,
     tintColor: null,
     tintIntensity: 0,
+    contrast: 115,
+    saturation: 140,
+    exposure: 105,
+    shadows: -15,
+    highlights: 10,
   },
   {
     name: 'Arctic',
@@ -113,6 +159,11 @@ export const LIGHT_PRESETS: LightPreset[] = [
     warmth: -0.6,
     tintColor: null,
     tintIntensity: 0,
+    contrast: 120,
+    saturation: 75,
+    exposure: 105,
+    highlights: 25,
+    blackPoint: 10,
   },
 ];
 

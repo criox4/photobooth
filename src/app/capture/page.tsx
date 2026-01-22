@@ -11,7 +11,12 @@ import { useImageControls } from '@/hooks/use-image-controls';
 import { useAdvancedToneControls } from '@/hooks/use-advanced-tone-controls';
 import { useCaptureSound } from '@/hooks/use-capture-sound';
 import { captureFrameWithFilter } from '@/lib/capture-utils';
-import { buildCombinedFilterString } from '@/lib/filter-utils';
+import {
+  buildCombinedFilterString,
+  DEFAULT_IMAGE_CONTROLS,
+  DEFAULT_ADVANCED_TONE_CONTROLS,
+  type LightPreset
+} from '@/lib/filter-utils';
 import { CameraPermission } from '@/components/camera/camera-permission';
 import { CameraViewfinder } from '@/components/camera/camera-viewfinder';
 import { CountdownOverlay } from '@/components/camera/countdown-overlay';
@@ -63,12 +68,21 @@ export default function CapturePage() {
   const [showFlash, setShowFlash] = useState(false);
   const [flashKey, setFlashKey] = useState(0);
 
-  // Handle preset selection - also resets image controls and advanced tone controls
+  // Handle preset selection - also applies preset's image/tone controls
   const handlePresetSelect = useCallback(
-    (preset: any) => {
+    (preset: LightPreset) => {
+      // Apply light settings
       applyPreset(preset);
-      imageControls.resetAll();
-      advancedToneControls.resetAll();
+
+      // Apply image controls from preset (or reset to defaults)
+      imageControls.setContrast(preset.contrast ?? DEFAULT_IMAGE_CONTROLS.contrast);
+      imageControls.setSaturation(preset.saturation ?? DEFAULT_IMAGE_CONTROLS.saturation);
+      imageControls.setExposure(preset.exposure ?? DEFAULT_IMAGE_CONTROLS.exposure);
+
+      // Apply advanced tone controls from preset (or reset to defaults)
+      advancedToneControls.setShadows(preset.shadows ?? DEFAULT_ADVANCED_TONE_CONTROLS.shadows);
+      advancedToneControls.setHighlights(preset.highlights ?? DEFAULT_ADVANCED_TONE_CONTROLS.highlights);
+      advancedToneControls.setBlackPoint(preset.blackPoint ?? DEFAULT_ADVANCED_TONE_CONTROLS.blackPoint);
     },
     [applyPreset, imageControls, advancedToneControls]
   );
