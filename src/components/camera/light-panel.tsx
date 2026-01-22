@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { LightSettings, LightPreset, ImageControls } from '@/lib/filter-utils';
+import { LightSettings, LightPreset, ImageControls, AdvancedToneControls } from '@/lib/filter-utils';
 import { ImageControlsPanel } from './image-controls-panel';
+import { AdvancedToneControlsPanel } from './advanced-tone-controls-panel';
 
 interface LightPanelProps {
   settings: LightSettings;
@@ -22,6 +23,13 @@ interface LightPanelProps {
   onResetImageControl: (control: keyof ImageControls) => void;
   onResetAllImageControls: () => void;
   imageControlsModifiedCount: number;
+  advancedToneControls: AdvancedToneControls;
+  onShadowsChange: (value: number) => void;
+  onHighlightsChange: (value: number) => void;
+  onBlackPointChange: (value: number) => void;
+  onResetAdvancedToneControl: (control: keyof AdvancedToneControls) => void;
+  advancedToneModifiedCount: number;
+  onResetAllAdvancedTone: () => void;
 }
 
 // Extended tint color options for ring light
@@ -64,6 +72,13 @@ export function LightPanel({
   onResetImageControl,
   onResetAllImageControls,
   imageControlsModifiedCount,
+  advancedToneControls,
+  onShadowsChange,
+  onHighlightsChange,
+  onBlackPointChange,
+  onResetAdvancedToneControl,
+  advancedToneModifiedCount,
+  onResetAllAdvancedTone,
 }: LightPanelProps) {
   const [activeTab, setActiveTab] = useState<Tab>('image');
 
@@ -304,6 +319,19 @@ export function LightPanel({
                 onResetControl={onResetImageControl}
                 onResetAll={onResetAllImageControls}
                 modifiedCount={imageControlsModifiedCount}
+              />
+
+              {/* Divider */}
+              <div className="h-px bg-white/10" />
+
+              {/* Advanced Tone Controls Panel */}
+              <AdvancedToneControlsPanel
+                controls={advancedToneControls}
+                onShadowsChange={onShadowsChange}
+                onHighlightsChange={onHighlightsChange}
+                onBlackPointChange={onBlackPointChange}
+                onResetControl={onResetAdvancedToneControl}
+                modifiedCount={advancedToneModifiedCount}
               />
             </div>
           )}

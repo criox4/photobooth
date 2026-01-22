@@ -8,6 +8,7 @@ import { useCaptureSequence } from '@/hooks/use-capture-sequence';
 import { useKeyboardTrigger } from '@/hooks/use-keyboard-trigger';
 import { useLightSettings } from '@/hooks/use-light-settings';
 import { useImageControls } from '@/hooks/use-image-controls';
+import { useAdvancedToneControls } from '@/hooks/use-advanced-tone-controls';
 import { useCaptureSound } from '@/hooks/use-capture-sound';
 import { captureFrameWithFilter } from '@/lib/capture-utils';
 import { buildCombinedFilterString } from '@/lib/filter-utils';
@@ -46,10 +47,13 @@ export default function CapturePage() {
   // Image controls management
   const imageControls = useImageControls();
 
-  // Combined filter string for preview (image controls + light settings)
+  // Advanced tone controls management
+  const advancedToneControls = useAdvancedToneControls();
+
+  // Combined filter string for preview (image controls + advanced tone + light settings)
   const combinedFilterString = useMemo(
-    () => buildCombinedFilterString(lightSettings, imageControls.controls),
-    [lightSettings, imageControls.controls]
+    () => buildCombinedFilterString(lightSettings, imageControls.controls, advancedToneControls.controls),
+    [lightSettings, imageControls.controls, advancedToneControls.controls]
   );
 
   // Sound management
@@ -59,14 +63,24 @@ export default function CapturePage() {
   const [showFlash, setShowFlash] = useState(false);
   const [flashKey, setFlashKey] = useState(0);
 
-  // Handle preset selection - also resets image controls
+  // Handle preset selection - also resets image controls and advanced tone controls
   const handlePresetSelect = useCallback(
     (preset: any) => {
       applyPreset(preset);
       imageControls.resetAll();
+      advancedToneControls.resetAll();
     },
-    [applyPreset, imageControls]
+    [applyPreset, imageControls, advancedToneControls]
   );
+
+  // Combined reset handler for both basic and advanced tone controls
+  const handleResetAllImageControls = useCallback(() => {
+    imageControls.resetAll();
+  }, [imageControls]);
+
+  const handleResetAllAdvancedTone = useCallback(() => {
+    advancedToneControls.resetAll();
+  }, [advancedToneControls]);
 
   // Capture callback - wraps captureFrameWithFilter and triggers flash + sound
   const handleCapture = useCallback(() => {
@@ -291,8 +305,15 @@ export default function CapturePage() {
                     onSaturationChange={imageControls.setSaturation}
                     onExposureChange={imageControls.setExposure}
                     onResetImageControl={imageControls.resetControl}
-                    onResetAllImageControls={imageControls.resetAll}
+                    onResetAllImageControls={handleResetAllImageControls}
                     imageControlsModifiedCount={imageControls.modifiedCount}
+                    advancedToneControls={advancedToneControls.controls}
+                    onShadowsChange={advancedToneControls.setShadows}
+                    onHighlightsChange={advancedToneControls.setHighlights}
+                    onBlackPointChange={advancedToneControls.setBlackPoint}
+                    onResetAdvancedToneControl={advancedToneControls.resetControl}
+                    advancedToneModifiedCount={advancedToneControls.modifiedCount}
+                    onResetAllAdvancedTone={handleResetAllAdvancedTone}
                   />
                 </div>
 
