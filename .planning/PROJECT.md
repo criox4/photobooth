@@ -44,7 +44,19 @@ The application is fully functional with:
 
 ### Active
 
-(None — define requirements for next milestone via `/gsd:new-milestone`)
+**Milestone v1.1: Polish & Enhancement**
+
+Bug fixes:
+- Fix preset tooltip z-index (names appearing behind elements)
+- Fix sticker selection handles appearing in exported image
+- Fix Caption Style panel overflow (Slant label cut off)
+
+Enhancements:
+- Expanded image controls (Contrast, Saturation, Exposure, Shadows, Highlights, Black Point)
+- Improved presets using new image controls
+- Animated star background on landing page
+- Rename "Cursed" sticker category to "Moods"
+- Expand sticker library (space theme, new categories)
 
 ### Out of Scope
 
@@ -85,4 +97,4 @@ The application is fully functional with:
 
 ---
 
-*Last updated: 2026-01-21 after v1.0 milestone*
+*Last updated: 2026-01-22 after v1.1 milestone started*
