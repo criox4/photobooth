@@ -92,7 +92,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 11-01-PLAN.md — Enhanced presets with image controls, star twinkle animation, Moods category rename
+- [x] 11-01-PLAN.md — Enhanced presets with image controls, star twinkle animation, Moods category rename ✓
 
 ---
 
@@ -122,7 +122,7 @@ Plans:
 | 8. Bug Fixes | v1.1 | 1/1 | Complete | 2026-01-22 |
 | 9. Basic Image Controls | v1.1 | 2/2 | Complete | 2026-01-22 |
 | 10. Advanced Image Controls | v1.1 | 1/1 | Complete | 2026-01-22 |
-| 11. Preset & Visual Polish | v1.1 | 0/1 | Planned | - |
+| 11. Preset & Visual Polish | v1.1 | 1/1 | Complete | 2026-01-23 |
 | 12. Sticker Expansion | v1.1 | 0/TBD | Not started | - |
 
 ---

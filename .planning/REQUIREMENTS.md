@@ -21,12 +21,12 @@ Requirements for v1.1 Polish & Enhancement release. Each maps to roadmap phases.
 - [x] **IMG-04**: User can adjust Shadows via slider
 - [x] **IMG-05**: User can adjust Highlights via slider
 - [x] **IMG-06**: User can adjust Black Point via slider
-- [ ] **IMG-07**: Quick Presets are visually distinct using all available controls
+- [x] **IMG-07**: Quick Presets are visually distinct using all available controls
 
 ### Visual Polish
 
-- [ ] **VIS-01**: Landing page star background animates (twinkling/drifting effect)
-- [ ] **VIS-02**: "Cursed" sticker category renamed to "Moods"
+- [x] **VIS-01**: Landing page star background animates (twinkling/drifting effect)
+- [x] **VIS-02**: "Cursed" sticker category renamed to "Moods"
 
 ### Stickers
 
@@ -66,9 +66,9 @@ Deferred to future releases.
 | IMG-04 | Phase 10 | Complete |
 | IMG-05 | Phase 10 | Complete |
 | IMG-06 | Phase 10 | Complete |
-| IMG-07 | Phase 11 | Pending |
-| VIS-01 | Phase 11 | Pending |
-| VIS-02 | Phase 11 | Pending |
+| IMG-07 | Phase 11 | Complete |
+| VIS-01 | Phase 11 | Complete |
+| VIS-02 | Phase 11 | Complete |
 | STK-01 | Phase 12 | Pending |
 | STK-02 | Phase 12 | Pending |
 
