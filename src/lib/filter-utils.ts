@@ -138,6 +138,59 @@ export const DEFAULT_IMAGE_CONTROLS: ImageControls = {
 };
 
 /**
+ * Advanced tone controls for professional adjustments
+ * CSS filter approximations - not true tonal range targeting
+ */
+export interface AdvancedToneControls {
+  /** Shadows: -50 to +50 (0 = no change), adjusts dark area brightness */
+  shadows: number;
+  /** Highlights: -50 to +50 (0 = no change), adjusts bright area brightness */
+  highlights: number;
+  /** Black Point: -50 to +50 (0 = no change), sets darkest tone floor */
+  blackPoint: number;
+}
+
+export const DEFAULT_ADVANCED_TONE_CONTROLS: AdvancedToneControls = {
+  shadows: 0,
+  highlights: 0,
+  blackPoint: 0,
+};
+
+/**
+ * Build CSS filter string from advanced tone controls
+ * NOTE: These are CSS filter approximations, not true tonal range targeting
+ *
+ * @param controls - Advanced tone control values
+ * @returns CSS filter string or 'none' if all defaults
+ */
+export function buildAdvancedToneFilterString(controls: AdvancedToneControls): string {
+  const filters: string[] = [];
+
+  // Shadows: Lift dark areas (positive) or crush them (negative)
+  // Map -50..+50 to brightness adjustment (100 ± 15%)
+  if (controls.shadows !== 0) {
+    const shadowBrightness = 100 + (controls.shadows * 0.3);
+    filters.push(`brightness(${shadowBrightness.toFixed(1)}%)`);
+  }
+
+  // Highlights: Recover bright areas (negative) or boost them (positive)
+  // Inverse relationship: positive = brighten already-bright areas
+  if (controls.highlights !== 0) {
+    const highlightBrightness = 100 + (controls.highlights * 0.2);
+    filters.push(`brightness(${highlightBrightness.toFixed(1)}%)`);
+  }
+
+  // Black Point: Set floor for darkest tones via contrast adjustment
+  // Positive = raise floor (less pure black), Negative = lower floor (deeper blacks)
+  if (controls.blackPoint !== 0) {
+    const blackPointContrast = 100 + (controls.blackPoint * 0.4);
+    filters.push(`contrast(${blackPointContrast.toFixed(1)}%)`);
+  }
+
+  return filters.length > 0 ? filters.join(' ') : 'none';
+}
+
+/**
  * Build a CSS filter string from light settings
  *
  * Filter order matters (per MDN): brightness -> sepia -> saturate -> hue-rotate
@@ -185,16 +238,18 @@ export function buildFilterString(settings: LightSettings): string {
 /**
  * Build a combined CSS filter string from light settings and image controls
  *
- * Filter order (per RESEARCH.md): exposure (brightness) -> contrast -> saturation -> light settings
+ * Filter order (per RESEARCH.md): exposure (brightness) -> contrast -> saturation -> advanced tone -> light settings
  * This order applies fundamental adjustments first, then tonal, then color, then warmth/tint.
  *
  * @param lightSettings - The light settings to apply
  * @param imageControls - The image controls to apply
+ * @param advancedToneControls - Optional advanced tone controls to apply
  * @returns Combined CSS filter string or 'none' if all defaults
  */
 export function buildCombinedFilterString(
   lightSettings: LightSettings,
-  imageControls: ImageControls
+  imageControls: ImageControls,
+  advancedToneControls?: AdvancedToneControls
 ): string {
   const filters: string[] = [];
 
@@ -210,6 +265,14 @@ export function buildCombinedFilterString(
 
   if (imageControls.saturation !== 100) {
     filters.push(`saturate(${imageControls.saturation}%)`);
+  }
+
+  // Advanced tone controls (if provided)
+  if (advancedToneControls) {
+    const toneFilters = buildAdvancedToneFilterString(advancedToneControls);
+    if (toneFilters !== 'none') {
+      filters.push(toneFilters);
+    }
   }
 
   // Then add light settings filters
