@@ -87,7 +87,7 @@ export function StudioLayout({
 
   return (
     <div
-      className="min-h-screen relative flex items-center justify-center p-8"
+      className="min-h-screen relative flex items-start justify-center p-8 pt-24"
       style={{ backgroundColor: 'oklch(0.08 0.02 280)' }}
     >
       {/* Star background - lowest layer */}

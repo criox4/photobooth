@@ -273,8 +273,8 @@ export default function CapturePage() {
             {/* IDLE or CAPTURING states - show full capture UI */}
             {(sequenceState.status === 'idle' || isCapturing) && (
               <div className="flex flex-col lg:flex-row gap-8 items-start">
-                {/* Light panel on left */}
-                <div className="hidden lg:block shrink-0 order-1">
+                {/* Light panel on left - fixed width */}
+                <div className="hidden lg:block w-[420px] shrink-0">
                   <LightPanel
                     settings={lightSettings}
                     presets={presets}
@@ -296,8 +296,8 @@ export default function CapturePage() {
                   />
                 </div>
 
-                {/* Viewfinder area - takes remaining space */}
-                <div className="flex-1 order-2">{renderViewfinder(true)}</div>
+                {/* Viewfinder area - fixed top position, centered horizontally */}
+                <div className="flex-1 flex justify-center pt-0">{renderViewfinder(true)}</div>
               </div>
             )}
 
