@@ -89,10 +89,10 @@ Plans:
   1. Quick Presets produce visually distinct results using contrast/saturation/exposure
   2. Landing page star background animates with subtle twinkle or drift effect
   3. Sticker category formerly called "Cursed" now displays as "Moods"
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 11-01: TBD
+- [ ] 11-01-PLAN.md — Enhanced presets with image controls, star twinkle animation, Moods category rename
 
 ---
 
@@ -122,7 +122,7 @@ Plans:
 | 8. Bug Fixes | v1.1 | 1/1 | Complete | 2026-01-22 |
 | 9. Basic Image Controls | v1.1 | 2/2 | Complete | 2026-01-22 |
 | 10. Advanced Image Controls | v1.1 | 1/1 | Complete | 2026-01-22 |
-| 11. Preset & Visual Polish | v1.1 | 0/TBD | Not started | - |
+| 11. Preset & Visual Polish | v1.1 | 0/1 | Planned | - |
 | 12. Sticker Expansion | v1.1 | 0/TBD | Not started | - |
 
 ---
