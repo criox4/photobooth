@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-01-22)
 
 **Core value:** Bring the playful, memorable photobooth experience to anyone with a webcam — no physical booth required.
-**Current focus:** v1.1 Polish & Enhancement — Phase 10: Advanced Image Controls
+**Current focus:** v1.1 Polish & Enhancement — Phase 11: Preset Visual Polish
 
 ## Current Position
 
-Phase: 10 of 12 (Advanced Image Controls)
+Phase: 11 of 12 (Preset Visual Polish)
 Plan: 1 of 1 in current phase
 Status: Phase complete
-Last activity: 2026-01-22 — Completed 10-01-PLAN.md
+Last activity: 2026-01-22 — Completed 11-01-PLAN.md
 
-Progress: [#############-------] 68% (Phase 10 complete, 29 plans total)
+Progress: [##############------] 72% (Phase 11 complete, 29 plans total)
 
 ## Performance Metrics
 
@@ -26,9 +26,9 @@ Progress: [#############-------] 68% (Phase 10 complete, 29 plans total)
 - Timeline: 3 days (2026-01-19 to 2026-01-21)
 
 **v1.1:**
-- Plans completed: 5
-- Average duration: ~6.4 min
-- Total time: ~35 min
+- Plans completed: 6
+- Average duration: ~5.8 min
+- Total time: ~39 min
 
 *Detailed metrics in milestones/v1.0-ROADMAP.md*
 
@@ -56,6 +56,10 @@ v1.1 decisions:
 - **10-01:** Quick Preset selection resets both basic and advanced tone controls
 - **10-01:** Advanced tone controls added to combined filter pipeline after saturation
 - **10-01:** Shadows/Highlights/Black Point implemented as CSS filter approximations
+- **11-01:** Presets apply full image/tone control values (not just light settings)
+- **11-01:** Natural preset remains clean baseline with no adjustments
+- **11-01:** Star twinkle uses opacity-only for GPU acceleration and accessibility
+- **11-01:** Animation timing variants (3s/4s/5s) create non-synchronized twinkle effect
 
 ### Patterns Established
 
@@ -80,6 +84,9 @@ v1.1 patterns added:
 - **09-02:** Combined filter computation in parent component via useMemo
 - **10-01:** Advanced controls follow same state management pattern as basic controls
 - **10-01:** Progressive disclosure: advanced features hidden by default (collapsed sections)
+- **11-01:** Preset interface extended with optional image/tone controls
+- **11-01:** Preset selection applies all controls via nullish coalescing (??)
+- **11-01:** CSS animation classes with prefers-reduced-motion fallback
 
 ### Pending Todos
 
@@ -92,10 +99,10 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-22
-Stopped at: Completed 10-01-PLAN.md (Phase 10 complete)
+Stopped at: Completed 11-01-PLAN.md (Phase 11 complete)
 Resume file: None
 
-**Next step:** `/gsd:discuss-phase 11` to plan Preset Enhancements
+**Next step:** `/gsd:discuss-phase 12` to plan Performance & Testing
 
 ---
 *v1.1 milestone started 2026-01-22*
