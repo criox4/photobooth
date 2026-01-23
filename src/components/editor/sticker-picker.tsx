@@ -65,8 +65,8 @@ export function StickerPicker({ onStickerSelect, dark = false }: StickerPickerPr
       </div>
 
       {/* Sticker grid with scroll */}
-      <div className="max-h-[320px] overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
-        <div className="grid grid-cols-3 gap-2 pr-1">
+      <div className="max-h-[280px] overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
+        <div className="grid grid-cols-6 gap-2 pr-1">
           {filteredStickers.map((sticker) => (
             <button
               key={sticker.id}

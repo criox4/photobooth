@@ -304,8 +304,8 @@ function EditorContent() {
                 />
               </div>
 
-              {/* Stickers Panel */}
-              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10">
+              {/* Stickers Panel - spans full width for more room */}
+              <div className="md:col-span-2 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10">
                 <StickerPicker
                   onStickerSelect={(stickerId) => addSticker(stickerId)}
                   dark
