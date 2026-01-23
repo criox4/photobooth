@@ -10,53 +10,49 @@ Bring the playful, memorable photobooth experience to anyone with a webcam — n
 
 ## Current State
 
-**Shipped:** v1.0 MVP (2026-01-21)
+**Shipped:** v1.1 Polish & Enhancement (2026-01-23)
 
-The application is fully functional with:
-- Webcam capture with 3-second countdown and hybrid 4-photo sequence
-- Virtual ring light with brightness, warmth, and color tint controls
-- Photo review with retake workflow
-- Photostrip editor with 4 filters, 4 layouts, 12 backgrounds
-- Drag-and-drop sticker system with 10 kawaii/space stickers
-- High-quality PNG/JPG export at 1200px width
-- Space-inspired visual design with star background and neon accents
+The application includes everything from v1.0 plus:
+- Bug fixes (tooltip z-index, sticker export handles, caption overflow)
+- Image controls (Contrast, Saturation, Exposure) with real-time preview
+- Advanced tone controls (Shadows, Highlights, Black Point)
+- Enhanced presets with dramatic Instagram-style effects
+- Animated star background with accessibility support
+- Expanded sticker library: 8 categories, 31 total stickers
 
 **Tech stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, react-konva
-**LOC:** ~7,491 TypeScript
+**LOC:** ~8,227 TypeScript
 
 ## Requirements
 
 ### Validated
 
-- Webcam capture with 4-photo hybrid trigger — v1.0
-- Virtual ring light with brightness/warmth/tint controls — v1.0
-- 3-second countdown with visual feedback — v1.0
-- Photo preview and retake capability — v1.0
-- Photo filters (B&W, sepia, vintage, original) — v1.0
-- Classic 2x6" vertical strip layout — v1.0
-- PNG export — v1.0
-- JPG export — v1.0
-- Responsive mobile design — v1.0
-- Pinterest aesthetic design system (evolved to space theme) — v1.0
-- Smooth animations (countdown, flash, transitions) — v1.0
-- Customizable backgrounds (12 options) — v1.0 (bonus)
-- Drag-and-drop stickers — v1.0 (bonus)
+**v1.0:**
+- Webcam capture with 4-photo hybrid trigger
+- Virtual ring light with brightness/warmth/tint controls
+- 3-second countdown with visual feedback
+- Photo preview and retake capability
+- Photo filters (B&W, sepia, vintage, original)
+- Classic 2x6" vertical strip layout
+- PNG/JPG export
+- Responsive mobile design
+- Space theme design system
+- Smooth animations (countdown, flash, transitions)
+- Customizable backgrounds (12 options)
+- Drag-and-drop stickers
+
+**v1.1:**
+- Bug fixes (tooltip, export handles, caption overflow)
+- Image controls (Contrast, Saturation, Exposure)
+- Advanced tone controls (Shadows, Highlights, Black Point)
+- Enhanced presets with full control range
+- Animated star background
+- Moods category rename
+- Expanded sticker library (21 new stickers, 3 new categories)
 
 ### Active
 
-**Milestone v1.1: Polish & Enhancement**
-
-Bug fixes:
-- Fix preset tooltip z-index (names appearing behind elements)
-- Fix sticker selection handles appearing in exported image
-- Fix Caption Style panel overflow (Slant label cut off)
-
-Enhancements:
-- Expanded image controls (Contrast, Saturation, Exposure, Shadows, Highlights, Black Point)
-- Improved presets using new image controls
-- Animated star background on landing page
-- Rename "Cursed" sticker category to "Moods"
-- Expand sticker library (space theme, new categories)
+None — ready for next milestone planning.
 
 ### Out of Scope
 
@@ -94,7 +90,10 @@ Enhancements:
 | Ring light as UI + real filter | Premium feel, actually improves photo quality | Good |
 | Konva for stickers | React-friendly canvas library for drag/resize/rotate | Good |
 | Space theme pivot | More distinctive than Pinterest aesthetic, better for portfolio | Good |
+| CSS custom properties for z-index | Centralized scale, easy to maintain | Good |
+| Percentage-based image controls | 1:1 CSS filter mapping, intuitive values | Good |
+| Opacity-only star animation | GPU accelerated, respects reduced-motion | Good |
 
 ---
 
-*Last updated: 2026-01-22 after v1.1 milestone started*
+*Last updated: 2026-01-23 after v1.1 milestone shipped*
