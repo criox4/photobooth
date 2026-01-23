@@ -12,10 +12,10 @@ type StickerCategory = Sticker['category'];
 
 const CATEGORIES: { id: StickerCategory; label: string }[] = [
   { id: 'flork', label: 'Flork' },
-  { id: 'food', label: 'Food & Drinks' },
+  { id: 'food', label: 'Food' },
   { id: 'fun', label: 'Fun' },
   { id: 'kawaii', label: 'Kawaii' },
-  { id: 'love', label: 'Love & Hearts' },
+  { id: 'love', label: 'Love' },
   { id: 'moods', label: 'Moods' },
   { id: 'nature', label: 'Nature' },
   { id: 'space', label: 'Space' },
@@ -39,14 +39,14 @@ export function StickerPicker({ onStickerSelect, dark = false }: StickerPickerPr
       </label>
 
       {/* Category tabs */}
-      <div className="flex gap-1">
+      <div className="flex gap-1 overflow-x-auto scrollbar-none pb-1">
         {CATEGORIES.map((cat) => (
           <button
             key={cat.id}
             type="button"
             onClick={() => setActiveCategory(cat.id)}
             className={`
-              px-3 py-1.5 text-sm font-medium transition-all
+              px-3 py-1.5 text-sm font-medium transition-all whitespace-nowrap flex-shrink-0
               ${
                 activeCategory === cat.id
                   ? dark
